@@ -1,0 +1,3 @@
+@echo off
+chcp 65001 >nul
+powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-TabletGpuBypass.ps1" -Mode Restore

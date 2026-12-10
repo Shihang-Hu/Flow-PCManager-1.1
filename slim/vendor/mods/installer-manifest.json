@@ -1,0 +1,1586 @@
+{
+    "schemaVersion":  1,
+    "kind":  "pcmanager-mod-install-manifest",
+    "packageVersion":  "1.0.0",
+    "product":  {
+                    "name":  "HwPcMod 1.0.0 Complete",
+                    "packageVersion":  "1.0.0",
+                    "targetApp":  "Huawei PCManager 14.0.7.310",
+                    "identityScheme":  "identity-v2 进程内身份（app-local version.dll hook）；不写 BIOS/全局注册表"
+                },
+    "paths":  {
+                  "pcm":  "C:\\Program Files\\Huawei\\PCManager",
+                  "installerData":  "C:\\ProgramData\\HwPcMod\\installer",
+                  "backupRoot":  "D:\\PCManagerBackup\\mod-installer"
+              },
+    "generatedAt":  "2026-11-02T00:16:56.6001386+08:00",
+    "installOrder":  [
+                         "native-baseline",
+                         "native-datfix",
+                         "core-identity",
+                         "welook-native4k",
+                         "hwmdcmod",
+                         "anim-safe",
+                         "display-mgmt",
+                         "murocapi",
+                         "cc-native-patches",
+                         "update-lock",
+                         "colorfield-fix",
+                         "user-settings",
+                         "bios-guard",
+                         "remote-server",
+                         "remote-reboot-guard",
+                         "remote-identity",
+                         "remote-proxy",
+                         "collaboration-unlock",
+                         "smartaudio-unlock",
+                         "driver-unlock",
+                         "welook-engine",
+                         "stabilizer",
+                         "remote-keepalive",
+                         "nfcqr",
+                         "popupguard",
+                         "about"
+                     ],
+    "defaults":  [
+                     "native-baseline",
+                     "native-datfix",
+                     "core-identity",
+                     "welook-native4k",
+                     "hwmdcmod",
+                     "anim-safe",
+                     "display-mgmt",
+                     "murocapi",
+                     "cc-native-patches",
+                     "update-lock",
+                     "colorfield-fix",
+                     "user-settings",
+                     "bios-guard",
+                     "remote-server",
+                     "remote-reboot-guard",
+                     "remote-identity",
+                     "remote-proxy",
+                     "collaboration-unlock",
+                     "smartaudio-unlock",
+                     "driver-unlock",
+                     "welook-engine",
+                     "stabilizer",
+                     "remote-keepalive",
+                     "nfcqr",
+                     "popupguard"
+                 ],
+    "components":  [
+                       {
+                           "id":  "native-baseline",
+                           "name":  "官方原版基线恢复（14.0.7.310 官方文件）",
+                           "description":  "把干净安装后可能残留/被旧 mod 改写的官方 UI/config/插件文件恢复为官方 14.0.7.310 原版（含 HwMdcUI.exe.config 官方 4 module）。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "官方原版文件优先；恢复后 identity/增强组件再做增量修改（config 行/display-mgmt 等）",
+                                         "卸载按备份逆序恢复安装前状态"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "ProductFeature.xml",
+                                             "dst":  "{PCM}\\config\\product_adapter\\ProductFeature.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "OperationHomePage.dll",
+                                             "dst":  "{PCM}\\plugins\\OperationHomePage.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "OperationHomePageUI.xml",
+                                             "dst":  "{PCM}\\res\\layout\\OperationHomePage\\OperationHomePageUI.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "OperationHomePageUIWithAiZone.xml",
+                                             "dst":  "{PCM}\\res\\layout\\OperationHomePage\\OperationHomePageUIWithAiZone.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "mainpage.xml",
+                                             "dst":  "{PCM}\\res\\layout\\mainpage.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "setting2.official.xml",
+                                             "dst":  "{PCM}\\res\\layout\\setting2.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwMdcUI.exe.config",
+                                             "dst":  "{PCM}\\HwMdcUI.exe.config"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "FreeTouchProductName.ini",
+                                             "dst":  "{PCM}\\config\\FreeTouchProductName.ini"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "softshelf_version.dat",
+                                             "dst":  "{PCM}\\config\\local_config\\softshelf_version.dat"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwSettings.official.exe",
+                                             "dst":  "{PCM}\\HwSettings.exe"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "ProductAdaptMgr.dll",
+                                             "dst":  "{PCM}\\ProductAdaptMgr.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "WeLook.official.exe",
+                                             "dst":  "{PCM}\\WeLook.exe"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "Recorder.official.dll",
+                                             "dst":  "{PCM}\\Recorder.dll"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "native-baseline/FreeTouchProductName.ini",
+                                             "bytes":  269,
+                                             "sha256":  "50385BD9133EB9174E31BC299ACF734CB348966822A0E66F40504C41C6804192"
+                                         },
+                                         {
+                                             "path":  "native-baseline/HwMdcUI.exe.config",
+                                             "bytes":  1641,
+                                             "sha256":  "BDFA959BCADA0C9A594315019D36C0FC97048DC155D3C439AFDC4178956F1CC9"
+                                         },
+                                         {
+                                             "path":  "native-baseline/HwSettings.official.exe",
+                                             "bytes":  1729984,
+                                             "sha256":  "12E7A8FD36366C2A802365810656CD7AA8BF601B9720DD8E55B9F6F5189C95AD"
+                                         },
+                                         {
+                                             "path":  "native-baseline/mainpage.xml",
+                                             "bytes":  30516,
+                                             "sha256":  "0D0ED5741B9EEB0EC9F98DEA349585CA60F1804A2F2BFDEA182C21816950E639"
+                                         },
+                                         {
+                                             "path":  "native-baseline/OperationHomePage.dll",
+                                             "bytes":  626624,
+                                             "sha256":  "BD74185268435D54CC45BF170FE3F498A8DAF4AB145091B6FAEB5E475DBCD43C"
+                                         },
+                                         {
+                                             "path":  "native-baseline/OperationHomePageUI.xml",
+                                             "bytes":  815,
+                                             "sha256":  "C93B360CDF170C8A4C0BBCA4F23CBB9AC14B5AA98B3F275DF9E9C036CF1F5E43"
+                                         },
+                                         {
+                                             "path":  "native-baseline/OperationHomePageUIWithAiZone.xml",
+                                             "bytes":  2319,
+                                             "sha256":  "F464B153C4652ADC5709D26C619C46AA384FE174012D0474247438AC5BD78570"
+                                         },
+                                         {
+                                             "path":  "native-baseline/ProductAdaptMgr.dll",
+                                             "bytes":  999360,
+                                             "sha256":  "257E98E40948B34C6F73AA897ECC58BFD15A2F0673F7013143F02FFE3902A1C6"
+                                         },
+                                         {
+                                             "path":  "native-baseline/ProductFeature.xml",
+                                             "bytes":  9593,
+                                             "sha256":  "7AC67F4949CE09266164D9DE108EBDB262F45983DDA34DA480378D43847ABC41"
+                                         },
+                                         {
+                                             "path":  "native-baseline/Recorder.official.dll",
+                                             "bytes":  408512,
+                                             "sha256":  "0FD55B7F38AFD96D5ECF1F9314FAD94FEF549D3F63FB1DC634E61F4B4CE33BC8"
+                                         },
+                                         {
+                                             "path":  "native-baseline/setting2.official.xml",
+                                             "bytes":  155679,
+                                             "sha256":  "B731EC433519D5CE646051EA28191B8EECDA2B500340F92AE2502D7B1C3642BC"
+                                         },
+                                         {
+                                             "path":  "native-baseline/softshelf_version.dat",
+                                             "bytes":  27824,
+                                             "sha256":  "CD899BB6EB56AE7084265A5B8D9A526A5C4F0FE38E536CA70AE7D80D945C94CB"
+                                         },
+                                         {
+                                             "path":  "native-baseline/WeLook.official.exe",
+                                             "bytes":  406464,
+                                             "sha256":  "9666253FBA6CC71FF2B30A4095C7A819D7F88825C3D0A21E2E314A3D3EF1F25A"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "native-datfix",
+                           "name":  "官方加密数据修复（MachineTypeList + FeatureSwitch）",
+                           "description":  "用官方 HwFileUtil!DDProtocol::Encode 重加密的两份数据文件：机型别名 HKFG-XX/M1010/DEFAULT STRING → VanGoghH；UnsupportSmartQuickRecord 黑名单移除 VanGoghH（解锁原生智慧快录瓦片）。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "两文件均不在 config\\CheckFileIntergrity.xml；官方“检查更新/一键修复”可能还原，需重跑安装包",
+                                         "卸载恢复官方原版 15,040B/105FE12B 与 5,728B/FFA5C59E"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "MachineTypeList.dat",
+                                             "dst":  "{PCM}\\config\\product_adapter\\MachineTypeList.dat"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "FeatureSwitch.dat",
+                                             "dst":  "{PCM}\\config\\product_adapter\\FeatureSwitch.dat"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "native-datfix/FeatureSwitch.dat",
+                                             "bytes":  5744,
+                                             "sha256":  "38995032159DB9A5D5F224A5E73EC45986D8C890635E3991A1D5735AE6BAE479"
+                                         },
+                                         {
+                                             "path":  "native-datfix/MachineTypeList.dat",
+                                             "bytes":  15584,
+                                             "sha256":  "EF640952F22C81ABCDEFE65E358A74162C3D127A428CFA893E7B756E2632C5D8"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "core-identity",
+                           "name":  "identity-v2 身份底座（version.dll 代理 + Prism 注入）",
+                           "description":  "app-local version.dll 代理（转发官方 17 个 VERSION 导出 + 进程内 hook SMBIOS/BIOS 注册表/SystemInformation）；HwPcModHook.dll 供 HwMdcUI(.NET) Prism 模块注入；HwMdcUI.exe.config 幂等追加 identity module 行。",
+                           "risk":  "high",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "只对加载该 DLL 的华为管家进程生效；不写全局 BIOS/注册表，不改固件",
+                                         "卸载删除 3 个文件并恢复官方 version.dll / HwMdcUI.exe.config"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "version.dll",
+                                             "dst":  "{PCM}\\version.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwPcModHook.dll",
+                                             "dst":  "{PCM}\\HwPcModHook.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwPcModIdentityLoader.dll",
+                                             "dst":  "{PCM}\\HwPcModIdentityLoader.dll"
+                                         },
+                                         {
+                                             "type":  "config-add-line",
+                                             "dst":  "{PCM}\\HwMdcUI.exe.config",
+                                             "marker":  "assemblyFile=\"HwPcModIdentityLoader.dll\"",
+                                             "line":  "    \u003cmodule assemblyFile=\"HwPcModIdentityLoader.dll\" moduleType=\"HwPcModIdentity.IdentityModule, HwPcModIdentityLoader, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\" moduleName=\"HwPcModIdentity\" startupLoaded=\"True\" /\u003e",
+                                             "insertBefore":  "\u003c/modules\u003e"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "core-identity/HwPcModHook.dll",
+                                             "bytes":  165888,
+                                             "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC"
+                                         },
+                                         {
+                                             "path":  "core-identity/HwPcModIdentityLoader.dll",
+                                             "bytes":  3584,
+                                             "sha256":  "D74E13E0E92B17B1AF73618146F56BCEBD2C480DCCD4A1F84C97E02B855D0CA2"
+                                         },
+                                         {
+                                             "path":  "core-identity/version.dll",
+                                             "bytes":  165888,
+                                             "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "welook-native4k",
+                           "name":  "智慧快录 4K/自定义分辨率（full 模式）",
+                           "description":  "WeLook 4K Plan A + Recorder 补丁 + cfr helper + 官方风格 HwrecSettings + ffmpeg/upscaler 兜底。默认录制参数安全（1080p/60/5Mbps），用户可在 控制中心→智慧快录→齿轮设置 改 4K/1440p/自定义。",
+                           "risk":  "high",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "仅完整安装部署；精简安装跳过（官方稳定 1080p，不装 79MB ffmpeg）",
+                                         "卸载恢复官方 WeLook 9666253F / Recorder 0FD55B7F"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "WeLook.exe",
+                                             "dst":  "{PCM}\\WeLook.exe"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "Recorder.dll",
+                                             "dst":  "{PCM}\\Recorder.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "welook_cfr.dll",
+                                             "dst":  "%LOCALAPPDATA%\\HwPcMod\\welook_cfr.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "ffmpeg.exe",
+                                             "dst":  "{PCM}\\HwPcMod\\ffmpeg.exe"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwPcModUpscale.exe",
+                                             "dst":  "{PCM}\\HwPcMod\\HwPcModUpscale.exe"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "welook-native4k/ffmpeg.exe",
+                                             "bytes":  79406592,
+                                             "sha256":  "8BC19D4E2A4C30873EC1EB847A5FBBDF8FEAF333C6A323795B4784A3D46FFC3E"
+                                         },
+                                         {
+                                             "path":  "welook-native4k/HwPcModUpscale.exe",
+                                             "bytes":  6656,
+                                             "sha256":  "481ECE37B3E23A24343AC5859B09A3E6276691024FFDAA052A3BAD55259B3E25"
+                                         },
+                                         {
+                                             "path":  "welook-native4k/Recorder.dll",
+                                             "bytes":  408512,
+                                             "sha256":  "5B085C65BA0EE8F3685991C9F26F5CBB32231B253168B30F9F533A93722EBE7F"
+                                         },
+                                         {
+                                             "path":  "welook-native4k/WeLook.exe",
+                                             "bytes":  400896,
+                                             "sha256":  "A4FF228C9F1E27D93D5018C351667D3826B46468CA59A1D7C8DDF5E09E3B3723"
+                                         },
+                                         {
+                                             "path":  "welook-native4k/welook_cfr.dll",
+                                             "bytes":  27648,
+                                             "sha256":  "F1EE6ACA555B77967C3C00E451F570B848E4A733A1BD9BDC86FBD590B1EF920B"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "hwmdcmod",
+                           "name":  "控制中心增强 HwMdcMod.dll（v3 原生优先 + 保活）",
+                           "description":  "Prism 模块：HwMdcUI 进程保活（Application.ShutdownMode=OnExplicitShutdown，二次开窗更快）；瓦片注入“原生优先”——检测到原生瓦片（智慧快录/智慧搜索/专业色彩/护眼模式）即不注入，仅缺失时兜底；注入项点击 Handled。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "v3.0.0-r2 适配版 C5638F27：完全禁用瓦片注入（真机回归：注入时机早于原生瓦片注册会导致重复），只保留 HwMdcUI 保活/事件信号；原生 11 瓦片由 identity-v2 + 官方数据修复提供",
+                                         "卸载删除 DLL 并移除 config 中的 HwMdcMod 行"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwMdcMod.dll",
+                                             "dst":  "{PCM}\\HwMdcMod.dll"
+                                         },
+                                         {
+                                             "type":  "config-add-line",
+                                             "dst":  "{PCM}\\HwMdcUI.exe.config",
+                                             "marker":  "assemblyFile=\"HwMdcMod.dll\"",
+                                             "line":  "    \u003cmodule assemblyFile=\"HwMdcMod.dll\" moduleType=\"HwMdcMod.HwMdcModModule, HwMdcMod, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\" moduleName=\"HwMdcMod\" startupLoaded=\"True\" /\u003e",
+                                             "insertBefore":  "\u003c/modules\u003e"
+                                         }
+                                     ],
+                           "files":  {
+                                         "path":  "hwmdcmod/HwMdcMod.dll",
+                                         "bytes":  32256,
+                                         "sha256":  "C5638F27102C700F87E57AD4CC1776CE9D09251E3EA1E2D5001CEEF474BE1318"
+                                     }
+                       },
+                       {
+                           "id":  "anim-safe",
+                           "name":  "控制中心安全动画 HwMdcAnimSafe.dll（snap）",
+                           "description":  "控制中心展开动画的安全润色（不改窗口尺寸/不隐藏窗口）；config 增加一行 module，写 %LOCALAPPDATA%\\HwMdcAnimSafe\\config.ini（animMode=snap，改 off 即回原动画）。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "animMode=off 一键回原动画",
+                                         "卸载删除 DLL、移除 config 行（ini 保留可手动删）"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwMdcAnimSafe.dll",
+                                             "dst":  "{PCM}\\HwMdcAnimSafe.dll"
+                                         },
+                                         {
+                                             "type":  "config-add-line",
+                                             "dst":  "{PCM}\\HwMdcUI.exe.config",
+                                             "marker":  "assemblyFile=\"HwMdcAnimSafe.dll\"",
+                                             "line":  "    \u003cmodule assemblyFile=\"HwMdcAnimSafe.dll\" moduleType=\"HwMdcAnimSafe.HwMdcAnimSafeModule, HwMdcAnimSafe, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\" moduleName=\"HwMdcAnimSafe\" startupLoaded=\"True\" /\u003e",
+                                             "insertBefore":  "\u003c/modules\u003e"
+                                         },
+                                         {
+                                             "type":  "write-ini",
+                                             "dst":  "%LOCALAPPDATA%\\HwMdcAnimSafe\\config.ini",
+                                             "lines":  [
+                                                           "# HwMdcAnimSafe configuration",
+                                                           "# animMode = off | fade | slide",
+                                                           "animMode=snap"
+                                                       ]
+                                         }
+                                     ],
+                           "files":  {
+                                         "path":  "anim-safe/HwMdcAnimSafe.dll",
+                                         "bytes":  18432,
+                                         "sha256":  "632B3AA1AB1A90CD3FFC30594C95E1E3963B35B61FCF5D31FD84A858D6188C6C"
+                                     }
+                       },
+                       {
+                           "id":  "display-mgmt",
+                           "name":  "设置中心“显示管理”Tab（增强，官方未接线）",
+                           "description":  "设置中心保留原显示管理入口，更新和提醒开关保存完成后回读实际状态。",
+                           "risk":  "high",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "手搓增强（改官方 HwSettings.exe 布局），官方一键修复/升级会还原",
+                                         "必须成对（缺一会出现 Tab 显示但点击空页）；卸载恢复官方 HwSettings 12E7A8FD + setting2 B731EC43"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "SettingsBridge.dll",
+                                             "dst":  "{PCM}\\HwPcMod\\SettingsBridge.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "HwSettings.exe",
+                                             "dst":  "{PCM}\\HwSettings.exe"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "setting2.xml",
+                                             "dst":  "{PCM}\\res\\layout\\setting2.xml"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "display-mgmt/SettingsBridge.dll",
+                                             "bytes":  11264,
+                                             "sha256":  "F5639AA4CE801144A0B3D271339D5B5D686FDD0EE8E30C4BEB1623DD26679DC3"
+                                         },
+                                         {
+                                             "path":  "display-mgmt/HwSettings.exe",
+                                             "bytes":  1731584,
+                                             "sha256":  "B7F529D133C976FB57365600D6D039A11F30D473ACCFFCE4BB79BA11C3C562BA"
+                                         },
+                                         {
+                                             "path":  "display-mgmt/setting2.xml",
+                                             "bytes":  155677,
+                                             "sha256":  "B7FB1BE370D2D5D73D95AE16B808EE997248498FBAB5044998F1DC84161E0C2D"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "murocapi",
+                           "name":  "Intel WiFi Murocapi 兼容垫片（条件）",
+                           "description":  "Application-local compatibility shim only; no Intel driver folders or network registry writes",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "非 Intel 机型自动跳过 Intel 路径",
+                                         "卸载删除新增文件（安装前记录存在性）"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "murocapi.dll",
+                                             "dst":  "{PCM}\\murocapi.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "murocapi.dll",
+                                             "dst":  "{PCM}\\plugins\\murocapi.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "murocapi.dll",
+                                             "dst":  "{PCM}\\plugins\\plugins\\murocapi.dll"
+                                         }
+                                     ],
+                           "files":  {
+                                         "path":  "murocapi/murocapi.dll",
+                                         "bytes":  1345611,
+                                         "sha256":  "78342F3F52EE1B5E5A91E134BC594FC100394F365B128053DAA45495EA82A7C2"
+                                     }
+                       },
+                       {
+                           "id":  "cc-native-patches",
+                           "name":  "摄像头/压力触控板官方卡片启用（增强）",
+                           "description":  "SmartCameraUITrans/FreeTouchUITrans 的 IsSupportFeature 门控补丁（软件侧放行官方“摄像头/压力触控板”智能设备卡；无对应硬件时仅 UI）。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "非官方签名（二进制门控补丁），官方修复/升级会覆盖",
+                                         "卸载恢复安装前官方文件"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "SmartCameraUITrans.dll",
+                                             "dst":  "{PCM}\\SmartCameraUITrans.dll"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "FreeTouchUITrans.dll",
+                                             "dst":  "{PCM}\\FreeTouchUITrans.dll"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "cc-native-patches/FreeTouchUITrans.dll",
+                                             "bytes":  133056,
+                                             "sha256":  "3279AA279E7924B96CDCCC777CA9670074641DE2709D6615BCDFBEBB63EB2640"
+                                         },
+                                         {
+                                             "path":  "cc-native-patches/SmartCameraUITrans.dll",
+                                             "bytes":  153024,
+                                             "sha256":  "6293D46A881D4697AAC8187987F2130947E0A5ED24F05217F1E4873385E0EBDB"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "update-lock",
+                           "name":  "更新/修复锁死（L2，可逆）",
+                           "description":  "Application update preferences only; no hosts, DNS, proxy, firewall or network adapter changes",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "不碰 BIOS/全局硬件伪装；不封锁 GRS/账号/AppGallery/HMS 共享域；不动 upgrade\\dokan2.*",
+                                         "状态/备份：C:\\ProgramData\\HwPcMod\\update-lock\\；手动恢复：restore-update-lock.cmd",
+                                         "验证：verify-update-lock.cmd（只读）；安装器内置 Assert-UpdateLock 断言"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\update-lock"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\update-lock\\UpdatePreferences.ps1",
+                                             "args":  [
+                                                          "-Action",
+                                                          "apply",
+                                                          "-InstallDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\update-lock\\UpdatePreferences.ps1",
+                                             "undoArgs":  [
+                                                              "-Action",
+                                                              "restore",
+                                                              "-InstallDir",
+                                                              "{PCM}"
+                                                          ]
+                                         }
+                                     ],
+                           "files":  {
+                                         "path":  "update-lock/UpdatePreferences.ps1",
+                                         "bytes":  7096,
+                                         "sha256":  "09B71AFF6669B64746D0F637BFEDA463B58A48D31F76FAAFDE5134CEBF670F72"
+                                     }
+                       },
+                       {
+                           "id":  "colorfield-fix",
+                           "name":  "专业色彩/ICC 修复（HwLcdEnhancement + HwSmartAudio 组件数据 + 扩展 ICC；不替换 Util_WPF）",
+                           "description":  "gapfix v3.1.3 定稿：①恢复官方 HwLcdEnhancement\\Util_WPF.dll（若检测到 v2 patched-soft 3F217CE0 则换回官方 D79E9D9E——patched 版在 identity-v3.1(VanGoghH) 下会隐藏 CC 专业色彩瓦片）②扩展 11 ICC + digest.sha(4628A757) 部署到 spool\\drivers\\color 与 HwLcdEnhancement\\config\\icc\\{HookeG,VanGoghH} ③IccFileUpdate.xml isIccFileUpdated=1 ④组件 MachineTypeList 补丁（v3.2 修正：写入 config\\product_adapter\\MachineTypeList.dat（官方实际路径），HwLcdEnhancement=E2A7D3B3 / HwSmartAudio=1EA513CC，root 副本保留兼容；备份原 15040B 文件；部署后重启 HwSmartAudio 进程生效；目录不存在则跳过）。安装/回滚脚本自带备份与 state。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "不替换 Util_WPF 为 patched 版（会隐藏专业色彩瓦片）；只做数据/ICC 与官方文件恢复",
+                                         "HwSmartAudio 目录不存在时跳过其 MTL（clean 安装可能存在/不存在均安全）",
+                                         "ICC 为 lcms2 近似色域（非华为出厂校色）；模式切换仍受外接非华为屏设备识别限制（部分修复）",
+                                         "卸载 undoScript 按 state 恢复备份/删除新增"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\colorfield-fix"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\colorfield-fix\\scripts\\Install-ColorFieldFix.ps1",
+                                             "args":  [
+
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\colorfield-fix\\scripts\\Restore-ColorFieldFix.ps1",
+                                             "undoArgs":  [
+
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "colorfield-fix/files/icc/Adobe.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/Design.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/digest.sha",
+                                             "bytes":  1122,
+                                             "sha256":  "4628A757AD0D3365A13E028C1528D43A7E07B9AD09309138791F8DE62C7470E4"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/DigitalD65.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/DigitalDCI.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/displayP3.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/EBook.icc",
+                                             "bytes":  568,
+                                             "sha256":  "506459EA6B3EFA3C85C4C2E34698A4823DE10C49B46FE9CA23D02144D3AF17F2"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/HDTV.icc",
+                                             "bytes":  568,
+                                             "sha256":  "2939BF4C3705D5CE6C8417F81FAE34DE0852FFC331AD16171D497A6E7C05D68C"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/native.icc",
+                                             "bytes":  568,
+                                             "sha256":  "3BF41E8964158A9B8DE2141BBBC81B061D838C000539E009102380AC5EBF333D"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/Photo.icc",
+                                             "bytes":  568,
+                                             "sha256":  "727CD1E507B8D8DBD3CE5A95F008C4B9728B6F4A7DD7F5F4BC77444233D2B674"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/sRGBICC.icc",
+                                             "bytes":  568,
+                                             "sha256":  "3BF41E8964158A9B8DE2141BBBC81B061D838C000539E009102380AC5EBF333D"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/icc/Web.icc",
+                                             "bytes":  568,
+                                             "sha256":  "3BF41E8964158A9B8DE2141BBBC81B061D838C000539E009102380AC5EBF333D"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/MTL.HwLcdEnhancement.dat",
+                                             "bytes":  15584,
+                                             "sha256":  "38C2256FDE55EDA569448C9BBD86697257712E833C1BB876851E93A1BDBA5678"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/MTL.HwSmartAudio.dat",
+                                             "bytes":  15584,
+                                             "sha256":  "5CCE73DD6B9387701B57ED5F31EFA14F3B51F5AD52CF248D1D5D835E6C5C0859"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/official/OneControlApi.dll",
+                                             "bytes":  966080,
+                                             "sha256":  "54641C3C49041BFFE9587143A9CB3D3E962861BCD1CBD6250FD1BFDE97100310"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/files/official/Util_WPF.dll",
+                                             "bytes":  159680,
+                                             "sha256":  "D79E9D9E406BA917EE62BE2F1216974E997A9F2FE6A5E9B8DE47CD74F1578A1A"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/scripts/Install-ColorFieldFix.ps1",
+                                             "bytes":  10011,
+                                             "sha256":  "818063AF9CB9A48DAA1D585AEE74D22325BF55E527A686E5835FAEAAC5AE6059"
+                                         },
+                                         {
+                                             "path":  "colorfield-fix/scripts/Restore-ColorFieldFix.ps1",
+                                             "bytes":  3535,
+                                             "sha256":  "41152F1C19B7934ECD584E3F2CC2F4FAA92C873A98091DC7842BC65527FD00D2"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "user-settings",
+                           "name":  "HKCU 用户设置（多屏协同/剪贴板/截图相关，可逆；gapfix）",
+                           "description":  "HKCU 可逆设置：HwshareSwitchValue=1、AutoDiscovery=1、recordclipboards=1（apply-user-settings.ps1 备份原值；undo restore-user-settings.ps1 恢复）。多屏协同仍需登录/手机环境。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "仅 HKCU，可逆；卸载 undoScript 自动恢复",
+                                         "多屏协同/远程 PC 仍需登录华为账号与对端设备"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\user-settings"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\user-settings\\apply-user-settings.ps1",
+                                             "args":  [
+
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\user-settings\\restore-user-settings.ps1",
+                                             "undoArgs":  [
+
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "user-settings/apply-user-settings.ps1",
+                                             "bytes":  3910,
+                                             "sha256":  "E6A3AABEE89A2F98EDC43B347D326A8261EB9AC13E5B4A1739E68DE8B1950CB0"
+                                         },
+                                         {
+                                             "path":  "user-settings/HwSettingsAccountPatch.ps1",
+                                             "bytes":  4540,
+                                             "sha256":  "F1AF4151FC8C0507B6615BD4F33CA4D0CE8B5B7BD3CC3AF4E99EAAA3D8015D3F"
+                                         },
+                                         {
+                                             "path":  "user-settings/restore-user-settings.ps1",
+                                             "bytes":  2512,
+                                             "sha256":  "5A4DD5EED3F5544EFD5598F4563BE9C114F1C59C0BFF185ADF7C7C182146B1FF"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "bios-guard",
+                           "name":  "BIOS 刷写守卫（阻止华为 BIOS 刷写器执行；SYSTEM 计划任务，可逆）",
+                           "description":  "identity spoof 让 BasicService 认为存在 VGHH BIOS 1.31 更新并下载 VanGoghH_BIOS_*.exe。本组件注册 SYSTEM 计划任务 HwPcMod-BiosGuard，持续把 Download\\BIOS_* 包/刷写器改名为 *.biosguard-blocked，阻止在非华为主板上执行；不修改/不写入 BIOS。卸载恢复文件名并移除任务。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "只拦截刷写器执行，不触碰 BIOS/UEFI/主板",
+                                         "任务以 SYSTEM 每 2 秒扫描一次；改名失败会重试",
+                                         "卸载恢复 .biosguard-blocked 文件名"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\bios-guard"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\bios-guard\\install-bios-guard.ps1",
+                                             "args":  [
+
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\bios-guard\\uninstall-bios-guard.ps1",
+                                             "undoArgs":  [
+
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "bios-guard/BiosGuard.ps1",
+                                             "bytes":  2434,
+                                             "sha256":  "2C0498C5C6CC5049C204865368D4CA0496734BCFEF88C0918447B5184D94043E"
+                                         },
+                                         {
+                                             "path":  "bios-guard/install-bios-guard.ps1",
+                                             "bytes":  2090,
+                                             "sha256":  "8EBCBCCBD07BB9F1C05E50BDCBFAF6A64B19BC1DA877D3097A68B0629F1B413E"
+                                         },
+                                         {
+                                             "path":  "bios-guard/uninstall-bios-guard.ps1",
+                                             "bytes":  1037,
+                                             "sha256":  "5E4B921CD7BE40926956025F7C659154A4C01F6B4E62ACA1FABEE64E102367FD"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "remote-server",
+                           "name":  "官方 RemotePC 服务端（远程访问）",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\remote-server",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\remote-server\\install-remote-server.ps1",
+                                             "undoArgs":  [
+
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\remote-server\\uninstall-remote-server.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "remote-server/install-remote-server.ps1",
+                                             "bytes":  10905,
+                                             "sha256":  "E86D95D9724E61EB91C6296A484E65BC436BD647F097FB4E9A35AD09BF07FD97"
+                                         },
+                                         {
+                                             "path":  "remote-server/RemotePC_1.1.0.48.zip",
+                                             "bytes":  49764768,
+                                             "sha256":  "9714F420B244E31C1D85ED5C5EEBAA0C17C21E65783FE9E748926C7A64472DD2"
+                                         },
+                                         {
+                                             "path":  "remote-server/uninstall-remote-server.ps1",
+                                             "bytes":  4367,
+                                             "sha256":  "C7027F9E9C887FC2165A0D3D3C9C5F704742A9EEAD249D9076AD91E3655C0EBC"
+                                         }
+                                     ],
+                           "optional":  true
+                       },
+                       {
+                           "id":  "remote-reboot-guard",
+                           "name":  "远程访问重启绑定保护",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\remote-reboot-guard",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\remote-reboot-guard\\install-synergy-guard.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\remote-reboot-guard\\uninstall-synergy-guard.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "remote-reboot-guard/install-synergy-guard.ps1",
+                                             "bytes":  4540,
+                                             "sha256":  "3AA44B1C366AD677117A50B3DE696B4AD68FBC6C927F70ABDB269BA8E001EFC6"
+                                         },
+                                         {
+                                             "path":  "remote-reboot-guard/RemoteComponent.Common.ps1",
+                                             "bytes":  8075,
+                                             "sha256":  "8EA48CB001AA5CF4693393BC87E544C31D9537FC35B69DE0C8C9A02FC5711216"
+                                         },
+                                         {
+                                             "path":  "remote-reboot-guard/SynergyGuard.exe",
+                                             "bytes":  10240,
+                                             "sha256":  "2E308718199790F5A8DE0AF9FB7FECD863BA568A7A41D42205CB3A54F4179954"
+                                         },
+                                         {
+                                             "path":  "remote-reboot-guard/uninstall-synergy-guard.ps1",
+                                             "bytes":  1153,
+                                             "sha256":  "4E499A21D46CA76DD2136443B1563908659AFBC4C08B86CA397543E484FF2334"
+                                         }
+                                     ],
+                           "optional":  true
+                       },
+                       {
+                           "id":  "remote-identity",
+                           "name":  "远程访问身份底座（5EKPM / VGHH-XX + BasicService + remotePowerOn 开关）",
+                           "description":  "把本机已验证可用的身份 DLL（SHA256 CECE1796…）部署到 PCManager version.dll/HwPcModHook.dll 与 BasicService\\version.dll；并把 ProductFeature.xml 的 remotePowerOn support 补上 HookeG/VanGoghH/VGHH-XX/HKFG-XX；设置 SetupType=2 并重启 HwPCCore/MateBookService/HiConnectivity。全部备份可回滚；不改真实 BIOS/主板。",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "所有分发用户共用 5EKPM 序列号（与空降猫咪一致），同一华为账号下多机可能互相覆盖云端设备",
+                                         "BasicService 的 version.dll 是云端/HOTA 身份可见性的关键",
+                                         "卸载按 backup-\u003cts\u003e 恢复 PCManager/BasicService/ProductFeature"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\remote-identity"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\remote-identity\\install-remote-identity.ps1",
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\remote-identity\\restore-remote-identity.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "remote-identity/HwPcModHook.dll",
+                                             "bytes":  165888,
+                                             "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC"
+                                         },
+                                         {
+                                             "path":  "remote-identity/install-remote-identity.ps1",
+                                             "bytes":  6652,
+                                             "sha256":  "FB43F0277442E625D82D3FD63E6FCD32B9C07477BB1B52647A7AF25C7057AB73"
+                                         },
+                                         {
+                                             "path":  "remote-identity/restore-remote-identity.ps1",
+                                             "bytes":  2286,
+                                             "sha256":  "4CACFBBCC9EE3B6619716130CF70181A8EFD7FC83CC27603656D4589E5863E96"
+                                         },
+                                         {
+                                             "path":  "remote-identity/version.dll",
+                                             "bytes":  165888,
+                                             "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC"
+                                         }
+                                     ],
+                           "optional":  true
+                       },
+                       {
+                           "id":  "remote-proxy",
+                           "name":  "远程访问既有客户端兼容保护",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\remote-proxy",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\remote-proxy\\install-remote-proxy.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\remote-proxy\\uninstall-remote-proxy.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "remote-proxy/Ensure-RemoteProxy.ps1",
+                                             "bytes":  4459,
+                                             "sha256":  "C5C0EB103F723ADD4784C5F239DB88A62235F50AC1D860E828F88312CED22088"
+                                         },
+                                         {
+                                             "path":  "remote-proxy/install-remote-proxy.ps1",
+                                             "bytes":  335,
+                                             "sha256":  "2DB0030E138028C81F4E161E79F38E82F9C69B28748F872C6049FED058FC7E08"
+                                         },
+                                         {
+                                             "path":  "remote-proxy/payload/winHilinkSdkClient.native.dll",
+                                             "bytes":  360064,
+                                             "sha256":  "EF5FD3E46361D9C2E43548AD877A95780A929D85CE77B574A3BEA40F3773BCFB"
+                                         },
+                                         {
+                                             "path":  "remote-proxy/payload/winHilinkSdkClient.proxy.dll",
+                                             "bytes":  173568,
+                                             "sha256":  "87D8E0BE7DF4ED270DD10E505EA7B709929AC185E3441819EBD1A2BECDC294C9"
+                                         },
+                                         {
+                                             "path":  "remote-proxy/uninstall-remote-proxy.ps1",
+                                             "bytes":  2328,
+                                             "sha256":  "61709BBC20DE613DE2E2520821FDAC2B669AABCB98C645E19D97567AFD5374BB"
+                                         }
+                                     ],
+                           "optional":  true
+                       },
+                       {
+                           "id":  "collaboration-unlock",
+                           "name":  "协同 UCS 官方软件模式前置",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\collaboration-unlock",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\collaboration-unlock\\CollaborationUnlock.ps1",
+                                             "undoArgs":  [
+                                                              "-Action",
+                                                              "Restore",
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\collaboration-unlock\\CollaborationUnlock.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "collaboration-unlock/CollaborationUnlock.ps1",
+                                             "bytes":  3817,
+                                             "sha256":  "73236E26AAA2983B0088BB19691FF0FB9799D406B08F76C47ECB370050839EDB"
+                                         },
+                                         {
+                                             "path":  "collaboration-unlock/MachineState.ps1",
+                                             "bytes":  5744,
+                                             "sha256":  "30F46C7EE591D006AFB64CBDB279E781674B5987846433352BEA16AA5D5C150F"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "smartaudio-unlock",
+                           "name":  "原生智慧语音启用",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\smartaudio-unlock",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\smartaudio-unlock\\install-smartaudio-unlock.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\smartaudio-unlock\\uninstall-smartaudio-unlock.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "smartaudio-unlock/Common.ps1",
+                                             "bytes":  7147,
+                                             "sha256":  "B72850AE22D5DC3786AFE87887D705517E89ADB835DDD9A353C1665BEC2D12C4"
+                                         },
+                                         {
+                                             "path":  "smartaudio-unlock/Component.ps1",
+                                             "bytes":  8372,
+                                             "sha256":  "B79D6FD4F2F834808C2C1BED38788FAA523C105BCB82E81FD1AAA37BA274348B"
+                                         },
+                                         {
+                                             "path":  "smartaudio-unlock/install-smartaudio-unlock.ps1",
+                                             "bytes":  147,
+                                             "sha256":  "1892D8A19DC87F84ADDF4B94F537F1C2D2704012A4675EA191772FDDE8AB4220"
+                                         },
+                                         {
+                                             "path":  "smartaudio-unlock/uninstall-smartaudio-unlock.ps1",
+                                             "bytes":  149,
+                                             "sha256":  "2848854DD52A9A42A5EEBB740EBBC43D8B7385E3422363110F3119959478B319"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "driver-unlock",
+                           "name":  "原生显示驱动限制配置",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\driver-unlock",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\driver-unlock\\install-driver-unlock.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\driver-unlock\\uninstall-driver-unlock.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "driver-unlock/Common.ps1",
+                                             "bytes":  7147,
+                                             "sha256":  "B72850AE22D5DC3786AFE87887D705517E89ADB835DDD9A353C1665BEC2D12C4"
+                                         },
+                                         {
+                                             "path":  "driver-unlock/Component.ps1",
+                                             "bytes":  8372,
+                                             "sha256":  "B79D6FD4F2F834808C2C1BED38788FAA523C105BCB82E81FD1AAA37BA274348B"
+                                         },
+                                         {
+                                             "path":  "driver-unlock/install-driver-unlock.ps1",
+                                             "bytes":  147,
+                                             "sha256":  "1892D8A19DC87F84ADDF4B94F537F1C2D2704012A4675EA191772FDDE8AB4220"
+                                         },
+                                         {
+                                             "path":  "driver-unlock/uninstall-driver-unlock.ps1",
+                                             "bytes":  149,
+                                             "sha256":  "2848854DD52A9A42A5EEBB740EBBC43D8B7385E3422363110F3119959478B319"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "welook-engine",
+                           "name":  "智慧快录 HDR 录制引擎（OBS HDR10 + R3 精确 SDR）+ 极简 GUI（full）",
+                           "description":  "recording v8: OBS HDR10 engine (2K120 / 4K60, zero-drop) + R3 exact-colour SDR engine",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "用户态：%LOCALAPPDATA%\\HwPcMod\\{welook_cfr.dll,HwPcModRec.exe,welook.ini.template}；welook.ini 只在缺失时写模板",
+                                         "机器级：{PCManager}\\HwPcMod\\HwrecSettings.exe 替换（旧文件备份到 backup-\u003cts\u003e\\HwrecSettings.exe.machine，Rollback 还原；ffmpeg.exe 保留不动）",
+                                         "安装前结束 WeLook/HwrecSettings（防 DLL/exe 占用）",
+                                         "HDR 开启时使用原生 headless libobs 引擎（payload engine-runtime，由完整版安装器落到 %LOCALAPPDATA%\\HwPcMod\\engine）；无 OBS UI/Qt/CEF；不可用时回退 R3 精确 SDR / 官方录制",
+                                         "engine=native 或删除 welook.ini 即回官方；4K=放大（非原生）"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\welook-engine"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\welook-engine\\scripts\\Install-WelookEngine.ps1",
+                                             "args":  [
+                                                          "-Force"
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\welook-engine\\scripts\\Rollback-WelookEngine.ps1",
+                                             "undoArgs":  [
+                                                              "-Force"
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "welook-engine/files/HwPcModRec.exe",
+                                             "bytes":  32256,
+                                             "sha256":  "E945EA0FCDA6AC261F3AC50193901A255257C6300F4872577B6B1019E7B5B920"
+                                         },
+                                         {
+                                             "path":  "welook-engine/files/HwrecSettings.exe",
+                                             "bytes":  16384,
+                                             "sha256":  "9E8056EC7D33ADB6F5AE423CD7BB10A9F1F0B292A58255C120D8302683ACB3F6"
+                                         },
+                                         {
+                                             "path":  "welook-engine/files/welook.ini.template",
+                                             "bytes":  143,
+                                             "sha256":  "D5C82306936EEF2BDAA44CC722EF34E432F108352D098D881BE6C4746F6248D3"
+                                         },
+                                         {
+                                             "path":  "welook-engine/files/welook_cfr.dll",
+                                             "bytes":  78848,
+                                             "sha256":  "5504C1095CBA662FF12303B57C9773444CD299A435DD3409EADA1E16D3297DF1"
+                                         },
+                                         {
+                                             "path":  "welook-engine/FILES-SHA256.json",
+                                             "bytes":  664,
+                                             "sha256":  "284278253097BBDC8B2005236B959FA35E2A8365D752B321B9FF447C7E51F0C9"
+                                         },
+                                         {
+                                             "path":  "welook-engine/manifest.json",
+                                             "bytes":  1761,
+                                             "sha256":  "4CFC9C9FB61D9FBF8F524F564019312AC18F60C73C60C48E6CC37E342908397C"
+                                         },
+                                         {
+                                             "path":  "welook-engine/scripts/Install-WelookEngine.ps1",
+                                             "bytes":  3445,
+                                             "sha256":  "DCB4B50D7001BA567FFB62B9D5C4F13F748BDDE18FF2207FD5FB2F4DE4CF7715"
+                                         },
+                                         {
+                                             "path":  "welook-engine/scripts/Rollback-WelookEngine.ps1",
+                                             "bytes":  2804,
+                                             "sha256":  "E6EE89A0386645B2237584ED0A23E910BF396EC82262FB0E4F4AC66D4646F623"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "stabilizer",
+                           "name":  "安装后稳定化（无窗口计划任务：专业色彩瓦片/5 模式、Intel Wi-Fi P2P/WinRT、远程 SetupType 保持）",
+                           "description":  "安装时隐藏运行并注册 SYSTEM 计划任务 HwPcMod-Stabilizer：官方组件更新后自动恢复 hybrid Util_WPF(360DBB01，5 模式且保留 controlCenter 瓦片)、ICC/[COLORFIELD]、Intel PROSetBinDir/MurocApi、EVOTestMode=1，并保持 SetupType=2；只在 RemotePC 停止时启动，绝不反复重启换 devId。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "所有动作幂等；每 30 分钟检查一次，官方更新回滚后自动修复",
+                                         "不修改 identity/version.dll，不重启 RemotePC_Service（仅在停止时启动）",
+                                         "Hybrid Util_WPF 保留 controlCenter=true，避免专业色彩瓦片消失",
+                                         "EVOTestMode=1 强制 Microsoft/WinRT 扫描接口；HiPlay 广播仍取决于蓝牙厂商 HAL"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\stabilizer"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\stabilizer\\install-stabilizer.ps1",
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\stabilizer\\uninstall-stabilizer.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "stabilizer/files/murocapi.dll",
+                                             "bytes":  1345611,
+                                             "sha256":  "78342F3F52EE1B5E5A91E134BC594FC100394F365B128053DAA45495EA82A7C2"
+                                         },
+                                         {
+                                             "path":  "stabilizer/files/Util_WPF.hybrid.dll",
+                                             "bytes":  144384,
+                                             "sha256":  "360DBB0132DDF4596E06B25B92F172CFD4FFE43DD2B09B60043618C992E81FA2"
+                                         },
+                                         {
+                                             "path":  "stabilizer/files/Util_WPF.official.dll",
+                                             "bytes":  159680,
+                                             "sha256":  "D79E9D9E406BA917EE62BE2F1216974E997A9F2FE6A5E9B8DE47CD74F1578A1A"
+                                         },
+                                         {
+                                             "path":  "stabilizer/install-stabilizer.ps1",
+                                             "bytes":  3502,
+                                             "sha256":  "43BDCC343DE33DB918A225F2E632FFE8C70CAF7B688A9C8FA4A33F8C998C83E6"
+                                         },
+                                         {
+                                             "path":  "stabilizer/MachineState.ps1",
+                                             "bytes":  5744,
+                                             "sha256":  "30F46C7EE591D006AFB64CBDB279E781674B5987846433352BEA16AA5D5C150F"
+                                         },
+                                         {
+                                             "path":  "stabilizer/Stabilize.ps1",
+                                             "bytes":  8578,
+                                             "sha256":  "6544ABE5E7554FA288DFD5DF087EA67AC11FB70F5FDB2CC50F76BA16FF1A5852"
+                                         },
+                                         {
+                                             "path":  "stabilizer/uninstall-stabilizer.ps1",
+                                             "bytes":  674,
+                                             "sha256":  "C7B399CF6983C4274FC3DD82E151FCA513746D75EBAB01446488A3D4A90B0653"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "remote-keepalive",
+                           "name":  "远程访问启动看护（登录/开机后按官方开关状态恢复 RemotePC）",
+                           "description":  "SYSTEM 计划任务 HwPcMod-RemoteKeepAlive：仅当 RemotePC_Service 启动类型为 Automatic（用户在官方设置里开启）且未运行时拉起；每 30 秒重试，覆盖开机/登录阶段华为账号尚未就绪导致服务 2010 退出的竞态。不伪造登录、不修改用户开关；用户关闭后服务为 Demand，看护不动作。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "不绕过账号登录；账号未就绪时只重试启动",
+                                         "用户 OFF（Demand）时绝不启动",
+                                         "卸载移除任务/进程，不改动服务自身配置"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\remote-keepalive"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\remote-keepalive\\install-remote-keepalive.ps1",
+                                             "args":  [
+
+                                                      ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\remote-keepalive\\uninstall-remote-keepalive.ps1",
+                                             "undoArgs":  [
+
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "remote-keepalive/HwPcModUserGuard.ps1",
+                                             "bytes":  10114,
+                                             "sha256":  "F7DC0E90C3F0ACDB5AA12530987BEE5AFC9721E93241D9E92F194451861BB76B"
+                                         },
+                                         {
+                                             "path":  "remote-keepalive/HwSettingsUiWatchdog.ps1",
+                                             "bytes":  2589,
+                                             "sha256":  "AB812D1FD37FF430094B933A9D6A21ABAD871F72DA58E808419715CF61321535"
+                                         },
+                                         {
+                                             "path":  "remote-keepalive/install-remote-keepalive.ps1",
+                                             "bytes":  5111,
+                                             "sha256":  "3DD846C0029D386874A62E4FC66B657AE15059C2CF449D99EC446CAADFE552A8"
+                                         },
+                                         {
+                                             "path":  "remote-keepalive/RemoteKeepAlive.ps1",
+                                             "bytes":  2908,
+                                             "sha256":  "6DC7EF61831CE78011C3F94E9DDA2027D2BD4395EF16026B37C2F871049022F2"
+                                         },
+                                         {
+                                             "path":  "remote-keepalive/RemotePCForceOn.ps1",
+                                             "bytes":  1514,
+                                             "sha256":  "41A6385DF17290C9680E1D3A3ED90D0F348742996F8B095A86DE54A8AD2F4B00"
+                                         },
+                                         {
+                                             "path":  "remote-keepalive/uninstall-remote-keepalive.ps1",
+                                             "bytes":  1885,
+                                             "sha256":  "726A97B7B8C171F778F214720F8F93223D2A120DAD6D4EDFF8891786B8909625"
+                                         }
+                                     ],
+                           "optional":  true
+                       },
+                       {
+                           "id":  "nfcqr",
+                           "name":  "NFC 扫码连接（电脑管家原生页面 + 一次性二维码）",
+                           "description":  "把电脑管家“其他连接方式”中的碰一碰页替换为 NFC 扫码页；安装/登录时用 QRCoder 生成一次二维码后退出，无常驻进程。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "仅修改 oneHopConnect.xml 和碰一碰菜单文案；原始 XML 备份在同目录 native-layout-backup，卸载自动恢复。",
+                                         "二维码按本机 SN/蓝牙 MAC 动态生成，不打包固定图片；mac_mode=auto 时登录会重新生成。",
+                                         "不再使用 69MB 的 .NET 常驻助手，安装包和内存占用更低。"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "type":  "copytree",
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\nfcqr"
+                                         },
+                                         {
+                                             "type":  "run",
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\nfcqr\\install-nfcqr.ps1",
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\nfcqr\\uninstall-nfcqr.ps1",
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ]
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "nfcqr/apply-native-page.ps1",
+                                             "bytes":  4834,
+                                             "sha256":  "F2FE30AF318F732B63506B5F4B0363F4D3C39FC249455470121276D87DDBD69E"
+                                         },
+                                         {
+                                             "path":  "nfcqr/install-nfcqr.ps1",
+                                             "bytes":  2792,
+                                             "sha256":  "042D0555299B9776A89C8F0B3C7CE0B77338F43A80E608BAC7D0D9BD763DD7E0"
+                                         },
+                                         {
+                                             "path":  "nfcqr/native-layout-backup/nearPairWnd.xml",
+                                             "bytes":  6309,
+                                             "sha256":  "B873D3C6D79071DA0905AF705ABB21C2303CCE6E1F9578C7A80E3148D9E0B831"
+                                         },
+                                         {
+                                             "path":  "nfcqr/native-layout-backup/nearPairWnd1.xml",
+                                             "bytes":  6176,
+                                             "sha256":  "9DAE94C6060E922E8706F99A13FF803D03BA5C96D04494AB7E11597B9D41F685"
+                                         },
+                                         {
+                                             "path":  "nfcqr/native-layout-backup/oneHopConnect.xml",
+                                             "bytes":  9661,
+                                             "sha256":  "53628010C33729519E537C78A231E8AD7D99E94A6D02BD9F9EAA2933BDEDA3CC"
+                                         },
+                                         {
+                                             "path":  "nfcqr/nativeOneHopPage.xml",
+                                             "bytes":  2360,
+                                             "sha256":  "7C448C4569C1E6931EA03808BDA73D75B1D014E93733EB07534A6859053AA4A0"
+                                         },
+                                         {
+                                             "path":  "nfcqr/pcm-version-expected.txt",
+                                             "bytes":  11,
+                                             "sha256":  "25737E481A9992CAEB1B734EF9F88FF1DB6DB6FF938BB4CEABCDCDC8B6073DBB"
+                                         },
+                                         {
+                                             "path":  "nfcqr/QRCoder.dll",
+                                             "bytes":  144384,
+                                             "sha256":  "561ACFE4B1A14C837B189FB9FC5C6D3E82440184BBDE61912DE723D62D6368B3"
+                                         },
+                                         {
+                                             "path":  "nfcqr/uninstall-nfcqr.ps1",
+                                             "bytes":  1588,
+                                             "sha256":  "B62E8D42CAE0CB9F697AF79DFCCD624FFA9995E3F45B4C2DFCABAB2C806B2D2F"
+                                         },
+                                         {
+                                             "path":  "nfcqr/update-nfc-qr.ps1",
+                                             "bytes":  9591,
+                                             "sha256":  "B9FEF010F5B383D3884D162A0E43C6B8B08FF41CB4888EA1AE64444AAC77013D"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "popupguard",
+                           "name":  "自研原生弹窗拦截",
+                           "description":  "Source-pinned complete-install component; runtime errors are fatal and reversible where owned",
+                           "risk":  "medium",
+                           "default":  true,
+                           "status":  "ready",
+                           "notes":  [
+                                         "No BIOS or global network reconfiguration",
+                                         "Hardware, account and service availability require real-device acceptance"
+                                     ],
+                           "steps":  [
+                                         {
+                                             "dstDir":  "%ProgramData%\\HwPcMod\\installer\\popupguard",
+                                             "type":  "copytree"
+                                         },
+                                         {
+                                             "args":  [
+                                                          "-PcManagerDir",
+                                                          "{PCM}"
+                                                      ],
+                                             "script":  "%ProgramData%\\HwPcMod\\installer\\popupguard\\install-popupguard.ps1",
+                                             "undoArgs":  [
+                                                              "-PcManagerDir",
+                                                              "{PCM}"
+                                                          ],
+                                             "undoScript":  "%ProgramData%\\HwPcMod\\installer\\popupguard\\uninstall-popupguard.ps1",
+                                             "type":  "run"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "popupguard/Common.ps1",
+                                             "bytes":  10297,
+                                             "sha256":  "946328DA2F7ADE76C6824C4A8D27FB692C59276879C289CC8A6B77677B31D90F"
+                                         },
+                                         {
+                                             "path":  "popupguard/Component.ps1",
+                                             "bytes":  19722,
+                                             "sha256":  "C2E6C3633975921998F9ED8E1080BC49F8040F29F72662FAC8D79CB73206F79B"
+                                         },
+                                         {
+                                             "path":  "popupguard/install-popupguard.ps1",
+                                             "bytes":  174,
+                                             "sha256":  "928FFD0628DD98CFE6518459C4A4F5408C5E09FEB65AF4690873706A8F1BBA45"
+                                         },
+                                         {
+                                             "path":  "popupguard/PopupGuard.exe",
+                                             "bytes":  45568,
+                                             "sha256":  "C0561ED658EED688DA53280CB6189003C8D4F25D2E956A5B42C990DAAA3D6D0C"
+                                         },
+                                         {
+                                             "path":  "popupguard/PopupGuardRecords.exe",
+                                             "bytes":  14848,
+                                             "sha256":  "3B953DC593DD26E379CB5DFAA7739745BEF1261D5304CE4328407A77ADCBCBEE"
+                                         },
+                                         {
+                                             "path":  "popupguard/Start-PopupGuard.ps1",
+                                             "bytes":  1199,
+                                             "sha256":  "0AEF76E0AE2AD0553E68ED2D1C91BB8776D4F5D56DA4A9DBE8E822EEB780D10E"
+                                         },
+                                         {
+                                             "path":  "popupguard/PopupGuardUserLauncher.exe",
+                                             "bytes":  6144,
+                                             "sha256":  "920A6D4BAC9CC3267E145A66D4EB9B92ACF987A3A09AA2D5FCAEA946E82EBE68"
+                                         },
+                                         {
+                                             "path":  "popupguard/uninstall-popupguard.ps1",
+                                             "bytes":  176,
+                                             "sha256":  "0B7334732AC3D78C0284C7F55B76CDE3A3A66D8B40F95AC33CF1B7EBACD76D11"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  "about",
+                           "name":  "HwPcMod 关于窗口",
+                           "description":  "产品版本、华为电脑管家底座版本和使用声明。",
+                           "risk":  "low",
+                           "default":  true,
+                           "status":  "ready",
+                           "steps":  [
+                                         {
+                                             "type":  "copy",
+                                             "src":  "guanyuWnd.xml",
+                                             "dst":  "{PCM}\\res\\layout\\guanyuWnd.xml"
+                                         },
+                                         {
+                                             "type":  "copy",
+                                             "src":  "guanyuWnd_whitelogo.xml",
+                                             "dst":  "{PCM}\\res\\layout\\guanyuWnd_whitelogo.xml"
+                                         }
+                                     ],
+                           "files":  [
+                                         {
+                                             "path":  "about/guanyuWnd.xml",
+                                             "bytes":  8614,
+                                             "sha256":  "64A0C9899BA80B66DDD037B0BBE3FDF9BB22DC2DA5103A80CDEB81B674AD70EF"
+                                         },
+                                         {
+                                             "path":  "about/guanyuWnd_whitelogo.xml",
+                                             "bytes":  4703,
+                                             "sha256":  "3F8249FC227D3330B2A4B53D77B23FA77B7E5E0FF6526240B64D50633ABB262D"
+                                         }
+                                     ]
+                       }
+                   ],
+    "caveats":  [
+                    "Account sign-in is user-operated; stale credentials may require official same-account sign-in again",
+                    "Hardware-dependent functions cannot be guaranteed on unsupported devices",
+                    "HUAWEI SOUND enhancement requires .NET 8 x64 and separately licensed VB-CABLE; when either is absent it is explicitly reported as skipped, while all other components still install"
+                ]
+}

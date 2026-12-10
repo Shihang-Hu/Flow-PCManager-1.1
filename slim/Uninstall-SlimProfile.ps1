@@ -10,8 +10,9 @@
     official PC Manager.
 
 .PARAMETER PackageDir
-    Upstream FLOW 1.1 package directory.  Defaults to the package recorded in
-    C:\ProgramData\HwPcMod\slim-profile\slim-profile-state.json.
+    Payload directory.  Defaults to the package recorded in
+    C:\ProgramData\HwPcMod\slim-profile\slim-profile-state.json, then to the
+    vendored <repo>\slim\vendor, then to the local extracted upstream payload.
 
 .PARAMETER DryRun
     Print the plan and skip all changes.
@@ -45,8 +46,13 @@ if (-not $DryRun -and -not (New-Object Security.Principal.WindowsPrincipal($id))
 $state = $null
 if (Test-Path -LiteralPath $stateFile) { try { $state = Get-Content -LiteralPath $stateFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { } }
 if (-not $PackageDir) {
-    if ($state -and $state.packageDir) { $PackageDir = [string]$state.packageDir }
-    else { $PackageDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'build\tools\flow-core-extract\{app}' }
+    if ($state -and $state.packageDir -and (Test-Path -LiteralPath (Join-Path ([string]$state.packageDir) 'mods\Install.ps1'))) {
+        $PackageDir = [string]$state.packageDir
+    } elseif (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'vendor\mods\Install.ps1')) {
+        $PackageDir = Join-Path $PSScriptRoot 'vendor'
+    } else {
+        $PackageDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'build\tools\flow-core-extract\{app}'
+    }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $PackageDir 'mods\Install.ps1'))) { throw ('上游包目录无效: ' + $PackageDir) }
 $pcm = [IO.Path]::GetFullPath($PcManagerDir).TrimEnd('\')

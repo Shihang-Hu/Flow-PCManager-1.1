@@ -1,0 +1,60 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "native-baseline",
+    "generatedAt":  "2026-10-30T20:24:05.0417240+08:00",
+    "installOrderAfter":  null,
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "OperationHomePage.dll",
+                      "dest":  "{PCM}\\plugins\\OperationHomePage.dll",
+                      "bytes":  626624,
+                      "sha256":  "BD74185268435D54CC45BF170FE3F498A8DAF4AB145091B6FAEB5E475DBCD43C",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "OperationHomePageUI.xml",
+                      "dest":  "{PCM}\\res\\layout\\OperationHomePage\\OperationHomePageUI.xml",
+                      "bytes":  815,
+                      "sha256":  "C93B360CDF170C8A4C0BBCA4F23CBB9AC14B5AA98B3F275DF9E9C036CF1F5E43",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "OperationHomePageUIWithAiZone.xml",
+                      "dest":  "{PCM}\\res\\layout\\OperationHomePage\\OperationHomePageUIWithAiZone.xml",
+                      "bytes":  2319,
+                      "sha256":  "F464B153C4652ADC5709D26C619C46AA384FE174012D0474247438AC5BD78570",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "mainpage.xml",
+                      "dest":  "{PCM}\\res\\layout\\mainpage.xml",
+                      "bytes":  30516,
+                      "sha256":  "0D0ED5741B9EEB0EC9F98DEA349585CA60F1804A2F2BFDEA182C21816950E639",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "FreeTouchProductName.ini",
+                      "dest":  "{PCM}\\config\\FreeTouchProductName.ini",
+                      "bytes":  269,
+                      "sha256":  "50385BD9133EB9174E31BC299ACF734CB348966822A0E66F40504C41C6804192",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "softshelf_version.dat",
+                      "dest":  "{PCM}\\config\\local_config\\softshelf_version.dat",
+                      "bytes":  27824,
+                      "sha256":  "CD899BB6EB56AE7084265A5B8D9A526A5C4F0FE38E536CA70AE7D80D945C94CB",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "ProductAdaptMgr.dll",
+                      "dest":  "{PCM}\\ProductAdaptMgr.dll",
+                      "bytes":  999360,
+                      "sha256":  "257E98E40948B34C6F73AA897ECC58BFD15A2F0673F7013143F02FFE3902A1C6",
+                      "backup":  true
+                  }
+              ]
+}

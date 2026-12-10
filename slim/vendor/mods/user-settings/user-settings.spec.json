@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "user-settings",
+    "generatedAt":  "2026-10-30T20:24:05.3104422+08:00",
+    "installOrderAfter":  "color-modes",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

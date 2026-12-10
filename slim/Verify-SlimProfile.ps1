@@ -10,8 +10,8 @@
     logon guard task.
 
 .PARAMETER PackageDir
-    Upstream FLOW 1.1 package directory.  Defaults to the package recorded by
-    the last Install-SlimProfile run, then to
+    Payload directory.  Defaults to the package recorded by the last
+    Install-SlimProfile run, then to the vendored <repo>\slim\vendor, then to
     <repo>\build\tools\flow-core-extract\{app}.
 
 .PARAMETER PcManagerDir
@@ -45,8 +45,13 @@ $profile = Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8 | ConvertFr
 $extrasList = @($profile.extras | ForEach-Object { [string]$_ })
 
 if (-not $PackageDir) {
-    if ($state -and $state.packageDir) { $PackageDir = [string]$state.packageDir }
-    else { $PackageDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'build\tools\flow-core-extract\{app}' }
+    if ($state -and $state.packageDir -and (Test-Path -LiteralPath (Join-Path ([string]$state.packageDir) 'mods\Install.ps1'))) {
+        $PackageDir = [string]$state.packageDir
+    } elseif (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'vendor\mods\Install.ps1')) {
+        $PackageDir = Join-Path $PSScriptRoot 'vendor'
+    } else {
+        $PackageDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'build\tools\flow-core-extract\{app}'
+    }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $PackageDir 'mods\Install.ps1'))) { throw ('上游包目录无效: ' + $PackageDir) }
 $pcm = [IO.Path]::GetFullPath($PcManagerDir).TrimEnd('\')

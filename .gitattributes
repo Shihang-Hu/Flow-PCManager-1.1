@@ -1,0 +1,3 @@
+# Keep the vendored upstream FLOW payload byte-identical so that
+# slim/vendor/VENDOR-SHA256.txt stays valid on every checkout.
+slim/vendor/** -text

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+    <VerticalLayout width="824">
+        <Text name="TopTitle" text="BIND='IDS_OPERATION_HOME_PAGE_TITLE'" font="20" textcolor="#ff000000" width="728" height="48" valign="vcenter" align="left" padding="48,52,48,0"/>
+        <HorizontalLayout name="HomePageTopLayout" width="744" height="200" padding="40,20,40,0"></HorizontalLayout>
+
+        <Text text="BIND='IDS_OPERATION_HOME_PAGE_AI_ASSISTANT'" width="728" height="24" font="17" textcolor="#ff191919" padding="48,20,48,0"/>
+        <HorizontalLayout name="HomePageMiddleLayout" width="744" height="64" padding="48,12,48,0"></HorizontalLayout>
+        <HorizontalLayout name="HomePageTextInputLayout" width="744" height="36" padding="48,12,48,0"></HorizontalLayout>
+
+        <HorizontalLayout height = "24" padding="48,28,48,0">
+            <Text text="BIND='IDS_OPERATION_HOME_PAGE_RECOMMEND_FUNCTION'" width="300" height="24" font="17" textcolor="#ff191919"/>
+            <Control/>
+            <Button name="PrevPageButton" width="24" height="24"
+            normalimage="file='drawable\\doctor\\arrows\\ic_arrow_left normal@1x.png' reverse='true'"
+            hotimage="file='drawable\\doctor\\arrows\\ic_arrow_left hover@1x.png' reverse='true'"
+            pushedimage="file='drawable\\doctor\\arrows\\ic_arrow_left press@1x.png' reverse='true'"
+            disabledimage="file='drawable\\doctor\\arrows\\ic_arrow_left disable@1x.png' reverse='true'"/>
+            <VerticalLayout width="10"></VerticalLayout>
+            <Button name="NextPageButton" width="24" height="24"
+            normalimage="file='drawable\\doctor\\arrows\\ic_arrow_right normal@1x.png' reverse='true'"
+            hotimage="file='drawable\\doctor\\arrows\\ic_arrow_right hover@1x.png' reverse='true'"
+            pushedimage="file='drawable\\doctor\\arrows\\ic_arrow_right press@1x.png' reverse='true'"
+            disabledimage="file='drawable\\doctor\\arrows\\ic_arrow_right disable@1x.png' reverse='true'"/>
+        </HorizontalLayout>
+        <HorizontalLayout name="HomePageBottomLayout" width="744" height="80" padding="40,4,40,0"></HorizontalLayout>
+        <HorizontalLayout name="HomePageBottomLayoutSec" width="744" height="80" padding="40,4,40,0"></HorizontalLayout>
+    </VerticalLayout>
+</Window>

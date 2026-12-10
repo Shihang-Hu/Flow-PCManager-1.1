@@ -1,0 +1,25 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "native-datfix",
+    "generatedAt":  "2026-10-30T20:24:05.0722533+08:00",
+    "installOrderAfter":  "native-baseline",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "MachineTypeList.dat",
+                      "dest":  "{PCM}\\config\\product_adapter\\MachineTypeList.dat",
+                      "bytes":  15584,
+                      "sha256":  "EF640952F22C81ABCDEFE65E358A74162C3D127A428CFA893E7B756E2632C5D8",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "FeatureSwitch.dat",
+                      "dest":  "{PCM}\\config\\product_adapter\\FeatureSwitch.dat",
+                      "bytes":  5744,
+                      "sha256":  "38995032159DB9A5D5F224A5E73EC45986D8C890635E3991A1D5735AE6BAE479",
+                      "backup":  true
+                  }
+              ]
+}

@@ -1,0 +1,253 @@
+{
+    "schemaVersion":  1,
+    "kind":  "pcmanager-mod-post-install-expectations",
+    "packageVersion":  "1.0.0",
+    "variant":  "full",
+    "generatedAt":  "2026-11-02T00:16:56.6001386+08:00",
+    "description":  "组件安装后逐文件断言扩展点（Install-V2!Assert-ComponentExpectations 消费）。v3.1.1 将追加 identity-v3 / gapfix / welook-hdr60 / welook-gear-fix 条目。",
+    "extensionPoints":  [
+                            "identity-v3",
+                            "gapfix",
+                            "color-modes",
+                            "user-settings",
+                            "welook-hdr60",
+                            "welook-gear-fix",
+                            "native-datfix-merged"
+                        ],
+    "entries":  [
+                    {
+                        "component":  "identity-v3.1",
+                        "required":  true,
+                        "path":  "{PCM}\\version.dll",
+                        "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC",
+                        "note":  "in-process identity version.dll"
+                    },
+                    {
+                        "component":  "identity-v3.1",
+                        "required":  true,
+                        "path":  "{PCM}\\HwPcModHook.dll",
+                        "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC",
+                        "note":  "in-process identity Prism hook"
+                    },
+                    {
+                        "component":  "identity-v3.1",
+                        "required":  true,
+                        "path":  "{PCM}\\HwPcModIdentityLoader.dll",
+                        "sha256":  "D74E13E0E92B17B1AF73618146F56BCEBD2C480DCCD4A1F84C97E02B855D0CA2",
+                        "note":  "Prism loader"
+                    },
+                    {
+                        "component":  "native-datfix",
+                        "required":  true,
+                        "path":  "{PCM}\\config\\product_adapter\\MachineTypeList.dat",
+                        "sha256":  "EF640952F22C81ABCDEFE65E358A74162C3D127A428CFA893E7B756E2632C5D8",
+                        "note":  "official encrypted data fix (signList)"
+                    },
+                    {
+                        "component":  "native-datfix",
+                        "required":  true,
+                        "path":  "{PCM}\\config\\product_adapter\\FeatureSwitch.dat",
+                        "sha256":  "38995032159DB9A5D5F224A5E73EC45986D8C890635E3991A1D5735AE6BAE479",
+                        "note":  "official encrypted data fix"
+                    },
+                    {
+                        "component":  "display-mgmt",
+                        "required":  true,
+                        "path":  "{PCM}\\HwSettings.exe",
+                        "sha256":  "B7F529D133C976FB57365600D6D039A11F30D473ACCFFCE4BB79BA11C3C562BA",
+                        "note":  "legacy settings host with driver preference adapter"
+                    },
+                    {
+                        "component":  "display-mgmt",
+                        "required":  true,
+                        "path":  "{PCM}\\res\\layout\\setting2.xml",
+                        "sha256":  "B7FB1BE370D2D5D73D95AE16B808EE997248498FBAB5044998F1DC84161E0C2D",
+                        "note":  "display-mgmt paired layout"
+                    },
+                    {
+                        "component":  "update-lock",
+                        "required":  true,
+                        "path":  "C:\\ProgramData\\HwPcMod\\update-lock\\update-lock-state.json",
+                        "sha256":  "",
+                        "note":  "update-lock state (presence check)"
+                    },
+                    {
+                        "component":  "welook-native4k",
+                        "required":  true,
+                        "path":  "{PCM}\\WeLook.exe",
+                        "sha256":  "A4FF228C9F1E27D93D5018C351667D3826B46468CA59A1D7C8DDF5E09E3B3723",
+                        "note":  "4K toolkit"
+                    },
+                    {
+                        "component":  "welook-native4k",
+                        "required":  true,
+                        "path":  "{PCM}\\Recorder.dll",
+                        "sha256":  "5B085C65BA0EE8F3685991C9F26F5CBB32231B253168B30F9F533A93722EBE7F",
+                        "note":  "4K toolkit"
+                    },
+                    {
+                        "component":  "user-settings",
+                        "type":  "registry",
+                        "required":  true,
+                        "path":  "HKCU:\\Software\\Huawei\\PCManager\\MDC",
+                        "name":  "SnipperSelection",
+                        "value":  "1",
+                        "note":  "1=Huawei ScreenSnipper (native screenshot UI)"
+                    },
+                    {
+                        "component":  "user-settings",
+                        "type":  "registry",
+                        "required":  false,
+                        "path":  "HKCU:\\Software\\Huawei\\PCManager\\setting",
+                        "name":  "HwshareSwitchValue",
+                        "value":  "1",
+                        "note":  "Huawei Share user switch (optional: PCManager 首启可能重置为 0，仅 WARN)"
+                    },
+                    {
+                        "component":  "user-settings",
+                        "type":  "registry",
+                        "required":  false,
+                        "path":  "HKCU:\\Software\\Huawei\\PCManager\\HiShare",
+                        "name":  "AutoDiscovery",
+                        "value":  "1",
+                        "note":  "nearby auto discovery (optional: PCManager 首启可能重置，仅 WARN)"
+                    },
+                    {
+                        "component":  "user-settings",
+                        "type":  "registry",
+                        "required":  true,
+                        "path":  "HKCU:\\Software\\Huawei\\PCManager\\setting",
+                        "name":  "recordclipboards",
+                        "value":  "1",
+                        "note":  "clipboard history recording"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Windows\\System32\\spool\\drivers\\color\\digest.sha",
+                        "sha256":  "4628A757AD0D3365A13E028C1528D43A7E07B9AD09309138791F8DE62C7470E4",
+                        "note":  "extended colorfield ICC digest (offset 67 format)"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Windows\\System32\\spool\\drivers\\color\\Photo.icc",
+                        "sha256":  "",
+                        "note":  "extended ICC Photo.icc present"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Program Files\\Huawei\\HwLcdEnhancement\\config\\product_adapter\\MachineTypeList.dat",
+                        "sha256":  "38C2256FDE55EDA569448C9BBD86697257712E833C1BB876851E93A1BDBA5678",
+                        "note":  "HwLcdEnhancement MachineTypeList patch @product_adapter (effective path; v3.2 fix)"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Program Files\\Huawei\\HwSmartAudio\\config\\product_adapter\\MachineTypeList.dat",
+                        "sha256":  "5CCE73DD6B9387701B57ED5F31EFA14F3B51F5AD52CF248D1D5D835E6C5C0859",
+                        "note":  "HwSmartAudio MachineTypeList patch @product_adapter (effective path; v3.2 fix)"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Program Files\\Huawei\\HwLcdEnhancement\\config\\MachineTypeList.dat",
+                        "sha256":  "38C2256FDE55EDA569448C9BBD86697257712E833C1BB876851E93A1BDBA5678",
+                        "note":  "HwLcdEnhancement MachineTypeList root copy (compat, optional)"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\Program Files\\Huawei\\HwSmartAudio\\config\\MachineTypeList.dat",
+                        "sha256":  "5CCE73DD6B9387701B57ED5F31EFA14F3B51F5AD52CF248D1D5D835E6C5C0859",
+                        "note":  "HwSmartAudio MachineTypeList root copy (compat, optional)"
+                    },
+                    {
+                        "component":  "colorfield-fix",
+                        "required":  false,
+                        "path":  "C:\\ProgramData\\Comms\\HwLcdEnhancement\\IccFileUpdate.xml",
+                        "sha256":  "",
+                        "note":  "isIccFileUpdated=1"
+                    },
+                    {
+                        "component":  "stabilizer",
+                        "required":  false,
+                        "path":  "C:\\Program Files\\Huawei\\HwLcdEnhancement\\Util_WPF.dll",
+                        "sha256":  "360DBB0132DDF4596E06B25B92F172CFD4FFE43DD2B09B60043618C992E81FA2",
+                        "note":  "hybrid Util_WPF: 5 modes + controlCenter tile kept (stabilizer repairs after official update; HwLcdEnhancement may be absent until official component download -\u003e optional)"
+                    },
+                    {
+                        "component":  "welook-engine",
+                        "required":  true,
+                        "path":  "%LOCALAPPDATA%\\HwPcMod\\welook_cfr.dll",
+                        "sha256":  "5504C1095CBA662FF12303B57C9773444CD299A435DD3409EADA1E16D3297DF1",
+                        "note":  "R3 helper v7: gear/blue-glow fix + CFR + engine controller (user-scope)"
+                    },
+                    {
+                        "component":  "welook-engine",
+                        "required":  true,
+                        "path":  "%LOCALAPPDATA%\\HwPcMod\\HwPcModRec.exe",
+                        "sha256":  "E945EA0FCDA6AC261F3AC50193901A255257C6300F4872577B6B1019E7B5B920",
+                        "note":  "R3.1 exact-colour HDR 60fps engine v3.1, 32,256B (native-stale/WaitFileStable fix) (user-scope)"
+                    },
+                    {
+                        "component":  "welook-engine",
+                        "required":  true,
+                        "path":  "{PCM}\\HwPcMod\\HwrecSettings.exe",
+                        "sha256":  "9E8056EC7D33ADB6F5AE423CD7BB10A9F1F0B292A58255C120D8302683ACB3F6",
+                        "note":  "R3 minimal settings GUI (30/60/120 fps; machine-scope)"
+                    },
+                    {
+                        "component":  "welook-engine",
+                        "required":  true,
+                        "path":  "{PCM}\\HwPcMod\\ffmpeg.exe",
+                        "sha256":  "8BC19D4E2A4C30873EC1EB847A5FBBDF8FEAF333C6A323795B4784A3D46FFC3E",
+                        "note":  "R3 engine dependency: bundled ffmpeg 5.1 (from welook-native4k)"
+                    },
+                    {
+                        "component":  "welook-engine",
+                        "required":  false,
+                        "path":  "%LOCALAPPDATA%\\HwPcMod\\welook.ini.template",
+                        "sha256":  "D5C82306936EEF2BDAA44CC722EF34E432F108352D098D881BE6C4746F6248D3",
+                        "note":  "R3 welook.ini template (ini itself only created when missing)"
+                    },
+                    {
+                        "component":  "collaboration-unlock",
+                        "type":  "registry",
+                        "required":  true,
+                        "path":  "HKLM:\\SOFTWARE\\WUCS",
+                        "name":  "installService",
+                        "value":  "TRUE"
+                    },
+                    {
+                        "component":  "collaboration-unlock",
+                        "type":  "registry",
+                        "required":  true,
+                        "path":  "HKLM:\\SOFTWARE\\WOW6432Node\\WUCS",
+                        "name":  "installService",
+                        "value":  "TRUE"
+                    },
+                    {
+                        "component":  "display-mgmt",
+                        "required":  true,
+                        "path":  "{PCM}\\HwPcMod\\SettingsBridge.dll",
+                        "sha256":  "F5639AA4CE801144A0B3D271339D5B5D686FDD0EE8E30C4BEB1623DD26679DC3",
+                        "note":  "1.1 update preference adapter"
+                    },
+                    {
+                        "component":  "about",
+                        "required":  true,
+                        "path":  "{PCM}\\res\\layout\\guanyuWnd.xml",
+                        "sha256":  "64A0C9899BA80B66DDD037B0BBE3FDF9BB22DC2DA5103A80CDEB81B674AD70EF",
+                        "note":  "HwPcMod 1.1 about dialog"
+                    },
+                    {
+                        "component":  "about",
+                        "required":  true,
+                        "path":  "{PCM}\\res\\layout\\guanyuWnd_whitelogo.xml",
+                        "sha256":  "3F8249FC227D3330B2A4B53D77B23FA77B7E5E0FF6526240B64D50633ABB262D",
+                        "note":  "HwPcMod 1.1 about dialog"
+                    }
+                ]
+}

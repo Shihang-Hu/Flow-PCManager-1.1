@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="1024,640" disabledfontcolor="#FFCAE5FE" showshadow="true" linkfontcolor="#FF007DFF" linkhoverfontcolor="#FF3397ff" caption="0,0,912,1" shadowimage="drawable/mainpage/img_inactivated_bk.png" shadowcorner="54,30,54,78" blur="true">
+  <Include source="layout/font.xml" count="1" />
+  <Default name="VScrollBar" shared="true" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; width=&quot;8&quot; thumbnormalimage=&quot;file='drawable/public/pic_VScrollBar.png' corner='1,4,1,4'&quot; thumbhotimage=&quot;file='drawable/public/pic_VScrollBar.png' corner='1,4,1,4'&quot; thumbpushedimage=&quot;file='drawable/public/pic_VScrollBar.png' corner='1,4,1,4'&quot; thumbdisabledimage=&quot;file='drawable/public/pic_VScrollBar.png' corner='1,4,1,4'&quot;" />
+  <Default  name="HScrollBar" shared="true" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; width=&quot;8&quot; thumbnormalimage=&quot;file='drawable/public/pic_HScrollBar.png' corner='2,2,2,2'&quot; thumbhotimage=&quot;file='drawable/public/pic_HScrollBar.png' corner='2,2,2,2'&quot; thumbpushedimage=&quot;file='drawable/public/pic_HScrollBar.png' corner='0,5,0,5'&quot; thumbdisabledimage=&quot;file='drawable/public/pic_HScrollBar.png' corner='0,5,0,5'&quot;" />
+
+  <VerticalLayout name="mainwnd" colorhsl="true" menu="true" bordercolor="#FF959697" bordersize="1" borderrounded="2,2" inset="1,1,1,1">
+    <HorizontalLayout>
+	  <VerticalLayout name="left_nav_bar" width="200">
+	  <VerticalLayout height="48"/>
+        <HorizontalLayout height="24" width ="200" name="head_logo">
+            <HorizontalLayout width="16" hegiht="24"/>
+                            <Label width ="24" height ="24" padding = "0,0,0,0"  bkimage="file='drawable/mainpage/logo.png'"/>
+                            <Label name="tab_logo" text="bind='IDS_TAB_LOGO'" padding = "8,0,0,0" valign="vcenter" endellipsis="true" font="9" textpadding="0,4,0,4" wordbreak="false" textcolor="#99000000"/>
+            <HorizontalLayout width="16" hegiht="24"/>
+        </HorizontalLayout>
+       <VerticalLayout height="24"/>
+
+        <HorizontalLayout name="LeftBarItem_AccountHead"  height="84">
+            <VerticalLayout  width="16" />
+
+            <VerticalLayout>
+            <VerticalLayout height="32" width="168">
+                <HorizontalLayout height ="32" float = "true" pos="0,0,56,32">
+                    <Label name="ctl_AccountHead" height="32" width ="32" bkimage="file='drawable/myaccount/ic_account_user_new_1.png'" ellipsemask="true"/>
+                    <Control/>
+			   </HorizontalLayout>
+			    <HorizontalLayout height ="32" float = "true" pos="0,0,56,32">
+			    <Option name="AccountHeadOption" height="32" width="32" group="removeFromMenuTitle" />
+				<Control/>
+			 </HorizontalLayout>
+			 <!-- 个人中心 -->
+			 <VerticalLayout name = "lyt_PersonalCenter"  height="32" padding = "40,0,0,0" visible = "true" >
+                <HorizontalLayout name = "bar_PersonalCenterUnInstall" height="32"  visible = "true" >
+                    <HorizontalLayout height="18" width="76" padding = "0,7,0,7">
+                        <Progress name="pro_PersonalCenterDownload" width="76" height="18" isstretchfore="false" bkimage="drawable/personalCenter/bg_user_disable@1.5x.png" foreimage="drawable/personalCenter/bg_user_normal@1.5x.png" value="0"/>
+                        <HorizontalLayout float="true" pos="0,0,76,18">
+                        <Text name="lab_PersonalCenterInstall" width="76" text="bind='IDS_PERSONAL_CENTER_DOWNLOAD_INSTALL" endellipsis="true" valign="vcenter" align="center" font="7" textpadding="0,0,0,0" textcolor="#FF000000" opacity="40"/>
+                        </HorizontalLayout>
+                   </HorizontalLayout>
+				   	<HorizontalLayout float="true" pos="0,7,76,25">
+						<Option name="btn_PersonalCenterDownLoad"/>
+					</HorizontalLayout>
+					<HorizontalLayout width= "4" />
+					<VerticalLayout width ="22" >
+						<Button name = "btn_PersonalCenterCancel" width ="22"  height ="22" padding = "0,5,0,5"  tooltip="bind='IDS_PERSONAL_CENTER_DOWNLOAD_CANCEL'" bkimage="file='drawable/personalCenter/ic_close.png'" opacity="60" visible = "false"/>
+					 </VerticalLayout>
+				</HorizontalLayout>
+				<VerticalLayout name = "bar_PersonalCenterInstalled" height="32" visible = "false" >
+					<Control/>
+					<HorizontalLayout height="18" name = "Ctl_PersonalCenterClick" >
+						<Text name="lab_PersonalCenterRun" width="66" float="true" pos="0,0,66,18" bkimage="file='drawable/personalCenter/bg_user_normal@1.5x.png'" text="bind='IDS_PERSONAL_CENTER" endellipsis="true" padding = "0,0,0,0" align="left" valign="vcenter" font="7" textpadding="8,0,0,0" textcolor="#FF0A59F7"/>
+						<Label name="arrow_PersonalCenter" float="true" pos="50,3,62,15" bkimage="file='drawable/personalCenter/icon_arrow@1.5x.png'"/>
+						<Control/>
+					</HorizontalLayout>
+					<HorizontalLayout height ="18" float = "true" pos="0,7,66,25">
+						<Option name="btn_PersonalCenterRun" />
+					</HorizontalLayout>
+					<VerticalLayout />
+				</VerticalLayout>
+            </VerticalLayout>
+            </VerticalLayout>
+
+			<HorizontalLayout height="24">
+            <Button  name="btn_AccountContent" text="bind='IDS_PC_CLOUD_ACCOUNT_CONTENT'" autocalcwidth="true" maxwidth="88" height="24"  textpadding="0,0,0,0" align="left" valign="vcenter" font="101" textcolor="#FF333333"  endellipsis="true"/>
+			<Label  name="AccountUnLogRedPoint" width="6" height="6" padding="8,9,0,0" bkround="6" bkcolor="#FFE84026" mouse="false"/>
+			<Control/>
+			</HorizontalLayout>
+            <VerticalLayout  name = "RightBar_AccountUnLogin" width="168" height="20" visible = "false">
+                <HorizontalLayout height= "4" />
+                <HorizontalLayout>
+                    <Button name="btn_AccountHiCloudTip" pos="0,38,40,32" text="bind='IDS_PC_CLOUD_LOGIN_DES'" width="148" height="16" textpadding="0,0,0,0" align="left" valign="vcenter" font="9" textcolor="#000000" opacity="60" endellipsis="true"/>
+                    <Control/>
+                </HorizontalLayout>
+			</VerticalLayout>
+
+            <VerticalLayout name = "RightBar_AccountLogin" width="168" height="30" visible = "false" >
+                <VerticalLayout name = "RightBar_HiCloudUnInstall" height="30"  visible = "false" >
+                    <HorizontalLayout height= "3" />
+                    <HorizontalLayout height="20">
+                        <Progress name="Pro_CloudDownload" width="98" height="20" isstretchfore="false" bkimage="drawable/hicloud/img_cloud_install_cn_selected1@1x.png" foreimage="drawable/hicloud/img_cloud_install_cn_blue1@1x.png" value="0"/>
+                        <Label  name="installHiCloudRedPoint" width="6" height="6" padding="8,7,0,0" bkround="6" bkcolor="#FFE84026" mouse="false"/>
+                        <HorizontalLayout float="true" pos="0,0,125,20">
+                            <Label width ="16" height ="11" padding = "8,4,0,1" bkimage="file='drawable/hicloud/ic_cloud_install@1x.png'"/>
+                            <Text name="Lab_HiCloudInstall" width="60" text="bind='IDS_PC_CLOUD_INSTALLING_TIP'" endellipsis="true" padding = "4,0,0,0" valign="vcenter" font="9" textpadding="0,0,0,1" textcolor="#000000" opacity="60"/>
+							<HorizontalLayout width="4"/>
+                        </HorizontalLayout>
+                        <HorizontalLayout float="true" pos="0,0,125,20">
+                              <Option name="btn_HiCloudDownLoad" />
+                        </HorizontalLayout>
+                        <VerticalLayout width="2"/>
+                        <Button  name = "btn_HiCloudCancel" visible ="false" width ="20"  height ="20" opacity="80" padding ="0,0,0,0" tooltip="bind='IDS_PC_CLOUD_INSTALLING_CANCEL'" valign="vcenter" align="center" bkimage="file='drawable/hicloud/ic_close.png'"/>
+                        <VerticalLayout />
+                   </HorizontalLayout>
+                </VerticalLayout>
+
+                <HorizontalLayout name="RightBar_HiCloudInstalled" height="30" visible="false" >
+                    <Option name="btn_HiCloudRun"  height="30" />
+                    <HorizontalLayout  height="30" float="true" pos="0,0,168,30" mouse="false">
+                        <VerticalLayout mouse="false">
+                            <HorizontalLayout height="4" mouse="false"/>
+                            <HorizontalLayout height="4" mouse="false">
+                                <Progress name="Pro_HicloudSpace" mouse="false" width="168" isstretchfore="false" height="4" bkimage="drawable\hicloud\img_cloud_install_cn_selected@1x.png" foreimage="drawable\hicloud\img_cloud_install_cn_blue@1x.png" value="0"/>
+                                <VerticalLayout mouse="false"/>
+                            </HorizontalLayout>
+                            <HorizontalLayout height="4" mouse="false"/>
+                            <HorizontalLayout height="18" mouse="false">
+                                <Button name="btn_HiCloudRunShow" font="102" text="bind='IDS_PC_CLOUD_USE_TIP'" textcolor="#FF0A59F7" textpadding="0,0,0,2" maxwidth="86" autocalcwidth="true" height="18" endellipsis="true" valign="vcenter" align="left" hottextcolor="#FF4775DB"/>
+	                            <Label  name="runHiCloudRedPoint" width="6" height="6" padding="2,6,0,6" bkround="6" bkcolor="#FFE84026" mouse="false"/>
+								<Control minwidth="4"/>
+                                <Label name="Lab_UseSpaceTip" align="center" maxwidth="70" autocalcwidth="true" height="18" font="9" textcolor="#4D000000" text="--" endellipsis="true"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                    </HorizontalLayout>
+                </HorizontalLayout>
+            </VerticalLayout>
+            </VerticalLayout>
+			<VerticalLayout  width="16"/>
+        </HorizontalLayout>
+
+        <HorizontalLayout height="20" name="AccSplit2"/>
+		<Option name="hideTitle" width="1"  height="1" group="menuTitle"/>
+		<VerticalLayout height="440" name="menuPanel">
+			<HorizontalLayout height="36" userdata="titleTag" >
+			<HorizontalLayout width="16"/>
+				<Option name="mymatebookTitle" height="36"  userdata="mymatebook"
+				  borderround="16,16" width="168"
+				  group="menuTitle"  selected="true" text="bind='IDS_MATEBOOK_TEXT'"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="#FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+				  normalimage=" file='drawable/mainpage/ic_matebook.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/mainpage/ic_matebook.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/mainpage/ic_matebook.png' reverse='true' dest='8,6,32,30'"
+				  selectedimage=" file='drawable/mainpage/ic_matebook_filled.png' reverse='true' dest='8,6,32,30'"/>
+				<HorizontalLayout width="16"/>
+			</HorizontalLayout>
+			<VerticalLayout  height="293" name="mymatebook" userdata="limited" visible="false" vscrollbar="false">
+			</VerticalLayout>
+
+			<VerticalLayout name="mycloudGroupTitle" padding="0,8,0,8" height="5">
+			<HorizontalLayout>
+			<HorizontalLayout width="16"/>
+				<Label height="1" bordersize="0,0,0,0" bkcolor="#19000000"/>
+				<HorizontalLayout width="16"/>
+				</HorizontalLayout>
+			</VerticalLayout>
+			<HorizontalLayout height="36" userdata="titleTag">
+			<HorizontalLayout width="16"/>
+				<Option name="mycloudTitle" height="36"  userdata="mycloud"
+				  borderround="16,16" width="168"
+				  group="menuTitle"  selected="true" text="bind='IDS_DRVUP_M04_S01'"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+				  normalimage=" file='drawable/mainpage/ic_drive.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/mainpage/ic_drive.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/mainpage/ic_drive.png' reverse='true' dest='8,6,32,30'"
+				  selectedimage=" file='drawable/mainpage/ic_drive_filled.png' reverse='true' dest='8,6,32,30'"/>
+				  <HorizontalLayout width="16"/>
+			</HorizontalLayout>
+			<HorizontalLayout height="293" name="mycloud" userdata="limited" visible="false" vscrollbar="false">
+			</HorizontalLayout>
+
+			<HorizontalLayout height="1" width="184"/>
+			<!-- AI空间 -->
+			<VerticalLayout name="AIAssistantLayout" height="36">
+				<Button name="AIAssistantBtn" height="36"  userdata="myservice"
+				  text="bind='IDS_AI_ASSISTANT_TITLE_TEXT'" borderround="16,16" width="168" padding="16,0,16,0"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1" disabledtextcolor="#FF333333" wordbreak="false"
+				  normalimage=" file='drawable/AiZone/ic_ai_zone.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/AiZone/ic_ai_zone.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/AiZone/ic_ai_zone.png' reverse='true' dest='8,6,32,30'"/>
+				<HorizontalLayout width="16"/>
+				<Label name="AIAssistantRedPoint" float="true" pos="148,15,154,21" width="6" height="6" bkround="6" bkcolor="#FFE84026" visible="false" mouse="false"/>
+			</VerticalLayout>
+			<HorizontalLayout height="1" width="184"/>
+			<!-- 多设备协同 -->
+			<HorizontalLayout height="36" userdata="titleTag" >
+			<HorizontalLayout width="16"/>
+				<Option name="myMultiDeviceTitle" height="36"  userdata="myMultiDevice"
+				  borderround="16,16" width="168"
+				  group="menuTitle"  selected="true" text="bind='IDS_SYNERGY_MULTI_DEVICE_TAB'"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="#FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+				  normalimage=" file='drawable/mainpage/ic_synergy.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/mainpage/ic_synergy.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/mainpage/ic_synergy.png' reverse='true' dest='8,6,32,30'"
+				  selectedimage=" file='drawable/mainpage/ic_synergy_filled.png' reverse='true' dest='8,6,32,30'"/>
+				<HorizontalLayout width="16"/>
+			</HorizontalLayout>
+			<VerticalLayout  height="293" name="myMultiDevice" userdata="limited" visible="false" vscrollbar="false">
+			</VerticalLayout>
+
+			<HorizontalLayout height="293" name="myPhone" userdata="limited" visible="false" vscrollbar="false">
+			</HorizontalLayout>
+
+		  <HorizontalLayout height="36" userdata="titleTag" visible="false">
+		  <HorizontalLayout width="16"/>
+			<Option name="myPadTitle" height="36"  userdata="myPad"
+			           borderround="16,16" width="168"
+					  group="menuTitle"  selected="true" text="bind='IDS_SCREEN_MY_PAD'"
+					  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+					  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+					  normalimage=" file='drawable/mainpage/ic_pad.png' reverse='true' dest='8,6,32,30'"
+					  hotimage=" file='drawable/mainpage/ic_pad.png' reverse='true' dest='8,6,32,30'"
+					  pushedimage=" file='drawable/mainpage/ic_pad.png' reverse='true' dest='8,6,32,30'"
+					  selectedimage=" file='drawable/mainpage/ic_pad_filled.png' reverse='true' dest='8,6,32,30'"/>
+			<HorizontalLayout height="36" float="true" pos="0,0,224,36" mouse="false" visible="false">
+			  <VerticalLayout width="16" mouse="false"/>
+			  <VerticalLayout width="24" mouse="false">
+				<HorizontalLayout mouse="false"/>
+				<Label height="24" bkimage=" file='drawable/mainpage/ico_navi_phone_dark@1.5x.png'" mouse="false"/>
+				<HorizontalLayout mouse="false"/>
+			  </VerticalLayout>
+			  <VerticalLayout width="16" mouse="false"/>
+			  <VerticalLayout width="136" mouse="false">
+				<Text text="bind='IDS_SCREEN_MY_PAD'" width="136" align="left" valign="vcenter" font="11" textcolor="#FFffffff" mouse="false" />
+				<Text name="main_pad_online_name" text="HUAWEI MATE 10" width="136" align="left" valign="vcenter" endellipsis="true" font="9" textcolor="#BFffffff" mouse="false" visible="false" />
+			  </VerticalLayout>
+			  <VerticalLayout mouse="false">
+				<HorizontalLayout mouse="false"/>
+				<HorizontalLayout height="10" mouse="false">
+				  <VerticalLayout mouse="false"/>
+				  <Label name="main_pad_online_icon" width="10" bkimage="file='drawable/mainpage/icon_online@2x.png'" visible="false" mouse="false"/>
+				  <VerticalLayout mouse="false"/>
+				</HorizontalLayout>
+				<HorizontalLayout/>
+			  </VerticalLayout>
+			</HorizontalLayout>
+			<HorizontalLayout width="16"/>
+		  </HorizontalLayout>
+		  <VerticalLayout height="293" name="myPad" userdata="limited" visible="false" vscrollbar="false">
+		  </VerticalLayout>
+
+		  <HorizontalLayout height="1" width="184"/>
+          <!-- 华为分享 -->
+        <HorizontalLayout height="36" userdata="titleTag">
+        <HorizontalLayout width="16"/>
+            <Button name="myHwShareTitle" height="36" userdata="myHwShare"
+                    borderround="16,16" width="168" text="bind='IDS_HWSHARE_LABLE_NAME'"
+                      font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+                      hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+                      normalimage=" file='drawable/mainpage/ic_tab_hwshare_gray_24@1.5x.png' reverse='true' dest='8,6,32,30'"
+                      hotimage=" file='drawable/mainpage/ic_tab_hwshare_gray_24@1.5x.png' reverse='true' dest='8,6,32,30'"/>
+            <HorizontalLayout height="36" float="true" pos="0,0,224,36" mouse="false" visible="false">
+              <VerticalLayout width="16" mouse="false"/>
+              <VerticalLayout width="24" mouse="false">
+                <HorizontalLayout mouse="false"/>
+                <Label height="24" bkimage=" file='drawable/mainpage/ico_navi_phone_dark@1.5x.png'" mouse="false"/>
+                <HorizontalLayout mouse="false"/>
+              </VerticalLayout>
+              <VerticalLayout width="16" mouse="false"/>
+              <VerticalLayout width="136" mouse="false">
+                <Text text="bind='IDS_HWSHARE_LABLE_NAME'" width="136" align="left" valign="vcenter" font="11" textcolor="#FFffffff" mouse="false" />
+                <Text width="136" align="left" valign="vcenter" endellipsis="true" font="9" textcolor="#BFffffff" mouse="false" visible="false" />
+              </VerticalLayout>
+              <VerticalLayout mouse="false">
+                <HorizontalLayout mouse="false"/>
+                <HorizontalLayout height="10" mouse="false">
+                  <VerticalLayout mouse="false"/>
+                  <Label width="10" bkimage="file='drawable/mainpage/icon_online@2x.png'" visible="false" mouse="false"/>
+                  <VerticalLayout mouse="false"/>
+                </HorizontalLayout>
+                <HorizontalLayout/>
+              </VerticalLayout>
+            </HorizontalLayout>
+            <HorizontalLayout width="16"/>
+        </HorizontalLayout>
+        <VerticalLayout height="293" name="myHwShare" userdata="limited" visible="false" vscrollbar="false">
+        </VerticalLayout>
+
+		<VerticalLayout name="myserviceGroupTitle" padding="0,8,0,8" height="1" visible="true">
+			<HorizontalLayout>
+		<HorizontalLayout width="16"/>
+			<Label height="1" bordersize="0,0,0,0" bkcolor="#19000000"/>
+			<HorizontalLayout width="16"/>
+			</HorizontalLayout>
+		</VerticalLayout>
+		<VerticalLayout height="293" name="mycomputer" userdata="titleTag" visible="false" vscrollbar="false">
+		</VerticalLayout>
+		<VerticalLayout height="110" name="MenuMyService" width="200">
+			<HorizontalLayout width="16"/>
+			<VerticalLayout name="MobileAppEngineLayout" height="36">
+				<Button name="MobileAppEngineBtn" height="36"  userdata="myservice"
+				  text="bind='IDS_MOBILE_APPENGINE_TITLE_TEXT'" borderround="16,16" width="168" padding="16,0,16,0"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1" disabledtextcolor="#FF333333" wordbreak="false"
+				  normalimage=" file='drawable/MobileAppEngine/ic_homepage_engine@2x.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/MobileAppEngine/ic_homepage_engine@2x.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/MobileAppEngine/ic_homepage_engine@2x.png' reverse='true' dest='8,6,32,30'"/>
+			</VerticalLayout>
+			<HorizontalLayout height="1" width="184"/>
+			<VerticalLayout name="AppGalleryLayout" height="36">
+				<Progress name="DownLoadProgress" isstretchfore="true" height="36" float="true" pos="16,0,184,36" visible="false"
+					foreimage="drawable\AppGalleryPlugin\Navigation bar_progress@1x.png" value="0"/>
+				<Button name="AppGallery" height="36"  userdata="myservice"
+				  text="bind='IDS_APP_GALLERY'" borderround="16,16" width="168" padding="16,0,16,0"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1" disabledtextcolor="#FF333333" wordbreak="false"
+				  normalimage=" file='drawable/AppGalleryPlugin/ic_appgallery_normal@2x.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/AppGalleryPlugin/ic_appgallery_normal@2x.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/AppGalleryPlugin/ic_appgallery_normal@2x.png' reverse='true' dest='8,6,32,30'"/>
+				<Button name="AppGalleryDownloadCancel" width="24" height="24" float="true" pos="160,6,184,30" visible="false"
+					normalimage="file='drawable/AppGalleryPlugin/ic_cancel_normal.png' reverse='true'"
+					hotimage="file='drawable/AppGalleryPlugin/ic_cancel_normal@2x.png' reverse='true'"
+					pushedimage="file='drawable/AppGalleryPlugin/ic_cancel_pressed@2x.png' reverse='true'"/>
+				<Label name="AppGalleryUnInstallRedPoint" float="true" pos="148,15,154,21" width="6" height="6" bkround="6" bkcolor="#FFE84026" visible="false" mouse="false"/>
+				<Label name="AppGalleryInstallRedPoint" float="true" pos="122,10,138,26" width="16" height="16" bkround="16" bkcolor="#FFE84026"
+					text="0" textcolor="#FFFFFFFF" font="7" align="center" valign="vcenter" visible="false" mouse="false"/>
+			</VerticalLayout>
+			<HorizontalLayout height="1" width="184"/>
+			<HorizontalLayout height="36" width="168" padding="16,0,16,0">
+				<Option name="myserviceTitle" height="36"  userdata="myservice"
+					borderround="16,16" width="168"
+					group="menuTitle"  selected="true" text="bind='IDS_MY_SERVICE'"
+					font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+					hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+					normalimage=" file='drawable/mainpage/ic_wanjijiqiao.png' reverse='true' dest='8,6,32,30'"
+					hotimage=" file='drawable/mainpage/ic_wanjijiqiao.png' reverse='true' dest='8,6,32,30'"
+					pushedimage=" file='drawable/mainpage/ic_wanjijiqiao.png' reverse='true' dest='8,6,32,30'"
+					selectedimage=" file='drawable/mainpage/ic_wanjijiqiao_filled.png' reverse='true' dest='8,6,32,30'"/>
+				<Label name="UseTipsRedPointLabel" float="true" width="6" height="6" bkround="6" bkcolor="#FFE84026" visible="false" mouse="false"/>
+			</HorizontalLayout>
+			</VerticalLayout>
+			<HorizontalLayout height="1" width="184"/>
+			<VerticalLayout height="293" name="myservice" userdata="limited" visible="false" vscrollbar="false">
+			</VerticalLayout>
+
+			<VerticalLayout name="myComputerOptGroupTitle" padding="0,10,0,8" height="1">
+				<HorizontalLayout>
+			<HorizontalLayout width="16"/>
+				<Label height="1" bordersize="0,0,0,0" bkcolor="#19000000"/>
+				<HorizontalLayout width="16"/>
+				</HorizontalLayout>
+			</VerticalLayout>
+			<HorizontalLayout name="ComputerOptimizationLayout" height="36" userdata="titleTag">
+				<HorizontalLayout width="16"/>
+				<Option name="myComputerOptTitle" height="36"  userdata="myComputerOpt"
+				borderround="16,16" width="168"
+				group="menuTitle"  selected="true" text="bind='IDS_MY_COMPUTEROPT'"
+				font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1"
+				normalimage=" file='drawable/mainpage/ic_computer_optimization_unselected.png' reverse='true' dest='8,6,32,30'"
+				hotimage=" file='drawable/mainpage/ic_computer_optimization_unselected.png' reverse='true' dest='8,6,32,30'"
+				pushedimage=" file='drawable/mainpage/ic_computer_optimization_unselected.png' reverse='true' dest='8,6,32,30'"
+				selectedimage=" file='drawable/mainpage/ic_computer_optimization_selected.png' reverse='true' dest='8,6,32,30'"/>
+				<HorizontalLayout width="16"/>
+				<Label name="myComputerOptRedPoint" float="true" pos="148,15,154,21" width="6" height="6" bkround="6" bkcolor="#FFE84026" visible="false" mouse="false"/>
+			</HorizontalLayout>
+			<HorizontalLayout height="1" width="184"/>
+			<VerticalLayout name="PCMigrationLayout" height="36" visible="false">
+				<Progress name="DownLoadProgressForMigration" isstretchfore="true" height="36" float="true" pos="16,0,184,36" visible="false"
+					foreimage="drawable\PCMigration\Navigation_bar_progress@1x.png" value="0"/>
+				<Button name="PCMigrationBtn" height="36"  userdata="myservice"
+				  text="bind='IDS_PC_MIGRATION_TITLE_TEXT'" borderround="16,16" width="168" padding="16,0,16,0"
+				  font="11" align="left" valign="vcenter" textpadding="40,6,8,6" endellipsis="true" textcolor="#FF333333" hottextcolor="#FF333333" selectedtextcolor="FF0A59F7"
+				  hotbkcolor="#0C000000"  selectedbkcolor="#190A59F7" pushedbkcolor="#19000000" selectedfont="1" disabledtextcolor="#FF333333" wordbreak="false"
+				  normalimage=" file='drawable/PCMigration/ic_switch_PC_normal.png' reverse='true' dest='8,6,32,30'"
+				  hotimage=" file='drawable/PCMigration/ic_switch_PC_normal.png' reverse='true' dest='8,6,32,30'"
+				  pushedimage=" file='drawable/PCMigration/ic_switch_PC_normal.png' reverse='true' dest='8,6,32,30'"/>
+				<Button name="PCMigrationDownloadCancelBtn" width="24" height="24" float="true" pos="160,6,184,30" visible="false"
+					normalimage="file='drawable/PCMigration/ic_cancel_normal.png' reverse='true'"
+					hotimage="file='drawable/PCMigration/ic_cancel_normal@2x.png' reverse='true'"
+					pushedimage="file='drawable/PCMigration/ic_cancel_pressed@2x.png' reverse='true'"/>
+				<Label name="PCMigrationUnInstallRedPoint" float="true" pos="148,15,154,21" width="6" height="6" bkround="6" bkcolor="#FFE84026" visible="false" mouse="false"/>
+			</VerticalLayout>
+			<VerticalLayout height="293" name="myComputerOpt" userdata="limited" visible="false" vscrollbar="false">
+			</VerticalLayout>
+			<VerticalLayout height="10"/>
+		</VerticalLayout>
+	  </VerticalLayout>
+	  <TabLayout name="main_tab_container" bkcolor="#fffcfcfc">
+	  </TabLayout>
+	</HorizontalLayout>
+    <HorizontalLayout float="true" pos="48,1,240,33" IsNcHit="true">
+    </HorizontalLayout>
+    <HorizontalLayout float="true" pos="240,1,271,26" IsNcHit="true">
+    </HorizontalLayout>
+    <HorizontalLayout name="mainpage_button_layout" float="true" pos="271,1,1024,32" IsNcHit="true">
+      <HorizontalLayout IsNcHit="true"/>
+      <Button width="1" height="1" IsNcHit="false"/>
+	  <HorizontalLayout width="48" height="32">
+	  	    <Button name="skinbtn" width="48" height="32" tooltip="bind='IDS_LOGO_SERVICE'" virtualwnd="LogoUI"
+              normalimage="file='drawable/mainpage/ic_themes_normal_activate.png'"
+              hotimage="file='drawable/mainpage/ic_themes_hover_activate.png'"
+              pushedimage="file='drawable/mainpage/ic_themes_pressed_activate.png'" IsNcHit="false"/>
+	  </HorizontalLayout>
+	  <HorizontalLayout width="48" height="32">
+	        <Button name="setbtn" width="48" height="32" tooltip="bind='IDS_LABEL_SETTING'"
+              normalimage="file='drawable/mainpage/ic_menu_normal_activate.png'"
+              hotimage="file='drawable/mainpage/ic_menu_hover_activate.png'"
+              pushedimage="file='drawable/mainpage/ic_menu_pressed_activate.png'" IsNcHit="false"/>
+			  <HorizontalLayout name="setbtnredpoint" float="true" pos="30,4,36,10" bkimage="file='drawable/setting/ic_notice@1.5x.png'" visible="false" mouse="false"/>
+	  </HorizontalLayout>
+      <Button name="minbtn" width="48" height="32" tooltip="bind='IDS_BTN_MIN'"
+              normalimage="file='drawable/mainpage/ic_min_normal_activate.png'"
+              hotimage="file='drawable/mainpage/ic_min_hover_activate.png'"
+              pushedimage="file='drawable/mainpage/ic_min_pressed_activate.png'" IsNcHit="false"/>
+      <Button name="closebtn" width="48" height="32" tooltip="bind='IDS_BTN_CLOSE'"
+              normalimage="file='drawable/mainpage/ic_close_normal_activate.png'"
+              hotimage="file='drawable/mainpage/ic_close_hover_activate.png'"
+              pushedimage="file='drawable/mainpage/ic_close_pressed_activate.png'" IsNcHit="false"/>
+    </HorizontalLayout>
+
+  </VerticalLayout>
+</Window>
+
