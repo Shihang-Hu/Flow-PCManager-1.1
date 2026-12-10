@@ -2,6 +2,8 @@
 
 本报告记录 `Flow-PCManager-1.1-OpenSource` 仓库在首次初始化 Git 提交前的自动化合规与安全审计结果。
 
+> **适用范围说明（2026-12-12 追加）**：本报告的审计对象是默认分支（`main`）的初始开源发布树。此后 `feat/slim` 分支为自包含 slim 安装新增了 `slim/vendor/` 最小化上游负载（15 个二进制/数据文件：5 个华为官方签名基线文件、3 个上游数据文件、7 个上游预编译代理二进制）。该目录不随默认分支发布，其华为官方文件与数据不属于本仓库 AGPL-3.0 / PolyForm 授权范围。因此第 1 节「第三方二进制剥离 = 0 个」的结论仅适用于 `main` 默认分支；`feat/slim` 分支的合规口径见 [README.md](../README.md) 与 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+
 ---
 
 ## 1. 审计总览
