@@ -20,7 +20,7 @@
 ---
 
 > [!IMPORTANT]
-> **独立开源与合规声明**：本项目为独立开发者发起的个人学习研究与兼容性测试项目，**与华为技术有限公司无任何隶属、授权或合作关系**。本仓库**仅包含自研源代码、编排脚本、原创视觉素材与技术文档，不包含任何华为官方安装包、官方已签名二进制文件或第三方闭源组件**。下载、编译或使用前，请务必完整阅读 [免责声明与使用须知 (DISCLAIMER.md)](DISCLAIMER.md) 与 [第三方许可说明 (THIRD_PARTY_NOTICES.md)](THIRD_PARTY_NOTICES.md)。
+> **独立开源与合规声明**：本项目为独立开发者发起的个人学习研究与兼容性测试项目，**与华为技术有限公司无任何隶属、授权或合作关系**。本仓库**默认分支只包含自研源代码、编排脚本与文档**；`feat/slim` 分支额外内置 `slim/vendor/` 最小化上游负载，其中**包含华为官方签名的基线文件与上游数据文件**（清单与 SHA-256 见 [slim/vendor/README.md](slim/vendor/README.md)），这些文件**不属于本仓库 AGPL-3.0 / PolyForm 授权范围**，仅供个人学习研究，不得再分发或商用；仓库不包含华为电脑管家完整安装包。下载、编译或使用前，请务必完整阅读 [免责声明与使用须知 (DISCLAIMER.md)](DISCLAIMER.md) 与 [第三方许可说明 (THIRD_PARTY_NOTICES.md)](THIRD_PARTY_NOTICES.md)。
 
 ---
 
@@ -59,6 +59,8 @@ Flow-PCManager-1.1/
 │   ├── popup-guard/                 # C# PopupGuard v2 引擎、可视化记录管理界面与最小权限启动器
 │   ├── deployment-scripts/          # PowerShell 5.1 部署、录屏编排、健康巡检与无线工具集
 │   └── promo-studio/                # WebGL2 + Node.js + Python 1080p@60fps 发布宣传片工程
+├── slim/                            # upstream-minus 精简安装配置（profile / 安装 / 校验 / 卸载）
+│   └── vendor/                      # 最小化上游 FLOW 1.1 负载（含厂商签名文件与上游数据，非 AGPL）
 ├── .github/ISSUE_TEMPLATE/          # 规范化 Bug 反馈与架构建议模板
 ├── DISCLAIMER.md                    # 完整免责声明与四条使用须知
 ├── THIRD_PARTY_NOTICES.md           # 开源组件致谢与分模块许可边界说明
@@ -85,7 +87,7 @@ Flow-PCManager-1.1/
 ## 本地编译指南
 
 > [!NOTE]
-> 本仓库严格不托管任何 `.exe` / `.dll` 二进制文件与第三方官方软件。以下各模块均可在 Windows 10/11 x64 环境使用标准工具链独立编译。
+> 除 `slim/vendor/` 内的上游 vendor 负载（含厂商签名文件与上游数据，不在 AGPL 范围内，见下文「关于 slim/vendor 上游负载与授权边界」）外，本仓库不托管 `.exe` / `.dll` 等二进制与第三方官方软件。以下各模块均可在 Windows 10/11 x64 环境使用标准工具链独立编译。
 
 ### 环境要求
 - **Git 2.42+**（本仓库采用 Git SHA-256 对象格式，过旧版本 Git 客户端可能无法克隆）
@@ -127,7 +129,20 @@ powershell -ExecutionPolicy Bypass -File src\installer-shell\Build-Shell.ps1 `
   -OutSetupExe ".\dist\Flow-1.1-Setup.exe"
 ```
 
-> **关于第三方基础软件**：如需打包完整运行环境，请自行从官方渠道合法获取对应版本的电脑管家基础安装包及 FFmpeg，本仓库不提供亦不分发任何第三方官方二进制文件。
+> **关于第三方基础软件**：如需打包完整运行环境，请自行从官方渠道合法获取对应版本的电脑管家基础安装包及 FFmpeg；本仓库不随附华为电脑管家完整安装包与 FFmpeg 官方发行包。`slim/vendor/` 仅包含 slim 安装所需的最小化上游负载（含华为官方签名基线文件与上游数据），该目录中的第三方文件不适用 AGPL-3.0 授权，仅供个人学习研究。
+
+---
+
+## 关于 slim/vendor 上游负载与授权边界
+
+`slim/vendor/` 是为了让 slim 安装流程不依赖手工解包的外置目录而内置的最小化上游负载（存在于 `feat/slim` 分支）：
+
+- **内容**：`slim-profile.json` 选中的 mods 组件（`native-baseline`、`native-datfix`、`core-identity`、`hwmdcmod`、`user-settings`、`bios-guard`、`collaboration-unlock`）所需脚本与二进制，以及 `ble-mode`、`p2p`、`tablet-gpu-bypass`、`hwmirror-fix`、`unified-identity` 等 extras；
+- **来源**：上游 FLOW 1.1 Setup 解包产物，逐文件 SHA-256 记录在 [`slim/vendor/VENDOR-SHA256.txt`](slim/vendor/VENDOR-SHA256.txt)；
+- **权利归属**：华为官方签名的基线文件（`HwSettings.official.exe`、`ProductAdaptMgr.dll`、`OperationHomePage.dll`、`Recorder.official.dll`、`WeLook.official.exe`）与上游数据文件（`FeatureSwitch.dat`、`MachineTypeList.dat`、`softshelf_version.dat`）的著作权归原权利人所有，**不属于本仓库 AGPL-3.0 / PolyForm 授权范围**；其余预编译代理二进制的对应源码在本仓库 `src/` 下以 AGPL-3.0 公开；
+- **使用限制**：仅随本仓库用于个人学习研究与兼容性测试，不得再分发、商用或以本仓库名义对外发布；如需长期使用，请自行从官方渠道获取基础软件并遵守其用户协议。
+
+如权利人认为该 vendor 副本存在不当之处，请通过仓库 Issue 联系，我们会及时处理。
 
 ---
 
@@ -147,5 +162,6 @@ powershell -ExecutionPolicy Bypass -File src\installer-shell\Build-Shell.ps1 `
 本仓库采用**分模块授权**（详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）：
 
 - **仓库主体自研源码**（除下方独立分享模块外）：基于 **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** 开源。
+- **`slim/vendor/` 上游负载**（`feat/slim` 分支）：为 slim 安装内置的最小化上游 FLOW 负载，其中华为官方签名文件与上游数据**不适用 AGPL-3.0 / PolyForm 授权**，仅限个人学习研究。
 - **星河互联分享兼容模块**（独立进程模块 `src/starriver-share/` 及配套部署脚本 `src/deployment-scripts/wireless-tools/share-compat/`）：部分局域网互操作协议参考开源项目 **[SoulLinkIly/HiShare](https://github.com/SoulLinkIly/HiShare)**（Copyright (c) 2026 LCH），适用 **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)**，仅限个人非商业学习研究。
 - 若本仓库对你的技术研究有所帮助，欢迎点亮 **Star** 或提交高质量 **Pull Request** 共同构建 **2.0**！
