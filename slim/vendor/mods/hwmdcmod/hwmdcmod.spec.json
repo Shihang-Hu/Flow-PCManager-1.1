@@ -1,0 +1,18 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "hwmdcmod",
+    "generatedAt":  "2026-10-30T20:24:05.0902564+08:00",
+    "installOrderAfter":  "welook-native4k",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "HwMdcMod.dll",
+                      "dest":  "{PCM}\\HwMdcMod.dll",
+                      "bytes":  32256,
+                      "sha256":  "C5638F27102C700F87E57AD4CC1776CE9D09251E3EA1E2D5001CEEF474BE1318",
+                      "backup":  true
+                  }
+              ]
+}

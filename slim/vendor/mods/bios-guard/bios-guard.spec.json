@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "bios-guard",
+    "generatedAt":  "2026-10-30T20:24:05.3254426+08:00",
+    "installOrderAfter":  "user-settings",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

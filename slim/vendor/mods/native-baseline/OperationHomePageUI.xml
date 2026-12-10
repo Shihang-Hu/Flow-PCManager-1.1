@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+    <VerticalLayout width="824">
+        <Text name="TopTitle" text="BIND='IDS_OPERATION_HOME_PAGE_TITLE'" font="20" textcolor="#ff000000" width="728" height="54" valign="vcenter" align="left" padding="48,80,48,0"/>
+        <HorizontalLayout name="HomePageTopLayout" width="744" height="240" padding="40,24,40,0"></HorizontalLayout>
+
+        <Text text="BIND='IDS_OPERATION_HOME_PAGE_RECOMMEND_FUNCTION'" width="728" height="24" font="17" textcolor="#ff191919" padding="48,24,48,0"/>
+
+        <HorizontalLayout name="HomePageBottomLayout" width="744" height="80" padding="40,16,40,0"></HorizontalLayout>
+        <HorizontalLayout name="HomePageBottomLayoutSec" width="744" height="80" padding="40,0,40,0"></HorizontalLayout>
+    </VerticalLayout>
+</Window>

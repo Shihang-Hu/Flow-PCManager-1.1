@@ -1,0 +1,1723 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window size="842,522" layered="true">
+  <Include source="layout/font.xml" count="1" />
+  <Default name="VScrollBar" shared="true" value="showbutton1=&quot;false&quot; showbutton2=&quot;false&quot; width=&quot;16&quot; thumbnormalimage=&quot;file='drawable/public/Scroll_bar_48_normal.png' corner='1,4,1,4'&quot; thumbhotimage=&quot;file='drawable/public/Scroll_bar_48_hover.png' corner='1,4,1,4'&quot; thumbpushedimage=&quot;file='drawable/public/Scroll_bar_48_hover.png' corner='1,4,1,4'&quot; thumbdisabledimage=&quot;file='drawable/public/Scroll_bar_48_normal.png' corner='1,4,1,4'&quot;"/>
+  <!--设置cornor属性，贴图实现异性窗口，避免白边问题，但圆角不随分辨率变化会模糊，因此下面要设置bkround属性覆盖-->
+  <VerticalLayout bkimage="file='drawable/setting/dialog_bkimg@2x.png' reverse='true' corner='10,10,10,10'">
+  <HorizontalLayout name="SettingMainLayout" padding="21,21,21,21" bkcolor="FFFFFFFF" bkround="16">
+    <VerticalLayout width="160" bkcolor="FFFFFFFF" bkround="16">
+      <HorizontalLayout height="32">
+        <VerticalLayout width="24"/>
+        <Label name="label_setting" text="bind='IDS_SETTING_CENTER'" textcolor="#66000000"  font="9" align="left" valign="vcenter"  />
+      </HorizontalLayout>
+      <HorizontalLayout height="34"/>
+
+      <!--左侧菜单-->
+      <VerticalLayout name="seting_menu_layout" vscrollbar="true">
+        <!--智慧互联-->
+        <HorizontalLayout name="seting_wenjian_option_layout" padding="0,0,0,0" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_wenjian" group="set" userdata="seting_wenjian_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136" textpadding="16,0,16,0"
+              text="bind='IDS_LABEL_SET_MYPHONE_SHARE'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <Control name="qudongRedPoint" width="6" height="6" padding="0,0,0,0" bkimage="file='drawable\setting\ic_notice@1.5x.png'" float="true" pos="128,22,134,28" visible="false"/>
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--电脑优化-->
+        <HorizontalLayout name="seting_new_power_option_layout" padding="0,0,0,0" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_new_power" group="set" userdata="seting_new_power_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136"
+              text="bind='IDS_TAB_PC_OPTIMIZATION'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--电池管理-->
+        <HorizontalLayout name="seting_battery_health_option_layout" padding="0,0,0,0" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_battery_health" group="set" userdata="seting_battery_health_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136"
+              text="bind='IDS_TAB_BATTERY_HEALTH'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--显示管理 -->
+        <HorizontalLayout name="seting_display_option_layout" padding="0,0,0,0" height="50" visible="false">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_display" group="set" userdata="seting_display_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136"
+              text="bind='IDS_TAB_DISPLAY_MANAGEMENT'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+		<!--辅助功能 -->
+        <HorizontalLayout name="seting_accessibility_option_layout" padding="0,0,0,0" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_accessibility" group="set" userdata="seting_accessibility_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136"
+              text="bind='IDS_TAB_ACCESSIBILITY'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--通用-->
+        <HorizontalLayout padding="0,0,0,0" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+            <HorizontalLayout/>
+            <Option align="center" valign="vcenter" name="tab_set_basic" group="set" userdata="tab_set_basic_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136"
+              text="bind='IDS_TAB_GENERAL'" font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000" selectedtextcolor="#FF0A59F7" />
+            <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--系统和更新-->
+        <HorizontalLayout padding="0,0,0,0" name="seting_qudong_option_layout" height="50">
+          <HorizontalLayout/>
+          <VerticalLayout width = "136">
+             <HorizontalLayout/>
+             <Option align="center" valign="vcenter" name="seting_qudong" group="set" userdata="seting_qudong_layout" wordbreak="true"
+              autochangeparentheight="true" minheight="36" width="136" autocalcheight="true"
+              text="bind='IDS_TAB_SYSTEM'"  font="11" selectedfont="1" borderround="16,16"
+              bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+              selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+             <HorizontalLayout/>
+          </VerticalLayout >
+          <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--Matepen-->
+        <HorizontalLayout name="lytHandwriteOpt" padding="0,0,0,0" height="50">
+            <HorizontalLayout/>
+            <VerticalLayout width = "136">
+                <HorizontalLayout/>
+                <Option align="center" valign="vcenter" name="opt_Handwrite" group="set" userdata="opt_Handwrite_layout" wordbreak="true"
+                    autochangeparentheight="true" minheight="36" width="136"
+                    text="bind='IDS_SYSCONF_OPT_PEN'" font="11" selectedfont="1" borderround="16,16"
+                    bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+                    selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+                <HorizontalLayout/>
+            </VerticalLayout >
+            <HorizontalLayout/>
+        </HorizontalLayout>
+
+        <!--其他-->
+        <HorizontalLayout name="seting_other_option_layout" visible="false" padding="0,0,0,0" height="50">
+            <HorizontalLayout/>
+            <VerticalLayout width = "136">
+                <HorizontalLayout/>
+                <Option align="center" valign="vcenter" name="seting_other" group="set" userdata="seting_other_layout" wordbreak="true"
+                    autochangeparentheight="true" minheight="36" width="136"
+                    text="bind='IDS_SET_OTHER'" font="11" selectedfont="1" borderround="16,16"
+                    bkcolor="#FFFFFFFF" hotbkcolor="#0D000000" pushedbkcolor="#1A000000"
+                    selectedbkcolor="#1A0A59F7" textcolor="#FF000000"  selectedtextcolor="#FF0A59F7" />
+                <HorizontalLayout/>
+            </VerticalLayout >
+            <HorizontalLayout/>
+        </HorizontalLayout>
+
+      </VerticalLayout>
+      <HorizontalLayout height="10"/>
+    </VerticalLayout>
+
+    <VerticalLayout width="10" float="true" pos="160,1,16,482" bkcolor="FFF1F3F5" IsNcHit="false"/>
+
+
+
+    <!--右侧设置-->
+    <VerticalLayout bkcolor="FFF1F3F5" bkround="16">
+      <VerticalLayout name="rightLayout">
+        <TabLayout name="tab_setting">
+
+        <!--智慧互联 Tablayout-->
+        <VerticalLayout name="seting_wenjian_layout">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout name="interconnectionLayout" vscrollbar="true">
+                <!--多设备协同-->
+                <VerticalLayout name="multiDeviceLayout" >
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="multi_device_sync_layout" text="bind='IDS_MSG_MULTI_DEVICE_SYNC'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_MSG_MULTI_DEVICE_SYNC_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="multi_device_switch" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+						        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+             
+              
+                <!--多设备文件浏览-->
+                <VerticalLayout name="fileSystemMgrLayout">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+					    <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="file_system_mgr_switch_layout" text="bind='IDS_MSG_HMDFS_LOCAL_SWITCH_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_MSG_HMDFS_LOCAL_SWITCH_VALUE'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="file_system_mgr_switch" selected="true" height="48" width="48" padding="42,2,10,0"  bordersize="0" bordercolor="#ff00ff00"
+					            selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+
+               <!--分布式移动通信-->
+              <VerticalLayout name="DMCSSettingLayout" padding="24,16,24,0" width="592" bordersize="0"
+                              bordercolor="#ff00ff00" visible="false">
+                <!-- IDS_DMCS_SETTINGS_LABEL-->
+                <Label name="dmcs_setting_layout" text="bind='IDS_DMCS_SETTINGS_LABEL'" bordersize="0" bordercolor="#f0cf5500" width="560" height="20" padding="16,0,16,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500"
+                                  autochangeparentheight="true">
+                  <HorizontalLayout bkcolor="#FFFFFFFF"  bkround="16" bordersize="0" name="layoutConnectType"
+                                    bordercolor="#ff00ff00"  autochangeparentheight="true">
+                    <!--连接附近我的设备的移动通信网络 IDS_DMCS_SETTINGS_DESCRIPTION-->
+                    <Label text="bind='IDS_DMCS_SETTINGS_DESCRIPTION'" autocalcheight="true" autochangeparentheight="true" valign="top"
+                           padding="16,16,0,0" width="384"
+                            font="11" textcolor="#ff191919"
+                           bordersize="0" bordercolor="#ffff0000"/>
+                    <Button name="setting_auto_manual_connect_type"
+                            toupper="true" align="left" textpadding="8,4,25,4" font="11"
+                            width="160" height="32" padding="16,12,16,0" bordersize="0" bordercolor="#ffff0000"
+                            normalimage="file='drawable/dmcs/bg_pullDown_normal@2x.png' reverse='true'"
+                            hotimage="file='drawable/dmcs/bg_pullDown_hover@2x.png' reverse='true'"
+                            pushedimage="file='drawable/dmcs/bg_pullDown_select@2x.png' reverse='true'"
+                                  ></Button>
+                  </HorizontalLayout>
+                  <!--连接后可使用此设备的移动通信网络进行上网和接听电话 IDS_DMCS_SETTINGS_FRIENDLY_REMINDER-->
+                  <Label autocalcheight="true" autochangeparentheight="true" valign="top" width="384"
+                         padding="16,4,184,12"
+                         text="bind='IDS_DMCS_SETTINGS_FRIENDLY_REMINDER'" font="9" textcolor="#ff999999"
+                         bordersize="0" bordercolor="#ffff0000"/>
+                  <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                    <!-- 分割线 -->
+                    <VerticalLayout padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5"/>
+                    <HorizontalLayout name="share_nearby_device_net" autochangeparentheight="true">
+                      <Control width="16"/>
+                      <VerticalLayout width="476" autochangeparentheight="true" padding="0,12,0,0"
+                                      bordersize="0" bordercolor="#ff00ff00">
+                        <!--IDS_DMCS_SETTINGS_SHARE_NEAR_NET-->
+                        <Label name="dmcs_share_nearby_device_net" width="476" autocalcheight="true" autochangeparentheight="true"
+                               text="bind='IDS_DMCS_SETTINGS_SHARE_NEAR_NET'" font="11"
+                               textcolor="#FF191919"/>
+                      </VerticalLayout>
+                      <Option name="dmcs_share_nearby_device_net" selected="false" align="center"
+                              valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                              selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                              selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                              normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                              hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+
+                    <HorizontalLayout name="share_nearby_device_phone" autochangeparentheight="true">
+                      <Control width="16"/>
+                      <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0"
+                                      bordersize="0" bordercolor="#ff00ff00">
+                        <!--IDS_DMCS_SETTINGS_SHARE_NEAR_PHONE-->
+                        <Label name="dmcs_share_nearby_device_phone" width="476" autocalcheight="true" autochangeparentheight="true"
+                               text="bind='IDS_DMCS_SETTINGS_SHARE_NEAR_PHONE'" font="11"
+                               textcolor="#FF191919"/>
+
+                      </VerticalLayout>
+                      <Option name="dmcs_share_nearby_device_phone" selected="false" valign="vcenter"
+                              height="48" width="48" padding="42,2,10,0"
+                              selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                              selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                              normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                              hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                  </VerticalLayout>
+                </VerticalLayout>
+              </VerticalLayout>
+
+                <!--智慧搜索-->
+                <VerticalLayout name="aiSearchSettingLayout">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,16,24,0" autochangeparentheight="true">
+					    <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="ai_search_lable" text="bind='IDS_SETTINGS_AI_SEARCH_LABLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SETTINGS_AI_SEARCH_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SETTINGS_AI_SEARCH_FRIENDLY_REMINDER'" font="9" textcolor="#FFED6F21" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="ai_search_switch" selected="true" height="48" width="48" padding="42,2,10,0"  bordersize="0" bordercolor="#ff00ff00"
+					            selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+
+                <!--远程pC-->
+                <VerticalLayout name="RemotePCLayout" padding="24,16,24,0" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" visible="false">
+                    <Label name="remote_pc_Label" text="bind='IDS_NETWORK_REMOTE_ACCESS'" bordersize="0" bordercolor="#f0cf5500" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+                    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true">
+                        <HorizontalLayout bkcolor="#FFFFFFFF" bkround="16" width="592" bordercolor="#ff00ff00" autochangeparentheight="true">
+                            <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                <Label name="remote_pc_switch_layout" text="bind='IDS_REMOTE_PC_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" autochangeparentheight="true" textcolor="#ff191919"/>
+                                <Text name="remote_pc_link" width="476" autocalcheight="true" autochangeparentheight="true" padding="16,4,0,12"
+                                      text="bind='IDS_REMOTE_PC_PRIVACY_TEXT'" textcolor="#ff999999" showhtml="true" font="9" bordersize="0" bordercolor="#ffff0000"/>
+                             </VerticalLayout>
+                             <Option name="remote_pc_switch" selected="true" height="48" width="48" padding="42,2,10,0"  bordersize="0" bordercolor="#ff00ff00"
+                                                    selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                     selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                     normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                     hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+                        <VerticalLayout name="RemotePowerOnLayout" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00" visible="false">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5"/>
+                            <!-- 远程开机 -->
+                            <HorizontalLayout autochangeparentheight="true">
+                                <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                    <Label name="remote_power_on_layout" text="bind='IDS_NETWORK_REMOTE_BOOT'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,12,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" autochangeparentheight="true" textcolor="#ff191919"/>
+                                    <Text name="remote_power_on_text" width="476" autocalcheight="true" autochangeparentheight="true" padding="16,4,0,16"
+                                          text="bind='IDS_NETWORK_REMOTE_BOOT_TIPS'" textcolor="#ff999999" showhtml="true" font="9" bordersize="0" bordercolor="#ffff0000"/>
+                                </VerticalLayout>
+                                <Option name="remote_power_on_switch" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+               <!--多屏协同设置 -->
+                <VerticalLayout name="mulDeviceSetLayout" bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,16,24,0">
+                    <HorizontalLayout width="592" autochangeparentheight="true">
+					    <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label text="bind='IDS_HF_WINDOW_CLOSE_SETTING_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="label_multidevice_set_tip" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SETTING_CONTENT_OPTION_COMMON_PC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label name="file_connection_description" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SETTING_CONTENT_OPTION_COMMON_COMMON_PC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label name="phone_not_support" visible="false" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_MIRROR_PHONE_VERSION_NOTSUPPORT'" font="9" textcolor="#FFED6F21" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="seting_switch" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+					            selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+
+                    <!-- 直播优化 -->
+                    <VerticalLayout name="webcast_opyimization_layout" visible="false" autochangeparentheight="false">
+                        <VerticalLayout name="split_line" padding="16,16,16,0" height="1" bkcolor="#FFE5E5E5"/>
+                        <HorizontalLayout autochangeparentheight="true">
+                            <Control width="16"/>
+                            <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                <Label name="webcast_optimization_tip" width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_WEBCAST_OPTIMIZATION'" font="11" textcolor="#FF191919"/>
+                                <Label name="webcast_optimization_description" width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_WEBCAST_OPTIMIZATION_DESC'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                <Label name="phone_not_support_webcast" visible="false" width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_MIRROR_PHONE_VERSION_NOTSUPPORT'" font="9" textcolor="#ffED6f21" padding="0,4,0,0"/>
+                            </VerticalLayout>
+                            <ServiceOptionUI name="webcast_optimization_switch" selected="true" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+							                 selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                             selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                             normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                             hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--中转站 -->
+                <VerticalLayout name="transferStationLayout" padding="24,16,24,0" width="592" bordersize="0" bordercolor="#ff00ff00">
+                    <Label name="seting_transfer_bolt" text="bind='IDS_SETTING_TRANSFER_STATION'" bordersize="0" bordercolor="#f0cf5500" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+                    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                            <!-- 拖拽自动显示 -->
+                            <HorizontalLayout  name="seting_automatic_dragging" autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_TRANSFER_DRAGGING_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_TRANSFER_DRAGGING_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="seting_transfer_dragging_enable" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                            <Control height="12"/>
+                        </VerticalLayout>
+                        <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5"/>
+
+                            <!-- 晃一晃自动显示 -->
+                            <HorizontalLayout  name="seting_automatic_shake" autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_TRANSFER_SHAKE_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_TRANSFER_SHAKE_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="seting_transfer_shake_enable" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+               <!--文件分享 -->
+                <VerticalLayout name="shareFileLayout" padding="24,16,24,0" width="592" bordersize="0" bordercolor="#ff00ff00">
+                    <Label name="seting_trans_bolt" text="bind='IDS_SETTING_TRANS_BOLT'" bordersize="0" bordercolor="#f0cf5500" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+				    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true">
+                        <!-- 发送文件动画 -->
+					    <HorizontalLayout name="seting_send_file" height="52" bordersize="0" bordercolor="#f0cf5500">
+                            <Label text="bind='IDS_SETTING_SEND_FILE_ANIMATION'" width="476" autocalcheight="true" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" textcolor="#ff191919"/>
+                            <Option name="seting_send_file_animation" selected="false" height="48" width="48" padding="42,2,10,2" bordersize="0" bordercolor="#ff00ff00"
+					                selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+					    <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5"/>
+
+                            <!-- 当前窗口截图发送到手机 -->
+                            <HorizontalLayout  name="seting_send_screenshot" autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_SEND_CURRENT_WINDOW_SCREENSHOT'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_SEND_CURRENT_WINDOW_SCREENSHOT_DESCRIPTION'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="seting_window_screenshot_to_phone" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+					    		        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+					    <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+                <!-- 绑定设备 -->
+                <VerticalLayout name="boundDeviceLayout" padding="24,16,24,0" width="592" visible="true">
+                    <Label name="seting_bound_device" text="bind='IDS_SETTINGS_LIST_DEVICE'" width="592" textpadding="16,0,0,8" align="left" font="102" autochangeparentheight="true" autocalcheight="true" textcolor="#ff999999"/>
+                    <VerticalLayout width="592" bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+					    <Control height="16" bordersize="0" bordercolor="#ffff0000"/>
+                        <HorizontalLayout name="bound_device_layout" height="64" autochangeparentheight="true">
+                            <Control width="16"/>
+                            <VerticalLayout name="bound_device_list" width="568"/>
+                            <Control width="16"/>
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+                <!-- 设备升级 -->
+                <HorizontalLayout name="DeviceUpdateTitle" height="20" width="592" padding="24,16,24,0">
+                    <Label name="topName" text="bind='IDS_ACCESSORIES_FIRWARE_UPDATE'" font="102" textcolor="#FF999999" height="20" align="left" autocalcwidth="true" padding="16,0,0,0"/>
+                    <Control name="qudongRightRedPoint" width="6" height="6" padding="8,7,0,7" bkimage="file='drawable\setting\ic_notice@1.5x.png'" visible="false"/>
+                    <Control />
+                </HorizontalLayout>
+                <VerticalLayout name="accessoriesVer"  width="592" padding="24,8,24,16" bkcolor="#FFFFFFFF"  bkround="16" visible="false">
+
+                </VerticalLayout>
+
+            </VerticalLayout>
+        </VerticalLayout>
+
+        <!-- 电脑优化-Tablayout -->
+        <VerticalLayout name="seting_new_power_layout">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true" name="seting_new_power_vert">
+              <!--运行加速-->
+              <VerticalLayout name="cpu_affinity_layout" bordersize="0" bordercolor="#ff00ff00" visible="false">
+                <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                  <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                    <Label text="bind='IDS_CPU_AFFINITY_ALERT'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                    <Label name="txtCpuAffinityAlert" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                           text="bind='IDS_CPU_AFFINITY_ALERT_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                  </VerticalLayout>
+                  <Button name="btnCpuAffinityAlert" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                          normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                          hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                </HorizontalLayout>
+                <Control height="16"/>
+              </VerticalLayout>
+
+              <VerticalLayout name="super_turbo_layout" bordersize="0" bordercolor="#ff00ff00" visible="false">
+                <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                  <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                    <Label text="bind='IDS_SUPER_TURBO_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                    <Label name="txtCpuAffinityAlert" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                           text="bind='IDS_CPU_AFFINITY_ALERT_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                  </VerticalLayout>
+                  <Button name="btnSuperTurboAlert" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                          normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                          hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                </HorizontalLayout>
+                <Control height="16"/>
+              </VerticalLayout>
+
+              <VerticalLayout name="vbs_layout" bordersize="0" bordercolor="#ff00ff00" visible="false">
+                <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                  <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                    <Label text="bind='IDS_VBS_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                    <Label name="txtVBSAlert" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                           text="bind='IDS_VBS_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                  </VerticalLayout>
+                  <Button name="btnVBSAlert" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                          normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                          hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                </HorizontalLayout>
+                <Control height="16"/>
+              </VerticalLayout>
+
+                <!--弹窗拦截 -->
+                <VerticalLayout name="PopUpBlocking" padding="24,0,24,16" width="592" bordersize="0" bordercolor="#ff00ff00">
+                    <Label text="bind='IDS_SETTING_POPUP_BLOCKING_GENERAL_TITLE'" bordersize="0" bordercolor="#f0cf5500" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+                    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true">
+                        <!-- 弹窗拦截 -->
+                        <HorizontalLayout autochangeparentheight="true">
+                            <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_POPUP_BLOCKING_TITLE'" font="11" textcolor="#FF191919"/>
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_POPUP_BLOCKING_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                            </VerticalLayout>
+                            <Option name="popUpBlockingOpen" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                    selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+                        <VerticalLayout padding="12,12,12,0" height="1" bkcolor="#FFE5E5E5"/>
+                        <!-- 强力模式 -->
+                        <HorizontalLayout autochangeparentheight="true">
+                            <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_POWERFUL_MODE_TITLE'" font="11" textcolor="#FF191919"/>
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_POWERFUL_MODE_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                            </VerticalLayout>
+                            <Option name="powerfulModeOpen" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                    selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+                        <VerticalLayout padding="12,12,12,0" height="1" bkcolor="#FFE5E5E5" visible="false"/>
+                        <!-- 纯净模式 -->
+                        <HorizontalLayout autochangeparentheight="true" visible="false">
+                            <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_FOCUS_MODE_TITLE'" font="11" textcolor="#FF191919"/>
+                                <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                       text="bind='IDS_SETTING_FOCUS_MODE_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                            </VerticalLayout>
+                            <Option name="focusModeOpen" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                    selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+                <!--垃圾清理 -->
+                <VerticalLayout name="GarbageCleanUp" padding="24,0,24,16" width="592" bordersize="0" bordercolor="#ff00ff00">
+                    <Label text="bind='IDS_SETTING_COMPUTER_CLEANUP_TITLE'" bordersize="0" bordercolor="#f0cf5500" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999" />
+                    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true">
+                        <!-- 电脑垃圾清理提醒开关 -->
+                        <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                            <HorizontalLayout autochangeparentheight="true">
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_GARBAGE_CLEANUP_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_GARBAGE_CLEANUP_CONTENT'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="garbageCleanUpOpen" selected="false" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <VerticalLayout padding="12,12,12,0" height="1" bkcolor="#FFE5E5E5"/>
+                        <!--提醒清理容量-->
+                        <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                   text="bind='IDS_SETTING_GARBAGE_CLEANUP_TIPS_STANDARD'" font="11" textcolor="#FF191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                   text="bind='IDS_SETTING_GARBAGE_CAPACITY'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                            <HorizontalLayout height="34" padding="0,8,0,0" bordersize="0" bordercolor="#f0cf5500">
+                                <Button name="garbageLimitSizeSetting" align="left" textpadding="10,0,10,0" font="11"
+                                    width="282" height="34" bordersize="0" bordercolor="#ffff0000"
+                                    normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png'"
+                                    hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png'"
+                                    pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png'"
+                                    disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png'"/>
+                                <HorizontalLayout/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <VerticalLayout padding="12,12,12,0" height="1" bkcolor="#FFE5E5E5"/>
+                        <!-- 提醒清理频率 -->
+                        <VerticalLayout width="476" autochangeparentheight="true" padding="16,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                   text="bind='IDS_SETTING_GARBAGE_CLEANUP_FREQUENCY'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                            <HorizontalLayout height="34" padding="0,8,0,0" bordersize="0" bordercolor="#f0cf5500">
+                                <Button name="cleanUpPeriodSetting" align="left" textpadding="10,0,10,0" font="11"
+                                    width="282" height="34" bordersize="0" bordercolor="#ffff0000"
+                                    normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png'"
+                                    hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png'"
+                                    pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png'"
+                                    disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png'"/>
+                                <HorizontalLayout/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+                    <!--性能预警-->
+					<VerticalLayout name="load_status_layout" visible="false">
+                        <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                            <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                <Label name="multi_device_sync_layout" text="bind='IDS_PERFORMANCE_WARNING'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                                <Label name="txtLoadStatusAlert" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                       text="bind='IDS_PERFORMANCE_WARNING_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            </VerticalLayout>
+                            <Button name="btnLoadStatusAlert" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                    normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                        </HorizontalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+
+                <!--标题 系统异常修复-->
+                <VerticalLayout name="setting_service_repair" bordersize="0" bordercolor="#f0cf5500">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="RepairTitle" text="bind='IDS_SETTING_SYS_SERVICE_AUTO_REPAIR'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="txtAutoRepairDescription" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SETTING_SYS_SERVICE_AUTO_REPAIR_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Button name="btnAutoReapirOpen" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+            </VerticalLayout>
+        </VerticalLayout>
+
+        <!-- 电池管理-Tablayout -->
+        <VerticalLayout name="seting_battery_health_layout">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+                <!--标题 自动调节亮度-->
+                <VerticalLayout name="intelligent_brightness_layout" visible="false" bordersize="0" bordercolor="#f0cf5500">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="multi_device_sync_layout" text="bind='IDS_PWM_SET_INTELLIGENT_BRIGHTNESS'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="txtAccelerationDescription" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_PWM_SET_INTELLIGENT_BRIGHTNESS_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Button name="btnBrightnessOpen" height="48" width="48" selected="true" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--标题 电池安全管理-->
+                <VerticalLayout name="powerSafeManageLayout" visible="false" width="592" padding="24,0,24,0" bkcolor="#FFFFFFFF" bkround="16">
+                    <HorizontalLayout name="PSMStatusLayout" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="PSMtitle" text="bind='IDS_SETTING_SAFE_MANAGE_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SETTING_SAFE_MANAGE_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SETTING_SAFE_MANAGE_DESC_SMALL'" font="9" textcolor="#ffED6f21" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                          <Button name="btnSafeManageBtn" height="48" width="48" padding="42,7,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                    </HorizontalLayout>
+
+                    <!--智能充电模式-->
+                    <VerticalLayout name="smartCharge_mode_layout" autochangeparentheight="true" visible="false">
+                        <HorizontalLayout autochangeparentheight="true">
+                            <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                <HorizontalLayout height="40" bordersize="0" bordercolor="#f0cf5500">
+                                    <Label name="smartChargeTitle" text="bind='IDS_SMART_CHARGE'" autocalcwidth="true" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                                    <Button name="btnSmartChargeHelp" toupper="true" width="24" height="24" padding="8,16,0,0" normalimage="file='drawable/setting/ic_about@2x.png'"/>
+                                    <Control/>
+                                </HorizontalLayout>
+                                <Label name="txtSmartChargeDesc" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                       text="bind='IDS_SMART_CHARGE_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            </VerticalLayout>
+                            <Button name="btnSmartChargeOpen" height="48" width="48" padding="42,7,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                    normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                        </HorizontalLayout>
+                    </VerticalLayout>
+
+                    <VerticalLayout name="customChargeLayout" bordercolor="#ff00ff00" bordersize="0" autochangeparentheight="true">
+
+                        <HorizontalLayout height="1" padding="16,16,16,0" bkcolor="#FFE5E5E5"/>
+
+                        <VerticalLayout bordersize="0" bordercolor="#f0cf5500" visible="true" autochangeparentheight="true">
+                            <HorizontalLayout autochangeparentheight="true" padding="0,-12,0,0">
+                                <Label text="bind='IDS_CUSTOM_CHARGE_CAPACITY_TITLE'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000" padding="16,16,0,0"/>
+                              <VerticalLayout name="btnCustomChargeOpenLayout" bordercolor="#ff00ff00" bordersize="0" height="48" width="48" padding="42,20,10,0" visible="false">
+                                <Button name="btnCustomChargeOpen" height="48" width="48" bordersize="0" bordercolor="#ff00ff00"
+                                        normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                              </VerticalLayout>
+                              <VerticalLayout name="placeHolderEmptyLayout" bordercolor="#ff00ff00" bordersize="0" height="48" width="48" padding="42,20,10,0" visible="true">
+                              </VerticalLayout>
+                            </HorizontalLayout>
+                            <Label name="textCustomChargeExplain" width="476" text="bind='IDS_CUSTOM_CHARGE_CAPACITY_EXPLAIN'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="9" textcolor="#ff999999" padding="16,-10,0,0"/>
+                          <Label name="textCustomChargeDetail" width="476" text="bind='IDS_CUSTOM_CHARGE_CAPACITY_DETAIL'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="9" textcolor="#ff999999" padding="16,1,0,0"/>
+                            <HorizontalLayout height="34" padding="0,8,0,0" bordersize="0" bordercolor="#f0cf5500">
+                                <Button name="btnCustomCharge" toupper="true" text="bind='IDS_CUSTOM_CHARGE_CAPACITY_3'" align="left" textpadding="10,0,10,0" font="11"
+                                    width="282" height="34" padding="16,0,0,0" bordersize="0" bordercolor="#ffff0000"
+                                    normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png' reverse='true'"
+                                    hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png' reverse='true'"
+                                    pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png' reverse='true'"
+                                    disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png' reverse='true'"/>
+                                <HorizontalLayout/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--Turbo充电模式-->
+                <VerticalLayout name="turboCharge_mode_layout" bordersize="0" bordercolor="#f0cf5500" visible="false">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,16,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="turboChargeTitle" text="bind='IDS_SETTING_TURBO_CHARGE_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="txtTurboChargeDesc" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SETTING_TURBO_CHARGE_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Button name="btnTurboChargeOpen" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </VerticalLayout>
+
+            <!-- 智能充电模式详细描述，绝对布局 -->
+            <HorizontalLayout name="guideTop" visible="false" width="535" height="12" float="true" pos="8,0,543,12">
+                <Text name="arrowLeft" width="60" autocalcwidth="true" bordersize="0" bordercolor="#f0cf5500"/>
+                <HorizontalLayout>
+                    <VerticalLayout width="26">
+                        <VerticalLayout height="3" bordersize="0" bordercolor="#FF007D11"/>
+                        <Text name="guideArrow" width="26" height="9" bordersize="0,1,0,0" bordercolor="#00FFFFFF" bkimage="file='drawable/setting/ic_smart_charge_help_arrow@1x.png'" />
+                    </VerticalLayout>
+                    <Control/>
+                </HorizontalLayout>
+            </HorizontalLayout>
+            <Text name="guideText" visible="false" float="true" width="535" autocalcheight="true" pos="8,12,543,12" textcolor="#FFFFFFFF" font="10" text="bind='IDS_SMART_CHARGE_FULL_TIPS'" wordbreak="true" bordersize="0,0,0,0" bordercolor="#00FFFFFF" textpadding="32,8,32,8" bkimage="file='drawable/setting/ic_smart_charge_help_body@1x.png'" />
+        </VerticalLayout>
+
+        <!--显示管理 Tablayout-->
+        <VerticalLayout name="seting_display_layout" visible="false">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+
+            </VerticalLayout>
+        </VerticalLayout>
+
+        <!--辅助功能 Tablayout-->
+        <VerticalLayout name="seting_accessibility_layout">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true" name="seting_accessibility_vert">
+                <!--标题1 指纹-->
+				<VerticalLayout name="lytFingerprintOpt" visible="true" bordersize="0" bordercolor="#ffff0000">
+				    <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                        <HorizontalLayout height="44">
+                            <Label text="bind='IDS_SETTING_FINGER'" autocalcwidth="true" padding="16,18,0,2" align="left" valign="vcenter"
+               	                   font="11" autocalcheight="true" textcolor="#ff191919" bordersize="0" bordercolor="#ff00ff00"/>
+							<Control minwidth="16"/>
+                            <Button name="btnSetFingerprint" toupper="true" autocalcwidth="true" height="28" padding="0,16,8,0" align="center" valign="vcenter" bordersize="0" bordercolor="#ff00ff00"
+                                    text="bind='IDS_SYSCONF_FINGERPRINTER_SETTING'" textpadding="8,0,8,0" font="11" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                        </HorizontalLayout>
+                        <VerticalLayout autochangeparentheight="true" width="476" padding="16,0,100,0" bordersize="0" bordercolor="#f0cf5500">
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="0,2,0,0"
+                                   text="bind='IDS_SYSCONF_FINGER_SET1'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="0,4,0,0"
+                                   text="bind='IDS_SYSCONF_FINGER_SET2'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="0,4,0,16"
+                                   text="bind='IDS_SYSCONF_FINGER_SET3'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+				    </VerticalLayout>
+				    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--LogoLight-->
+                <VerticalLayout name="logo_light" visible="false">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label text="bind='IDS_SETTING_LOGO_LIGHT_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SETTING_LOGO_LIGHT_CONTENT'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="btn_logo_light" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--标题1.5 三指截屏按钮-->
+                <VerticalLayout name="TriFingerSwitch" visible="true">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" autochangeparentheight="true">
+                        <Label name="trifinger_switch" text="bind='IDS_TRIFINGER_SWITCH'" width="476" bordersize="0" bordercolor="#ff00ff00"
+                               padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" autochangeparentheight="true" textcolor="#ff191919"/>
+                        <Option name="btn_trifinger_start" selected="true" valign="vcenter" height="48" width="48" padding="42,2,10,2"
+					    		selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+				<!--超声手势-->
+                <VerticalLayout padding = "24,0,24,0" width="592" name="UltrasonicGestureOption" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout height="20" padding="16,0,16,8" autochangeparentheight="true">
+                    <Label name="UltraSoundHint" width="560" autocalcheight="true" showhtml="true" autochangeparentheight="true" align="left" height="20" textcolor="#ff999999"/>
+                    </HorizontalLayout>
+                    <VerticalLayout width="592" bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <HorizontalLayout name="GestureUpDown" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true" padding="16,12,16,8">
+                            <Label text="bind='IDS_UG_UPDOWN'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000" />
+                            <Label text="bind='IDS_UG_CLOSE'" name="GestureUpDownTxt" autocalcwidth="true" autochangeparentheight="true" autocalcheight="true" padding="48,0,8,0" align="right" valign="vcenter" font="11" textcolor="#ff999999" />
+                            <Label height="32" width="32" bkimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Normal@2x.png' reverse='true'"/>
+                        </HorizontalLayout>
+                        <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                        <HorizontalLayout name="GestureLeftRight" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true" padding="16,8,16,8">
+                            <Label text="bind='IDS_UG_LEFTRIGHT'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000" />
+                            <Label text="bind='IDS_UG_CLOSE'" name="GestureLeftRightTxt" autochangeparentheight="true" autocalcwidth="true" autocalcheight="true" padding="48,0,8,0" align="right" valign="vcenter" font="11" textcolor="#ff999999" />
+                            <Label height="32" width="32" bkimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Normal@2x.png' reverse='true'"/>
+                        </HorizontalLayout>
+                        <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                        <HorizontalLayout name="GesturePush" bordersize="0" bordercolor="#f0cf5500" autochangeparentheight="true" padding="16,8,16,12">
+                            <Label text="bind='IDS_UG_PUSH'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000" />
+                            <Label text="bind='IDS_UG_CLOSE'" name="GesturePushTxt" autochangeparentheight="true" autocalcwidth="true" autocalcheight="true" padding="48,0,8,0" align="right" valign="vcenter" font="11" textcolor="#ff999999" />
+                            <Label height="32" width="32" bkimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Normal@2x.png' reverse='true'"/>
+                        </HorizontalLayout>
+                        <Button name="GestureUpDownBtn" float="true" pos="4,4,588,52" userdata="opt_gesture_updown_layout"
+                                 hotimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listHover@2x.png' reverse='true'"
+                                pushedimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listPressed@1.5x.png' reverse='true'"/>
+                        <Button name="GestureLeftRightBtn" float="true" pos="4,52,588,101" userdata="opt_gesture_left_layout"
+                                 hotimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listHover@2x.png' reverse='true'"
+                                pushedimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listPressed@1.5x.png' reverse='true'"/>
+                        <Button name="GesturePushBtn" float="true" pos="4,101,588,150" userdata="opt_gesture_push_layout"
+                                 hotimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listHover@2x.png' reverse='true'"
+                                pushedimage="file='drawable\setting\handGesture\icon\pic_settings_swing_listPressed@1.5x.png' reverse='true'"/>
+                    </VerticalLayout>
+					<Control height="16"/>
+                </VerticalLayout>
+
+                <!--录屏-->
+                <VerticalLayout name="quick_screen_record" padding="24,0,24,0" visible="false" width="592">
+                    <Label name="lb_record_title" text="bind='IDS_SETTING_QUICK_SCREEN_RECORD'" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999"/>
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <!--录mic声音-->
+                        <VerticalLayout width="592" name="vl_set_quick_mic_sound" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00"
+                                           text="bind='IDS_SETTING_MIC_SOUNDS_SWITCH'" font="11" textcolor="#FF191919"/>
+                                    <Text name="text_quick_mic_sound" width="476" showhtml="true" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_MIC_SOUNDS_FREE_TOUCH_DES'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_quick_mic_sound" valign="vcenter" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+                        </VerticalLayout>
+
+                        <!--录系统声音-->
+                        <VerticalLayout width="592" visible="true" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00"
+                                           text="bind='IDS_SETTING_SYSTEM_SOUNDS_SWITCH'" font="11" textcolor="#FF191919"/>
+                                    <Text name="text_quick_system_sound" width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_SYSTEM_SOUNDS_FREE_TOUCH_DES'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_quick_system_sound" selected="true" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                       selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!-- 静谧空间 -->
+                <VerticalLayout name="silence_space_layout" visible="false" padding="24,0,24,0" width="592" bordersize="0" bordercolor="#ff00ff00">
+				    <VerticalLayout width="592" autochangeparentheight="true" bkcolor="#FFFFFFFF" bkround="16" bordersize="" bordercolor="#f0cf5500">
+					    <HorizontalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+						    <VerticalLayout width="492" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00">
+                                <Label text="bind='IDS_SILENT_SPACE_SC_TITLE'" width="476" autocalcheight="true" autochangeparentheight="true" padding="16,16,0,0" align="left" valign="vcenter" font="11" textcolor="#ff191919"/>
+                                <Text name="text_silence_space" width="476" showhtml="true" autocalcheight="true" autochangeparentheight="true" padding="16,4,0,0"
+                                      text="bind='IDS_SILENT_SPACE_SC_CONTENT'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+							</VerticalLayout>
+							<Option name="opt_silence_space" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+					                selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                    selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                        </HorizontalLayout>
+					    <VerticalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <VerticalLayout padding="16,16,16,0" height="1" bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <Label autocalcheight="true" autochangeparentheight="true" autocalcwidth="true" bordersize="0" bordercolor="#ff00ff00"
+                                       text="bind='IDS_SILENT_SPACE_SC_INFO_DELETE'" padding="0,16,0,0" font="11" textcolor="#FF191919" valign="top"/>
+								<VerticalLayout minwidth="16" autocalcwidth="true" bordersize="0" bordercolor="#f0cf5500"/>
+								<Button name="delete_silence_space" text="bind='IDS_SILENT_SPACE_SC_NOW_DELETE'" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00"
+                                        toupper="true" font="11" textpadding="8,0,8,0"  minwidth="72" autocalcwidth="true" height="28" padding="0,12,8,12" align="center" valign="vcenter"
+                                        textcolor="#FF0A59F7" disabledtextcolor="#FF9DBDFC" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+					</VerticalLayout>
+					<Control height="16"/>
+                </VerticalLayout>
+
+                <!--标题2 键盘设置-->
+                <VerticalLayout padding = "24,0,24,0" width="592" name="layoutOption" visible="false" bordersize="0" bordercolor="#ffff0000">
+                    <Label text="bind='IDS_SYSCONF_KEYBOARD_SETTING_TITLE'" autochangeparentheight="true" padding="16,0,0,8" align="left" valign="vcenter" font="102" height="20" textcolor="#ff999999"/>
+                    <VerticalLayout width="592" bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <VerticalLayout name="layoutKeyboard" bordersize="0" bordercolor="#f0cf5500" visible="false" autochangeparentheight="true">
+                            <Label text="bind='IDS_SYSCONF_KEYBOARD_LIGHT_REMINDER'" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000" padding="16,16,0,0"/>
+                            <HorizontalLayout height="34" padding="0,8,0,0" bordersize="0" bordercolor="#f0cf5500">
+                                <Button name="btnKeyboardLight" toupper="true" text="bind='IDS_SYSCONF_KEYBOARD_LIGHT_MODE_2'" align="left" textpadding="10,0,10,0" font="11"
+                                    width="282" height="34" padding="16,0,0,0" bordersize="0" bordercolor="#ffff0000"
+									normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png' reverse='true'"
+									hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png' reverse='true'"
+									pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png' reverse='true'"/>
+                                <HorizontalLayout/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--快捷键设置 所有机型均支持-->
+                        <VerticalLayout name="layoutShortCut" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout name="splitLine1" height="1" padding="16,16,16,0" bkcolor="#FFE5E5E5"/>
+                            <HorizontalLayout height="28" padding="0,10,0,0" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                                <Control width ="16"/>
+                                <Label text="bind='IDS_SYSCONF_SHORTCUT_KEY'" autocalcheight="true" padding="0,2,0,2" textcolor="#ff191919" autocalcwidth="true" align="left" valign="vcenter" font="11"/>
+                                <Control />
+                                <Button autocalcwidth="true" toupper="true" height="28" name="restore_shortcut_keys_default" text="bind='IDS_SYSCONF_DFSSEARCH_SHORTCUT_KEY_RESTORE'" textpadding="8,0,8,0"
+								        font="11" align="center" valign="vcenter" disabledtextcolor="#FF9DBDFC" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" enabled="false" visible="true" bkround="14"/>
+                                <Control width ="8"/>
+                            </HorizontalLayout>
+
+                            <HorizontalLayout height="28" bordersize="0" bordercolor="#f0cf5500">
+                                <Control width="16"/>
+                                <Label  text="bind='IDS_SYSCONF_DFSSEARCH_SHORTCUT_KEY_SET'" height="20" maxwidth="224" autocalcwidth="true" padding="1,4,1,4" align="left" valign="vcenter" font="9" textcolor="#ff999999" endellipsis="true" />
+                                <Control width="1"/>
+                                <Text name="seting_dfssearch_shortcutkey_localname" height="20" autocalcwidth="true" padding="1,4,1,4" textpadding="4,1,4,1" visible="false" text="Ctrl + Alt + Q"  font="9" textcolor="#FFFFFFFF" bkcolor="#FF0A59F7" align="left" valign="vcenter" />
+                                <Text name="seting_dfssearch_shortcutkey_localname_2" height="20" autocalcwidth="true" padding="1,4,1,4" textpadding="4,1,4,1" visible="true" text="Ctrl + Alt + Q"  font="9" textcolor="#ff999999" align="left" valign="vcenter" />
+                                <Control />
+                                <Button name="seting_dfssearch_shortcutkey_modify_ok" toupper="true" text="bind='IDS_SYSCONF_DFSSEARCH_SHORTCUT_KEY_OK'" font="11" textpadding="8,0,8,0"
+								        align="right" valign="vcenter" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" visible="false" />
+                                <Control width ="16"/>
+                                <Button name="seting_dfssearch_shortcutkey_modify" toupper="true" text="bind='IDS_SET_REVISE'" font="11" textpadding="8,0,8,0"
+								        align="right" valign="vcenter" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" visible="true" />
+                                <Button name="seting_dfssearch_shortcutkey_modify_cancel" toupper="true" text="bind='IDS_SYSCONF_DFSSEARCH_SHORTCUT_KEY_CANCEL'" font="11" textpadding="8,0,8,0"
+								        align="right" valign="vcenter" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" visible="false" />
+                                <Control width="8"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--功能键反转-->
+                        <VerticalLayout name="layoutFnMode" autochangeparentheight="true">
+                            <HorizontalLayout name="splitLine2" height="1" padding="16,16,16,0" bkcolor="#FFE5E5E5"/>
+                            <!--热键优先-->
+                            <HorizontalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+							    <Control width ="16"/>
+								<VerticalLayout width="476" autochangeparentheight="true">
+                                    <Label text="bind='IDS_SYSCONF_FN_MODE_HOTKEY_FIRST'" autochangeparentheight="true" autocalcheight="true" width="476" align="left" valign="top" textcolor="#ff191919" font="11" padding="0,16,0,0"/>
+                                    <Label text="bind='IDS_SYSCONF_FN_MODE_HOTKEY_DESCRIPTION'" autochangeparentheight="true" autocalcheight="true" width="476" align="left" valign="top" textcolor="#ff999999" font="9" padding="0,4,0,8"/>
+                                    <Label name="hotkeyLabel" align="left" width="396" height="24" padding="0,1,80,0" bkimage="file='drawable/SystemConfig/sysetting_hotkey@1.5x.png'"/>
+								</VerticalLayout>
+								<Control/>
+								<Option valign="vcenter" width="32" height="32" name="optHotkeyFirst" selected="true" group="FnModeGroup" padding="0,12,8,0"
+                                        selectedimage="file='drawable\setting\Radio_Selected_Enabled@2x.png'" bordersize="0" bordercolor="#f0cf5500"
+                                        selectedhotimage="file='drawable\setting\Radio_Selected_Hover@2x.png'"
+                                        normalimage="file='drawable\setting\Radio_Unselected_Enabled@2x.png'"
+                                        hotimage="file='drawable\setting\Radio_Unselected_Hover@2x.png'"/>
+                            </HorizontalLayout>
+
+                            <HorizontalLayout height="16"/>
+                            <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                            <!--功能键优先-->
+							<HorizontalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+							    <Control width ="16"/>
+								<VerticalLayout width="476" autochangeparentheight="true">
+                                    <Label text="bind='IDS_SYSCONF_FN_MODE_FUNCTION_FIRST'" autochangeparentheight="true" autocalcheight="true" width="476" align="left" valign="top" textcolor="#ff191919" font="11" padding="0,16,0,0"/>
+                                    <Label text="bind='IDS_SYSCONF_FN_MODE_FUNCTION_DESCRIPTION'" autochangeparentheight="true" autocalcheight="true" width="476" align="left" valign="top" textcolor="#ff999999" font="9" padding="0,4,0,8"/>
+                                    <Label name="functkeyLabel" align="left" width="396" height="24" padding="0,1,80,0" bkimage="file='drawable/SystemConfig/sysetting_functkey@1.5x.png'"/>
+								</VerticalLayout>
+								<Control/>
+								<Option valign="vcenter" width="32" height="32" name="optFunctionFirst" selected="true" group="FnModeGroup" padding="0,12,8,0"
+                                        selectedimage="file='drawable\setting\Radio_Selected_Enabled@2x.png'" bordersize="0" bordercolor="#f0cf5500"
+                                        selectedhotimage="file='drawable\setting\Radio_Selected_Hover@2x.png'"
+                                        normalimage="file='drawable\setting\Radio_Unselected_Enabled@2x.png'"
+                                        hotimage="file='drawable\setting\Radio_Unselected_Hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <HorizontalLayout height="16" />
+					</VerticalLayout>
+					<Control height="16"/>
+                </VerticalLayout >
+
+                <!--标题 缩放与布局-->
+				<VerticalLayout name="opt_ITMonitor_layout" bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0">
+                    <HorizontalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label text="bind='IDS_SYSCONF_ITMONITOR_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                   text="bind='IDS_SYSCONF_ITMONITOR_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                            <Label name="scale_title" padding="16,4,0,0" valign="top" width="476" font="9" textcolor="ff191919"></Label>
+                            <Label name="resolution_title" padding="16,0,0,0" valign="top" width="476" font="9" textcolor="ff191919"></Label>
+                        </VerticalLayout>
+                        <Button name="btnAutoResolution" height="48" width="48" selected="true" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <VerticalLayout autochangeparentheight="true" name="btnMonitorSetLayout" bordersize="0" bordercolor="#f0cf5500" visible="false">
+                        <HorizontalLayout height="1" padding="16,16,16,0" bkcolor="#FFE5E5E5"/>
+                        <HorizontalLayout autochangeparentheight="true">
+                            <Control width="16"/>
+                            <VerticalLayout name="custom_text_layout" width="476" autochangeparentheight="true">
+                                <Label bordersize="0" bordercolor="#ff00ff00"
+                                   text="bind='IDS_SETTING_CUSTOMIZATION'" padding="0,16,0,0" font="11" textcolor="#FF191919" valign="top"/>
+                                <Label autocalcheight="true" autochangeparentheight="true" width="476" bordersize="0" bordercolor="#ff00ff00"
+                                    text="bind='IDS_SYSCONF_CUSTOM_DESCRIPTION'" padding="0,4,0,0" font="9" textcolor="#FF191919" valign="top"/>
+                            </VerticalLayout>
+                            <VerticalLayout minwidth="16" autocalcwidth="true" bordersize="0" bordercolor="#f0cf5500"/>
+                            <Button name="btnMonitorSet" disabledtextcolor="#FF9DBDFC" text="bind='IDS_NOW_SETTING_ZOOM'" bordersize="0" bordercolor="#ff00ff00"
+                                    toupper="true" font="11" textpadding="8,0,8,0"  minwidth="72" autocalcwidth="true" height="28" padding="0,12,8,0" vcenter="top"
+                                    textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                        </HorizontalLayout>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+            </VerticalLayout>
+        </VerticalLayout>
+
+        <!--通用 Tablayout-->
+        <VerticalLayout name="tab_set_basic_layout">
+            <HorizontalLayout height="32"/>
+
+            <VerticalLayout vscrollbar="true">
+
+                <!--开机启动-->
+                <VerticalLayout>
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="label_set_start" text="bind='IDS_SETTING_START'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="label_set_start_tip" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SET_CHECK_START'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="btn_set_start" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+						        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--修改设备名称-->
+                <VerticalLayout name="modifyDeviceLayout" padding="24,0,24,0" width="592" height="100">
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" height="84">
+                        <Label text="bind='IDS_MODIFY_DEVICE_NAME'" padding="16,16,100,0" width="476" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919" />
+                        <HorizontalLayout height="28" padding="0,2,0,0" bordersize="0" bordercolor="#f0cf5500">
+                            <Edit name="seting_wenjian_localname" visible="false" height="24" padding="0,2,0,2" textpadding="16,0,24,0" text="Matebook" font="11" textcolor="#FF3F3C3C" disabledtextcolor="#FF3F3C3C" align="left" valign="vcenter" maxchar="30" enabled="false"/>
+                            <Text name="seting_wenjian_localname_2" visible="true" height="24" padding="0,2,0,2" textpadding="16,0,24,0" text="Matebook" font="11" textcolor="#ff191919" disabledtextcolor="#FF3F3C3C" align="left" valign="vcenter" endellipsis="true"/>    
+                            <Control/>
+                            <Button name="seting_wenjian_localname_modify_ok" toupper="true" text="bind='IDS_TEXT_CONFIRM'" font="11" align="center" textpadding="8,0,8,0" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" visible="false"/>
+                            <VerticalLayout width="16"/>
+                            <Button name="seting_wenjian_localname_modify" toupper="true" text="bind='IDS_SET_REVISE'" font="11" align="center" textpadding="8,0,8,0" textcolor="#FF0A59F7" disabledtextcolor="#FF9DBDFC" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" />
+                            <Button name="seting_wenjian_localname_modify_no" toupper="true" text="bind='IDS_TEXT_CACEL'" font="11" align="center" textpadding="8,0,8,0" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" autocalcwidth="true" visible="false"/>
+                            <VerticalLayout width="8" bordersize="0" bordercolor="#ff00ff00"/>
+                        </HorizontalLayout>
+                    	<Control height="16"/>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--文件存储-->
+                <VerticalLayout name="FileStoragePathLayout" padding="24,0,24,0" width="592">
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <HorizontalLayout height="40">
+                            <Label text="bind='IDS_SETTING_MEMSET'" padding="16,16,0,0" align="left" valign="vcenter" font="11" width="476" autocalcheight="true" textcolor="#ff191919" />
+                            <Control/>
+					    </HorizontalLayout>
+                        <HorizontalLayout autochangeparentheight="true">
+                            <Label name="storagePath" text="bind='IDS_SETTING_STORAGE_PATH'" padding="16,4,0,4" width="476" font="9" textcolor="#ff999999" align="left"  valign="vcenter" autocalcheight="true" autochangeparentheight="true"/>
+                            <Control/>
+					    </HorizontalLayout>
+                        <HorizontalLayout height="36" >
+                            <Control width ="16"/>
+                            <Button name="seting_wenjian_filepath" borderrounded="16,16" bordersize="1" borderfillcolor="#FFFFFFFF" bordercolor="#33000000"  endellipsis="true" pathellipsis="true"  textpadding="10,3,4,3" text="" font="10" align="left"  autocalcheight="false" width="448" autochangeparentheight="true" wordbreak="false"/>
+                            <Control width="30"/>
+                            <Control/>
+                            <Button autocalcwidth="true" toupper="true" height="28" name="seting_wenjian_filepath_modify" text="bind='IDS_SET_REVISE'" font="11" align="center" valign="vcenter" textpadding="8,0,8,0" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                            <Control width="8"/>
+                        </HorizontalLayout>
+                        <HorizontalLayout height="16"/>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!--服务与体验-->
+                <VerticalLayout name="label_set_update" visible="false" padding="24,0,24,0" width="592">
+                    <Label text="bind='IDS_SETTING_SERVICE_AND_EXPERIENCE'" width="574" height="20" padding="16,0,0,8" align="left" valign="vcenter" font="102" textcolor="#ff999999"/>
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+
+                        <!--接收消息推送-->
+                        <VerticalLayout name="basic_setting_push_message_layout" visible="false" width="592" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout width="592" height="52" bordersize="0" bordercolor="#ff00ff00" autochangeparentheight="true">
+                                <Label text="bind='IDS_SET_PUSH_ACCEPT_MESSAGE'" width="476" autocalcheight="true" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,16" align="left" valign="vcenter" font="11" textcolor="#ff191919"/>
+                                <Option name="btn_set_push_accept_message" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--用户体验改进计划-->
+                        <VerticalLayout name="basic_setting_bigdata_ux_plan_layout" width="592" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <VerticalLayout name="push_nps_line1" padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5" visible="false"/>
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,16" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00"
+                                           text="bind='IDS_SETTING_UX_PLAN_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Text name="text_bigdata_ux_plan" width="476" showhtml="true" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_UX_PLAN_DESCRIBE'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_bigdata_ux_plan" valign="vcenter" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--NPS问卷调查-->
+                        <VerticalLayout name="nps_layout" visible="false" width="592" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <VerticalLayout name="push_nps_line2" padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5" visible="false"/>
+                            <HorizontalLayout width="592" height="52" bordersize="0" bordercolor="#ff00ff00" autochangeparentheight="true">
+                                <Label text="bind='IDS_SETTING_NPS_TITLE'" width="476" autocalcheight="true" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,16" align="left" valign="vcenter" font="11" textcolor="#ff191919"/>
+                                <Option name="btn_set_nps_accept_message" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--精选推荐-->
+                        <VerticalLayout name="set_recommend_VLayout" width="592" visible="false" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <VerticalLayout name="push_nps_line3" padding="16,0,16,0" height="1" bkcolor="#FFE5E5E5" visible="false"/>
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" bordersize="0" bordercolor="#ff00ff00"
+                                           text="bind='IDS_SETTING_PERSONAL_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label name="label_personal_recommend_tip" width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_PERSONAL_TIPS'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="btn_set_recommend" selected="true" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+            </VerticalLayout>
+
+            <!--能源之星-->
+            <HorizontalLayout name="basic_setting_energy_star_layout" height="42" padding="0,16,0,0">
+                <HorizontalLayout/>
+                <Control name="setting_energystar" bkimage="file='drawable\setting\energy star@2x.png'" width="40" height="42" padding="0,0,24,0"/>
+            </HorizontalLayout>
+        </VerticalLayout>
+
+        <!--系统 Tablayout-->
+        <VerticalLayout name="seting_qudong_layout">
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+                <!--开盖开机-->
+                <VerticalLayout name="autoPowerOnLayout" >
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="auto_poweron_label" text="bind='IDS_SYSCONF_AUTO_OPEN'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SYSCONF_AUTO_OPEN_DESCRIPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+                        <Option name="optAutoPowerOn" selected="true" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+                <!-- 浏览器安全防护 -->
+                <VerticalLayout name="browserProtectionLayout" visible="false" padding="24,0,24,0" width="592" bordersize="0" bordercolor="#f0cf5500">
+                    <Label text="bind='IDS_SETTING_BROWSER_PROTECTION'" visible="false" width="592" textpadding="16,0,0,8" align="left" font="102" autocalcheight="true" autochangeparentheight="true" textcolor="#ff999999"/>
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <!--浏览器主页防护-->
+                        <VerticalLayout width="592" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout width="592" bordersize="0" bordercolor="#ff00ff00" autochangeparentheight="true">
+                                <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                    <Label text="bind='IDS_SETTING_BROWSER_HOMEPAGE_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                           text="bind='IDS_SETTING_BROWSER_HOMEPAGE_DES'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                                    <Button name="btnHomepageSet" text="bind='IDS_SETTING_HOMEPAGE_MENU1'" align="left" textpadding="10,0,28,0" font="11" enabled="false"
+                                            wordbreak="false" endellipsis="true" width="282" height="34" padding="16,4,194,0"
+                                            normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png'"
+                                            hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png'"
+                                            pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png'"
+                                            disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png'"/>
+                                </VerticalLayout>
+                                <Button name="btnHomepageProtection" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                        normalimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOn-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--搜索引擎防护-->
+                        <VerticalLayout width="592" visible="false" autochangeparentheight="true">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_SEARCH_ENGINE_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_SEARCH_ENGINE_DES'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                    <Button name="btnEngineSet" text="bind='IDS_SETTING_HOMEPAGE_MENU2'" align="left" textpadding="10,0,28,0" font="11"
+                                            wordbreak="false" endellipsis="true" width="282" height="34" padding="0,4,194,0" bordersize="0" bordercolor="#ffff0000"
+                                            normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png'"
+                                            hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png'"
+                                            pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png'"
+                                            disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png'"/>
+                                </VerticalLayout>
+                                <Option name="engineProtectionOption" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--新标签页防护-->
+                        <VerticalLayout width="592" visible="false" autochangeparentheight="true">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_NEW_TAB_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_SETTING_NEW_TAB_DES'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                    <Button name="btnNewTabSet" text="bind='IDS_SETTING_HOMEPAGE_MENU1'" align="left" textpadding="10,0,28,0" font="11"
+                                            wordbreak="false" endellipsis="true" width="282" height="34" padding="0,4,194,0" bordersize="0" bordercolor="#ffff0000"
+                                            normalimage="file='drawable/SystemConfig/bg_select_normal@1.5x.png'"
+                                            hotimage="file='drawable/SystemConfig/bg_select_hover@1.5x.png'"
+                                            pushedimage="file='drawable/SystemConfig/bg_select_select@1.5x.png'"
+                                            disabledimage="file='drawable/SystemConfig/bg_select_disable@1.5x.png'"/>
+                                </VerticalLayout>
+                                <Option name="newTabProtectionOption" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+                                        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                <!-- 自动升级 -->
+                <VerticalLayout padding="24,0,24,0" width="592" name="auto_update">
+                    <Label text="bind='IDS_SETTING_FORCEUPGRADE_TITLE'" width="592" textpadding="16,0,0,8" align="left" font="102" autocalcheight="true" autochangeparentheight="true" textcolor="#ff999999"/>
+                    <VerticalLayout bkcolor="#FFFFFFFF" bkround="16" autochangeparentheight="true">
+                        <!--自动检查管家更新-->
+                        <VerticalLayout width="592" autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+                            <HorizontalLayout width="592" bordersize="0" bordercolor="#ff00ff00" autochangeparentheight="true">
+                                <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                                    <Label text="bind='IDS_PCMANAGER_UPGRADE_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,0"
+                                           text="bind='IDS_UPGRADE_DESCRIBE1'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_self_update" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+				    		            selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--自动检查驱动更新-->
+                        <VerticalLayout autochangeparentheight="true">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_DRIVER_UPGRADE_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_UPGRADE_DESCRIBE1'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_update" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+				    			        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--自动检查用户手册更新-->
+                        <VerticalLayout name="manual_Update_VLayout" width="592" visible="false" autochangeparentheight="true">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_MANUAL_UPGRADE_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_UPGRADE_DESCRIBE2'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_sqgdata_update" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+				    			        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+
+                        <!--应用升级-->
+                        <VerticalLayout name="app_Update_VLayout" width="592" visible="false">
+                            <!-- 分割线 -->
+                            <VerticalLayout padding="16,16,16,0"  height="1"  bkcolor="#FFE5E5E5"/>
+
+                            <HorizontalLayout autochangeparentheight="true">
+                                <Control width="16"/>
+                                <VerticalLayout width="476" autochangeparentheight="true" padding="0,16,0,0" bordersize="0" bordercolor="#ff00ff00">
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_APP_UPGRADE_TITLE'" font="11" textcolor="#FF191919"/>
+                                    <Label width="476" autocalcheight="true" autochangeparentheight="true"
+                                           text="bind='IDS_UPGRADE_DESCRIBE1'" font="9" textcolor="#ff999999" padding="0,4,0,0"/>
+                                </VerticalLayout>
+                                <Option name="opt_set_app_update" valign="vcenter" height="48" width="48" padding="42,2,10,0"
+				    			        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                                        selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                                        normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                        hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                            </HorizontalLayout>
+                        </VerticalLayout>
+                        <Control height="16"/>
+                    </VerticalLayout>
+                </VerticalLayout>
+
+                <!--应用更新提醒-->
+                <HorizontalLayout name="appGallery_Switch_VLayout" visible="false" bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,16,24,0">
+                    <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                        <Label text="bind='IDS_SETTING_APPGALLERY_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0"
+						       align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                        <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                               text="bind='IDS_SETTING_APPGALLERY_OPTION'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                    </VerticalLayout>
+                    <Option name="opt_set_appGallery_tips" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+					        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                            selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                            normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                            hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                </HorizontalLayout>
+
+                <!--自动升级-->
+                <HorizontalLayout name="force_Update_VLayout" visible="false" bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,16,24,0">
+                    <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                        <Label name="label_update_set_tip" text="bind='IDS_SETTING_FORCEUPGRADE_OPTION'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0"
+						       align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                        <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                               text="bind='IDS_SETTING_FORCE_UPGRADE_TIP'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                    </VerticalLayout>
+                    <Option name="opt_set_force_update" height="48" width="48" padding="42,2,10,0"
+					        selectedimage="file='drawable\setting\switchOn-normal@2x.png'"
+                            selectedhotimage="file='drawable\setting\switchOn-hover@2x.png'"
+                            normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                            hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                </HorizontalLayout>
+
+                <!--标题3 一键还原-->
+				<VerticalLayout name="layoutOnekey" visible="true" bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,16,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout height="44">
+                        <Label text="bind='IDS_SYSCONF_ONEKEY'" autocalcwidth="true" padding="16,18,0,2" align="left" valign="vcenter"
+               	               font="11" autocalcheight="true" textcolor="#ff191919" bordersize="0" bordercolor="#ff00ff00"/>
+						<Control minwidth="16"/>
+                        <Button name="Onekey_btn" toupper="true" autocalcwidth="true" height="28" padding="0,16,8,0" align="center" valign="vcenter" bordersize="0" bordercolor="#ff00ff00"
+                                text="bind='IDS_SYSCONF_ONEKEY_BTN'" textpadding="8,0,8,0" font="11" textcolor="#FFF2400A" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout autochangeparentheight="true">
+                        <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,2,0,16"
+                           text="bind='IDS_SYSCONF_ONEKEYTEXT'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        <Control/>
+					</HorizontalLayout>
+				</VerticalLayout>
+
+            </VerticalLayout>
+        </VerticalLayout>
+
+        <!--matepen Tablayout-->
+		<VerticalLayout name="opt_Handwrite_layout" virtualwnd="SystemConfig" bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,32,24,0" bordersize="0" bordercolor="#ffff0000">
+            <HorizontalLayout height="44">
+                <Label text="bind='IDS_SYSCONF_PEN_TITLE_SHORTCUT'" autocalcwidth="true" padding="16,18,0,2" align="left" valign="vcenter"
+                       font="11" autocalcheight="true" textcolor="#ff191919" bordersize="0" bordercolor="#ff00ff00"/>
+				<Control minwidth="16"/>
+                <Button name="btnSystemConfigMarkPair" toupper="true" autocalcwidth="true" height="28" padding="0,16,8,0" align="center" valign="vcenter" bordersize="0" bordercolor="#ff00ff00"
+                        text="bind='IDS_SYSCONF_PEN_MAKEPAIR'" textpadding="8,0,8,0" font="11" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+            </HorizontalLayout>
+
+            <VerticalLayout autochangeparentheight="true" width="476" padding="16,0,100,0" bordersize="0" bordercolor="#f0cf5500">
+			    <Control height="2"/>
+				<HorizontalLayout autochangeparentheight="true" bordersize="0" bordercolor="#f0cf5500">
+				    <Label bkimage="file='drawable\SystemConfig\pic_number1.png'" width="14" height="14" padding="0,2,2,0"/>
+                    <Label width="458" autocalcheight="true" autochangeparentheight="true" valign="top"
+                           text="bind='IDS_SYSCONF_PEN_STEP1'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+				    <Control/>
+				</HorizontalLayout>
+				<Control height="4"/>
+				<HorizontalLayout autochangeparentheight="true">
+				    <Label bkimage="file='drawable\SystemConfig\pic_number2.png'" width="14" height="14" padding="0,2,2,0"/>
+                    <Label width="458" autocalcheight="true" autochangeparentheight="true" valign="top"
+                       text="bind='IDS_SYSCONF_PEN_STEP2'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+					<Control/>
+				</HorizontalLayout>
+				<Control height="4"/>
+				<HorizontalLayout autochangeparentheight="true">
+				    <Label bkimage="file='drawable\SystemConfig\pic_number3.png'" width="14" height="14" padding="0,2,2,0"/>
+                    <Label width="458" autocalcheight="true" autochangeparentheight="true" valign="top"
+                       text="bind='IDS_SYSCONF_PEN_STEP3'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+				    <Control/>
+				</HorizontalLayout>
+            </VerticalLayout>
+
+            <HorizontalLayout height="76" bordersize="0" bordercolor="#ffff0000">
+                <VerticalLayout width="44" />
+                <Control bkimage="file='drawable\SystemConfig\pic_matepen.png' reverse='true'" width="282" />
+                <HorizontalLayout width="24"/>
+                <HorizontalLayout float ="true" pos="0,0,492,20" >
+                    <HorizontalLayout width="155"/>
+                    <Label text="bind='IDS_SYSCONF_PEN_LIGHT'" font="404" align="left" valign="vcenter" />
+                </HorizontalLayout>
+                <HorizontalLayout float ="true" pos="0,50,492,80" >
+                    <Label text="bind='IDS_SYSCONF_PEN_BUTTONA'" font="404" width="132" align="right" valign="vcenter" />
+                    <Label text="bind='IDS_SYSCONF_PEN_BUTTONB'" font="404" align="left" valign="vcenter" padding="10,0,0,0" />
+                </HorizontalLayout>
+            </HorizontalLayout>
+
+			<HorizontalLayout autochangeparentheight="true" height="21">
+                <VerticalLayout width="16"/>
+                <Button name="btnPenDriverDownload" toupper="true" text="bind='IDS_SYSCONF_PEN_DRIVE_DOWNLOAD'" font="9" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" textpadding="8,0,8,0" autocalcwidth="true" />
+                <HorizontalLayout/>
+            </HorizontalLayout>
+            <VerticalLayout height="8"/>
+            <HorizontalLayout autochangeparentheight="true" height="21" >
+                <VerticalLayout width="16"/>
+                <Button name="btnPenDisclaimer" toupper="true" text="bind='IDS_SYSCONF_PEN_DISCLAIMER'" font="9" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14" textpadding="8,0,8,0" autocalcwidth="true" />
+                <HorizontalLayout/>
+            </HorizontalLayout>
+            <HorizontalLayout height="16"/>
+        </VerticalLayout>
+
+        <!--其他 Tablayout-->
+        <VerticalLayout name="seting_other_layout" >
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+
+                 <!--标题 Beta版本异常收集-->
+				<VerticalLayout name="setting_beta_report_layout" visible="false">
+                    <HorizontalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" bordersize="0" bordercolor="#ff00ff00" padding="24,0,24,0" autochangeparentheight="true">
+                        <VerticalLayout autochangeparentheight="true" width="492" bordersize="0" bordercolor="#f0cf5500">
+                            <Label name="BetaDumpReportTitle" text="bind='IDS_SETTING_SYS_BETA_REPORT_TITLE'" width="476" bordersize="0" bordercolor="#ff00ff00" padding="16,16,0,0" align="left" valign="vcenter" font="11" autocalcheight="true" textcolor="#ff191919"/>
+                            <Label name="txtBetaDumpDescription" width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,4,0,16"
+                                   text="bind='IDS_SETTING_SYS_BETA_REPORT_DESC'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        </VerticalLayout>
+						<Button name="btnBetaDumpReport" height="48" width="48" padding="42,2,10,0" bordersize="0" bordercolor="#ff00ff00"
+                                    normalimage="file='drawable\setting\switchOff-normal@2x.png'"
+                                    hotimage="file='drawable\setting\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <Control height="16"/>
+                </VerticalLayout>
+
+                 <!--标题 Beta版本一键收集日志-->
+				<VerticalLayout name="setting_onekey_collect_log_layout" visible="false" bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout height="44">
+                        <Label text="bind='IDS_SETTING_SYS_ONEKEY_COLLECT_LOG_TITLE'" autocalcwidth="true" padding="16,18,0,2" align="left" valign="vcenter"
+               	               font="11" autocalcheight="true" textcolor="#ff191919" bordersize="0" bordercolor="#ff00ff00"/>
+						<Control minwidth="16"/>
+                        <Button name="Onekey_collect_log_btn" toupper="true" autocalcwidth="true" height="28" padding="0,16,8,0" align="center" valign="vcenter" bordersize="0" bordercolor="#ff00ff00"
+                                text="bind='IDS_SETTING_SYS_START_COLLECT_LOG_BUTTON'" textpadding="8,0,8,0" font="11" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout autochangeparentheight="true">
+                        <Label width="476" autocalcheight="true" autochangeparentheight="true" valign="top" padding="16,2,0,16"
+                               text="bind='IDS_SETTING_SYS_ONEKEY_COLLECT_LOG_TIPS'" font="9" textcolor="#ff999999" bordersize="0" bordercolor="#ffff0000"/>
+                        <Control/>
+					</HorizontalLayout>
+				</VerticalLayout>
+            </VerticalLayout>
+        </VerticalLayout>
+
+		<!--超声手势二级页面 Tablayout-->
+        <VerticalLayout name="opt_gesture_updown_layout" >
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+                <HorizontalLayout width="592" padding="24,0,24,0" height="48">
+                    <Button name="gesture_back" width="32" height="32" padding="0,8,0,8" userdata="seting_accessibility_layout"
+                        normalimage="file='drawable\UseMachineSkills\ic_back_normal@1.5x.png' reverse='true'"
+                        hotimage="file='drawable\UseMachineSkills\ic_back_hover@1.5x.png' reverse='true'"
+                        pushedimage="file='drawable\UseMachineSkills\ic_back_Pushed@1.5x.png' reverse='true'"/>
+                    <Label padding="8,0,0,0" text="bind='IDS_UG_UPDOWN'" font="11" textcolor="#E6000000" valign="vcenter"/>
+                </HorizontalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout padding="16,8,16,0" height="180">
+                        <Button name="gesture_updown_previous" width="32" height="32" align="center" padding="0,85,0,0" enabled="false"
+                            normalimage="file='drawable\setting\handGesture\icon\ic_arrow_left_Normal@2x.png' reverse='true'"
+                            hotimage="file='drawable\setting\handGesture\icon\ic_arrow_left_hover@2x.png' reverse='true'"
+                            pushedimage="file='drawable\setting\handGesture\icon\ic_arrow_left_Pushed@2x.png' reverse='true'"
+                            disabledimage="file='drawable\setting\handGesture\icon\ic_arrow_left_disable@2x.png' reverse='true'"/>  
+                        <Label name="upStatic" padding="4,0,4,0" width="488" visible="false" bkimage="file='drawable\setting\handGesture\animation\gesture_up\up_static.png'"/>							
+                        <AnimPanel name="upAnim" padding="4,0,4,0" width="488" visible="false" AnimImage="file='drawable\setting\handGesture\animation\gesture_up\up_.png'" MinFrame="0" MaxFrame="54" IsLoop="true" TimerEllapse="28" AutoPlay="true"/>
+                        <Label name="downStatic" padding="4,0,4,0" width="488" visible="false" bkimage="file='drawable\setting\handGesture\animation\gesture_down\down_static.png'"/>	
+						<AnimPanel name="downAnim" padding="4,0,4,0" width="488" visible="false" AnimImage="file='drawable\setting\handGesture\animation\gesture_down\down_.png'" MinFrame="0" MaxFrame="47" IsLoop="true" TimerEllapse="28"/>
+                        <Button name="gesture_updown_next" width="32" height="32" align="center" padding="0,85,0,0"
+                            normalimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Normal@2x.png' reverse='true'"
+                            hotimage="file='drawable\setting\handGesture\icon\ic_arrow_right_hover@2x.png' reverse='true'"
+                            pushedimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Pushed@2x.png' reverse='true'"
+                            disabledimage="file='drawable\setting\handGesture\icon\ic_arrow_right_disable@2x.png' reverse='true'"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout padding="16,14,16,0" height="6">
+                        <Control/>
+                        <Label name="picUpDownDot" width="26" bkimage="file='drawable\setting\handGesture\icon\ic_Pageindicator_dot_01@2x.png' reverse='true'"/>
+                        <Control/>
+                    </HorizontalLayout>
+                    <Label name="STATEMENT1" padding="16,20,16,0" width="560" font="9" textcolor="#ff999999" text="bind='IDS_UG_STATEMENT1'" autocalcheight="true" autochangeparentheight="true"/>
+					<Label padding="16,2,16,16" width="560" font="9" textcolor="#FFED6F21" text="bind='IDS_UG_MIC'" autocalcheight="true" autochangeparentheight="true"/>
+                </VerticalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" height="104" bkround="16" padding="24,16,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout padding="16,0,10,0" height="52">
+                        <Text text="bind='IDS_UG_UPDOWN'" width="474" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnGestureUpDownOpt" selected="false" padding="0,2,0,2" height="48" width="48"
+                            normalimage="file='drawable\setting\handGesture\icon\switchOff-normal@2x.png'"
+                            hotimage="file='drawable\setting\handGesture\icon\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                    <HorizontalLayout padding="16,0,8,0" height="48">
+                        <Text text="bind='IDS_UG_TEACHUPDOWN'" width="474" height="48" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnUpDownTry" text="bind='IDS_UG_TEACH'" bordersize="0" bordercolor="#ff00ff00" toupper="true" font="11" textpadding="8,0,8,0" minwidth="72" autocalcwidth="true" height="28" padding="0,10,0,10" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </VerticalLayout>
+        </VerticalLayout>
+
+		<VerticalLayout name="opt_gesture_left_layout" >
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+                <HorizontalLayout width="592" padding="24,0,24,0" height="48">
+                    <Button name="gesture_back" width="32" height="32" padding="0,8,0,8" userdata="seting_accessibility_layout"
+                        normalimage="file='drawable\UseMachineSkills\ic_back_normal@1.5x.png' reverse='true'"
+                        hotimage="file='drawable\UseMachineSkills\ic_back_hover@1.5x.png' reverse='true'"
+                        pushedimage="file='drawable\UseMachineSkills\ic_back_Pushed@1.5x.png' reverse='true'"/>
+                    <Label padding="8,0,0,0" text="bind='IDS_UG_LEFTRIGHT'" font="11" textcolor="#E6000000" valign="vcenter"/>
+                </HorizontalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" bordersize="0" bordercolor="#ffff0000">
+                      <HorizontalLayout padding="16,8,16,0" height="180">
+                        <Button name="gesture_leftright_previous" width="32" height="32" align="center" padding="0,85,0,0" enabled="false"
+                            normalimage="file='drawable\setting\handGesture\icon\ic_arrow_left_Normal@2x.png' reverse='true'"
+                            hotimage="file='drawable\setting\handGesture\icon\ic_arrow_left_hover@2x.png' reverse='true'"
+                            pushedimage="file='drawable\setting\handGesture\icon\ic_arrow_left_Pushed@2x.png' reverse='true'"
+                            disabledimage="file='drawable\setting\handGesture\icon\ic_arrow_left_disable@2x.png' reverse='true'"/>
+                        <Label name="leftStatic" padding="4,0,4,0" width="488" visible="false" bkimage="file='drawable\setting\handGesture\animation\gesture_left\left_static.png'"/>							
+                        <AnimPanel name="leftAnim" padding="4,0,4,0" width="488" visible="false" AnimImage="file='drawable\setting\handGesture\animation\gesture_left\left_.png'" MinFrame="0" MaxFrame="27" IsLoop="true" TimerEllapse="56" AutoPlay="true"/>
+                        <Label name="rightStatic" padding="4,0,4,0" width="488" visible="false" bkimage="file='drawable\setting\handGesture\animation\gesture_right\right_static.png'"/>
+						<AnimPanel name="rightAnim" padding="4,0,4,0" width="488" visible="false" AnimImage="file='drawable\setting\handGesture\animation\gesture_right\right_.png'" MinFrame="0" MaxFrame="28" IsLoop="true" TimerEllapse="56"/>
+                        <Button name="gesture_leftright_next" width="32" height="32" align="center" padding="0,85 ,0,0"
+                            normalimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Normal@2x.png' reverse='true'"
+                            hotimage="file='drawable\setting\handGesture\icon\ic_arrow_right_hover@2x.png' reverse='true'"
+                            pushedimage="file='drawable\setting\handGesture\icon\ic_arrow_right_Pushed@2x.png' reverse='true'"
+                            disabledimage="file='drawable\setting\handGesture\icon\ic_arrow_right_disable@2x.png' reverse='true'"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout padding="16,14,16,0" height="6">
+                        <Control/>
+                        <Label name="picLeftRightDot" width="26" bkimage="file='drawable\setting\handGesture\icon\ic_Pageindicator_dot_01@2x.png' reverse='true'"/>
+                        <Control/>
+                    </HorizontalLayout>
+                    <Label name="STATEMENT2" padding="16,20,16,0" width="560" font="9" textcolor="#ff999999" text="bind='IDS_UG_STATEMENT2'" autocalcheight="true" autochangeparentheight="true"/>
+					<Label padding="16,2,16,16" width="560" font="9" textcolor="#FFED6F21" text="bind='IDS_UG_MIC'" autocalcheight="true" autochangeparentheight="true"/>
+                </VerticalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" height="104" bkround="16" padding="24,16,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout padding="16,0,10,0" height="52">
+                        <Text text="bind='IDS_UG_LEFTRIGHT'" width="474" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnGestureLeftRightOpt" selected="false" padding="0,2,0,2" height="48" width="48"
+                            normalimage="file='drawable\setting\handGesture\icon\switchOff-normal@2x.png'"
+                            hotimage="file='drawable\setting\handGesture\icon\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                    <HorizontalLayout padding="16,0,8,0" height="48">
+                        <Text text="bind='IDS_UG_TEACHLEFTRIGHT'" width="474" height="48" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnLeftRightTry" text="bind='IDS_UG_TEACH'" bordersize="0" bordercolor="#ff00ff00" toupper="true" font="11" textpadding="8,0,8,0" minwidth="72" autocalcwidth="true" height="28" padding="0,10,0,10" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </VerticalLayout>
+        </VerticalLayout>
+
+		 <VerticalLayout name="opt_gesture_push_layout" >
+            <HorizontalLayout height="32"/>
+            <VerticalLayout vscrollbar="true">
+                <HorizontalLayout width="592" padding="24,0,24,0" height="48">
+                    <Button name="gesture_back" width="32" height="32" padding="0,8,0,8" userdata="seting_accessibility_layout"
+                        normalimage="file='drawable\UseMachineSkills\ic_back_normal@1.5x.png' reverse='true'"
+                        hotimage="file='drawable\UseMachineSkills\ic_back_hover@1.5x.png' reverse='true'"
+                        pushedimage="file='drawable\UseMachineSkills\ic_back_Pushed@1.5x.png' reverse='true'"/>
+                    <Label padding="8,0,0,0" text="bind='IDS_UG_PUSH'" font="11" textcolor="#E6000000" valign="vcenter"/>
+                </HorizontalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" bkround="16" padding="24,0,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout padding="16,8,16,0" height="180">
+						<Control/>
+						<Label name="pushStatic" padding="4,0,4,0" width="488" visible="false" bkimage="file='drawable\setting\handGesture\animation\gesture_push\push_static.png'"/>	
+						<AnimPanel name="pushAnim" padding="4,0,4,0" width="488" visible="false" AnimImage="file='drawable\setting\handGesture\animation\gesture_push\push_.png'" MinFrame="0" MaxFrame="67" IsLoop="true" TimerEllapse="56" AutoPlay="true"/>
+						<Control/>
+					</HorizontalLayout>
+                    <Label name="STATEMENT3" padding="16,20,16,0" width="560" font="9" textcolor="#ff999999" text="bind='IDS_UG_STATEMENT3'" autocalcheight="true" autochangeparentheight="true"/>
+					<Label padding="16,2,16,16" width="560" font="9" textcolor="#FFED6F21" text="bind='IDS_UG_MIC'" autocalcheight="true" autochangeparentheight="true"/>
+                </VerticalLayout>
+                <VerticalLayout bkcolor="#FFFFFFFF" width="592" height="104" bkround="16" padding="24,16,24,0" bordersize="0" bordercolor="#ffff0000">
+                    <HorizontalLayout padding="16,0,10,0" height="52">
+                        <Text text="bind='IDS_UG_PUSH'" width="474" autochangeparentheight="true" autocalcheight="true" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnGesturePushOpt" selected="false" padding="0,2,0,2" height="48" width="48"
+                            normalimage="file='drawable\setting\handGesture\icon\switchOff-normal@2x.png'"
+                            hotimage="file='drawable\setting\handGesture\icon\switchOff-hover@2x.png'"/>
+                    </HorizontalLayout>
+                    <HorizontalLayout height="1" padding="16,0,16,0" bkcolor="#FFE5E5E5"/>
+                    <HorizontalLayout padding="16,0,8,0" height="48">
+                        <Text text="bind='IDS_UG_TEACHPUSH'" width="474" height="48" align="left" valign="vcenter" font="11" textcolor="#E6000000"/>
+                        <Control/>
+                        <Button name="btnPushTry" text="bind='IDS_UG_TEACH'" bordersize="0" bordercolor="#ff00ff00" toupper="true" font="11" textpadding="8,0,8,0" minwidth="72" autocalcwidth="true" height="28" padding="0,10,0,10" textcolor="#FF0A59F7" pushedbkcolor="0xFFE5E5E5" hotbkcolor="0xFFF2F2F2" bkround="14"/>
+                    </HorizontalLayout>
+                </VerticalLayout>
+            </VerticalLayout>
+        </VerticalLayout>
+
+        </TabLayout>
+
+        </VerticalLayout>
+      <HorizontalLayout height="24"/>
+    </VerticalLayout>
+
+    <!--关闭按钮-->
+    <HorizontalLayout float="true" pos="0,0,801,32" IsNcHit="true">
+        <HorizontalLayout IsNcHit="true"/>
+        <Button name="settingwndclosebtn" width="48" toupper="true" height="32" tooltip="bind='IDS_BTN_CLOSE'" float="true" pos="753,0,801,32" IsNcHit="false"
+                  normalimage="file='drawable/setting/ic_close_round_16_normal.png' reverse='true'"
+                  hotimage="file='drawable/setting/ic_close_round_16_hover.png' reverse='true'"
+                  pushedimage="file='drawable/setting/ic_close_round_16_pressed.png' reverse='true'"/>
+    </HorizontalLayout>
+  </HorizontalLayout>
+  </VerticalLayout>
+</Window>

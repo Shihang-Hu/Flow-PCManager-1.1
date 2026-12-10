@@ -23,9 +23,9 @@
     scripts' own state.  Run Uninstall-SlimProfile.ps1 for best-effort rollback.
 
 .PARAMETER PackageDir
-    Extracted upstream FLOW 1.1 package directory (the directory containing
-    Install-V2.ps1, mods\, extras\, pcmanager\).  If omitted, the script tries
-    <repo>\build\tools\flow-core-extract\{app}.
+    Payload directory.  Defaults to the vendored repo payload
+    <repo>\slim\vendor (recommended), then to an extracted upstream FLOW 1.1
+    package / locally extracted build\tools\flow-core-extract\{app}.
 
 .PARAMETER PcManagerDir
     Official PC Manager directory.  Official PC Manager 14.0.7.310 must already
@@ -77,6 +77,7 @@ function Resolve-PackageDir([string]$Override) {
     $candidates = @()
     if ($Override) { $candidates += $Override }
     $repoRoot = Split-Path -Parent $PSScriptRoot
+    $candidates += (Join-Path $PSScriptRoot 'vendor')
     $candidates += (Join-Path $repoRoot 'build\tools\flow-core-extract\{app}')
     $candidates += 'C:\ProgramData\HwPcMod\slim-profile\package'
     foreach ($c in $candidates) {
@@ -88,7 +89,7 @@ function Resolve-PackageDir([string]$Override) {
             return $full.TrimEnd('\')
         }
     }
-    throw '找不到上游 FLOW 1.1 解包目录（需包含 mods\Install.ps1、mods\installer-manifest.json、extras）。请用 -PackageDir 指定，或先从流光安装包解包。'
+    throw '找不到 slim payload：仓库内 slim\vendor 或上游 FLOW 1.1 解包目录（需包含 mods\Install.ps1、mods\installer-manifest.json、extras）。可用 -PackageDir 指定。'
 }
 
 function Get-PcManagerDisplayVersion([string]$Dir) {

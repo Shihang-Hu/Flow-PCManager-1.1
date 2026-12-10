@@ -1,0 +1,32 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "core-identity",
+    "generatedAt":  "2026-10-30T20:24:05.0852539+08:00",
+    "installOrderAfter":  "native-datfix",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "version.dll",
+                      "dest":  "{PCM}\\version.dll",
+                      "bytes":  165888,
+                      "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "HwPcModHook.dll",
+                      "dest":  "{PCM}\\HwPcModHook.dll",
+                      "bytes":  165888,
+                      "sha256":  "CECE17960C1CFAC39927A0886964144D40AFD7B890FEF46030BF716FAB0D6CCC",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "HwPcModIdentityLoader.dll",
+                      "dest":  "{PCM}\\HwPcModIdentityLoader.dll",
+                      "bytes":  3584,
+                      "sha256":  "D74E13E0E92B17B1AF73618146F56BCEBD2C480DCCD4A1F84C97E02B855D0CA2",
+                      "backup":  true
+                  }
+              ]
+}

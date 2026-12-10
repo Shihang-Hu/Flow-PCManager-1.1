@@ -20,20 +20,23 @@ backup/feat-slim-20261211-041957
 | `slim/Install-SlimProfile.ps1` | 从上游 manifest 生成 slim manifest，调用上游 `mods\Install.ps1`、extras 和 post-start 用户设置 |
 | `slim/Verify-SlimProfile.ps1` | 校验部署文件哈希、Prism 模块、服务、WUCS、防火墙和用户设置守护任务 |
 | `slim/Uninstall-SlimProfile.ps1` | 恢复 extras、移除守护任务、调用上游 `mods\Uninstall.ps1` |
+| `slim/vendor/` | 仓库内置的 FLOW 1.1 最小 payload（约 5.7 MB，含 `native-baseline`）；含来源/哈希说明 [`vendor/README.md`](vendor/README.md) |
 
 ## 二、前置条件
 
 - Windows 10/11 x64，管理员权限，**PowerShell 7**（脚本会以 `pwsh.exe` 运行上游子脚本）。
-- **官方电脑管家 14.0.7.310(C233) 已安装且完整**，WUCS/WUCSProxy 服务存在。
-- 已解包的上游 FLOW 1.1 包目录（包含 `Install-V2.ps1`、`mods\`、`extras\`、`pcmanager\`）。
-  安装器默认查找 `<repo>\build\tools\flow-core-extract\{app}`，也可显式传入：
+- **官方电脑管家 14.0.7.310(C233) 已安装且完整**，WUCS/WUCSProxy 服务存在：
+  `C:\Users\shiha\Downloads\PCManager_Setup_14.0.7.310(C233)_x64.exe`（约 392 MB，需单独安装，**不入库**）。
+- 仓库内置 `slim/vendor` 已包含本 profile 需要的最小 FLOW payload（约 5.7 MB），
+  因此**不再需要手动解包上游流光安装包**。
+  如需改用外部上游包，仍可显式传入：
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1 `
   -PackageDir 'D:\path\to\flow-1.1-package'
 ```
 
-上游 payload 不提交到 git；`build/tools/...` 只是本机解包副本。
+上游 `pcmanager\PCManager_Setup_14.0.7.310_x64.exe` 等大文件不入库；`slim/vendor` 只放 profile 选中组件和 extras 的非大文件 payload。
 
 ## 三、安装
 
@@ -47,7 +50,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
 
 安装流程：
 
-1. 读取上游 `mods\installer-manifest.json`，按 `slim-profile.json` 过滤组件；
+1. 读取 `slim/vendor/mods/installer-manifest.json`，按 `slim-profile.json` 过滤组件；
 2. 生成 `C:\ProgramData\HwPcMod\slim-profile\installer-manifest.slim.json`；
 3. 复制上游 `mods\Install.ps1` 到私有状态目录，把内部 `powershell.exe` 子调用替换为 `pwsh.exe`；
 4. 调用上游 `mods\prepare-mod-phase.ps1` 做服务快照/停服；
@@ -110,7 +113,8 @@ Prism 模块行、6 个服务、WUCS installService（64/32）、防火墙规则
 
 ## 六、已知边界
 
-- 上游组件、身份和无线代理均来自 FLOW 1.1 包，本分支不再自行编译这些二进制；上游升级后需重新确认 profile 组件 ID 与 payload 路径。
+- 上游组件、身份和无线代理均来自 FLOW 1.1 包，本分支不再自行编译这些二进制；这些 payload 已复制到 [`slim/vendor`](vendor/README.md)（来源与 SHA-256 见该目录），上游升级后需重新同步 vendor 并确认 profile 组件 ID。
+- `slim/vendor` 含上游闭源/官方基线文件，属于上游 FLOW 设计资源，不等同于本仓库 AGPL/PolyForm 授权范围；官方电脑管家 392 MB 安装包不入库，需单独安装。
 - 多屏协同仍需官方电脑管家完整安装、WUCS 服务、登录同一华为账号及手机侧条件。
 - `HwMdcMod` 只提供控制中心保活，不负责手机发现；发现行为依赖身份/native-datfix/用户设置和蓝牙/Wi-Fi 环境。
 - 本机验证记录（2026-12-11）：官方电脑管家 14.0.7.310；上游 slim manifest 安装 **17 项检查通过、0 失败、0 警告**；

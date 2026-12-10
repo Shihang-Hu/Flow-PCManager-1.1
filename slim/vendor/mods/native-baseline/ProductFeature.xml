@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<productfeature>
+    <!-- 是否支持指纹-->
+    <fingerprint>
+        <unsupport>
+            Pascal;Marconi;Kepler;
+        </unsupport>
+    </fingerprint>
+    <!-- 是否支持蓝牙GPIO-->
+    <btgpio>
+        <unsupport>
+            Bell;Watt;Pascal;Marconi;Mach;Volta;Kepler;
+        </unsupport>
+    </btgpio>
+    <!-- 是否支持利用GPIO修复WIFI 错误码为10的黄标问题-->
+    <wifigpio>
+        <unsupport>
+            Bell;Watt;Pascal;Marconi;Mach;Volta;Kepler;
+        </unsupport>
+    </wifigpio>
+    <!-- 是否支持CPU功耗显示-->
+    <cpupower>
+        <unsupport>
+            Kepler;KeplerR;Halley;Heng;BohrK;NobelK;BohrL;NobelL;HalleyL;KelvinL;HengL;
+        </unsupport>
+    </cpupower>
+    <trifingersnipper>
+        <support>
+            Bell;Mach;Volta;Wright;Kelvin;MachA;MachR;Kepler;VoltaR;Heng;KelvinC;WrightB;BohrB;NobelB;MachC;HubbleB;Euler;BohrL;NobelL;HalleyL;KelvinL;HengL;Faraday;MachD;WrightD;KelvinD;EulerD;KelvinM;HengM;MachDZ;CezanneM;EmmyD;HookeD;Dirac;Morgan;
+        </support>
+    </trifingersnipper>
+    <!-- 是否支持利用设置BIOS标志位修复WIFI 错误码为10的黄标问题-->
+    <wifibiosrepair>
+        <unsupport>
+            Bell;Watt;Pascal;Marconi;Mach;Volta;Kepler;
+        </unsupport>
+    </wifibiosrepair>
+    <!-- 是否支持能源之星-->
+    <energystar>
+        <support>
+            Bell;Pascal;Watt;Mach;Kepler;MachR;
+        </support>
+    </energystar>
+    <!-- 是否支持EPP-->
+    <setepp>
+        <support>
+            MachA;MachR;Mach;MachC;MachD;Euler;BohrB;NobelB;KelvinC;WrightB;Kelvin;Wright;EulerD;MachDZ;Morgan;Dirac;BohrE;NobelE;
+        </support>
+    </setepp>
+    <!-- 不支持本地用户手册的机型-->
+    <sqgdata>
+        <unsupport>
+            Hertz;Bell;Pascal;Watt;Marconi;Mach;Kepler;Volta;Wright;Kelvin;MachR;KeplerR;VoltaR;Hubble;Halley;Planck;Heng;BohrK;NobelK;KelvinC;WrightB;BohrB;NobelB;MachC;HubbleB;
+        </unsupport>
+    </sqgdata>
+    <!-- 不支持本地用户手册新html的机型-->
+    <sqgnewhtml>
+        <unsupport>
+            BohrM;NobelM;EulerD;KelvinD;MachD;WrightD;Harvey;NobelD;BohrD;PanguM;PanguL;Faraday;HengL;KelvinL;HalleyL;NobelL;BohrL;Euler;
+        </unsupport>
+    </sqgnewhtml>
+    <!-- 是否支持时光倒流-->
+    <timeback>
+        <support>
+            Faraday;
+        </support>
+    </timeback>
+    <VrAssisant>
+    <!-- 是否支持VR助手-->
+        <support>
+            Faraday;
+        </support>
+    </VrAssisant>
+    <!-- 是否NPS弹框-->
+    <npspopwnd>
+        <support>
+        </support>
+    </npspopwnd>
+    <!-- 是否支持直播模式-->
+    <livebroadcastmode>
+        <support>
+            Faraday;KelvinD;
+        </support>
+    </livebroadcastmode>
+    <!-- 是否支持Office激活状态监测-->
+    <officeActiveStatusCheck>
+        <unsupport>
+            PanguL;PanguBZ;
+        </unsupport>
+    </officeActiveStatusCheck>
+    <!-- 是否支持集成显卡-->
+    <integratedGraphics>
+        <unsupport>
+            Faraday;
+        </unsupport>
+    </integratedGraphics>
+    <!-- 是否支持键盘背光灯设置-->
+    <keyboardLight>
+        <unsupport>
+            BohrB;BohrK;
+        </unsupport>
+    </keyboardLight>
+    <!-- 是否支持分辨率锁定-->
+    <resolutionlock>
+        <support>
+            MachA;MachR;MachC;MachD;Euler;Morgan;MorganF;MorganG;VanGoghH;EnzoH;
+        </support>
+    </resolutionlock>
+    <!--分辨率锁定后，改变分辨率是否需要弹窗提示-->
+    <resolutiondialog>
+        <support>
+            Morgan;MorganF;MorganG;VanGoghH;EnzoH;
+        </support>
+    </resolutiondialog>
+    <!-- 是否支持智慧语音球-->
+    <smartaudio>
+        <support>
+            Dirac;GaoKun;EmmyD;EmmyM;HookeD;HookeM;CezanneM;NobelE;EmmyF;CurieF;HookeF;RolleF;NobelF;DaqianF;MendelG;KelvinG;KelvinF;KelvinFZ;KelvinGZ;MendelF;YutuFZ;YutuGZ;DiracR;BohrF;RolleG;HookeG;CurieG;Morgan;MorganFZ;MorganF;MorganG;MitchellF;MitchellG;VanGoghH;FlemingH;EnzoH;MendelH;MitchellH;
+        </support>
+    </smartaudio>
+    <!-- 是否支持AI纪要 -->
+    <aiminutes>
+        <support>
+            MorganF;MorganG;VanGoghH;FlemingH;EnzoH;
+        </support>
+    </aiminutes>
+    <!-- 是否支持AI空间，该类机型只要安装了AI空间即会在管家显示入口 -->
+    <aizone>
+        <support>
+            VanGoghH;FlemingH;EnzoH;RolleG;HookeG;KelvinG;BohrF;NobelF;RolleF;MorganF;CurieF;HookeF;KelvinF;MorganG;CurieG;MendelG;MitchellG;MendelF;MitchellF;
+        </support>
+    </aizone>
+    <!-- 是否支持AI空间通过管家OTA，该类机型即使未安装AI空间也会显示管家下载入口 -->
+    <aizoneOTA>
+        <support>
+            VanGoghH;FlemingH;EnzoH;RolleG;HookeG;KelvinG;BohrF;NobelF;RolleF;MorganF;CurieF;HookeF;KelvinF;MorganG;CurieG;MendelG;MitchellG;MendelF;MitchellF;
+        </support>
+    </aizoneOTA>
+    <!-- 是否支持AI空间通过管家OTA弹窗拉起福利页面 -->
+    <aizoneOTAWnd>
+        <support>
+            RolleG;HookeG;KelvinG;BohrF;NobelF;RolleF;MorganF;CurieF;HookeF;KelvinF;MorganG;CurieG;MendelG;MitchellG;MendelF;MitchellF;
+        </support>
+    </aizoneOTAWnd>
+    <!-- 是否支持智能摘要 -->
+    <smartSummary>
+        <support>
+            VanGoghH;FlemingH;EnzoH;
+        </support>
+    </smartSummary>
+    <!-- 是否4MIC设备 -->
+    <fourMicDevice>
+        <support>
+            VanGoghH;MorganG;HookeG;
+        </support>
+    </fourMicDevice>
+    <!-- 是否支持平板协同-->
+    <exscreen>
+        <unsupport>
+            Euler;EulerD;Watt;Bell;Pascal;Marconi;Mach;Volta;
+        </unsupport>
+    </exscreen>
+    <!-- 是否支持智慧搜索受限打点-->
+    <dfssearchdatareport>
+      <support>
+        MachR;MachC;Heng;NobelL;BELL;
+      </support>
+    </dfssearchdatareport>
+    <!-- 是否支持智慧搜索特性-->
+    <dfssearchfeature>
+      <unsupport>
+      </unsupport>
+    </dfssearchfeature>
+    <!-- 是否支持窗口动画D3DDevice单例模式-->
+    <wndAniD3DDevSingleton>
+        <support>
+            Euler;EulerD;
+        </support>
+    </wndAniD3DDevSingleton>
+    <!-- 是否支持选件激活率上报-->
+    <activationRateReport>
+        <support>
+            Dirac;Gaokun;DiracR;
+        </support>
+    </activationRateReport>
+    <bluetoothlinkcheck>
+        <support>
+          CezanneM;DaqianF;
+        </support>
+    </bluetoothlinkcheck>
+    <!-- 是否支持智选快捷服务-->
+    <smartSelectionAfterSale>
+        <support>
+          NobelETK;
+        </support>
+    </smartSelectionAfterSale>
+    <!-- 是否支持超声隔空手势-->
+    <ultrasoundgesture>
+        <support>
+            Morgan;MorganF;MorganFZ;DaqianF;MorganG;
+        </support>
+    </ultrasoundgesture>
+    <!-- 是否支持WeLook智慧快录-->
+    <smartquickrecord>
+        <support>
+            MitchellG;MitchellF;VanGoghH;HookeG;KelvinG;Morgan;PanguB;PanguBZ;PanguM;PanguL;CezanneM;KelvinD;WrightD;CurieM;HalleyL;KelvinL;HengL;HookeD;EmmyD;KelvinF;CurieF;RolleF;MorganF;EmmyF;HookeF;NobelF;NobelFZ;MorganFZ;PanguC;PanguCZ;KelvinFZ;DaqianF;MendelG;MorganG;RolleG;CurieG;
+        </support>
+    </smartquickrecord>
+    <!-- 是否支持SmartCamera-->
+    <SmartCamera>
+        <support>
+            EmmyF;HookeD;HookeF;HookeG;Morgan;MorganF;MorganG;RolleF;RolleG;CurieF;CurieG;DaqianF;MorganFZ;MendelG;MendelF;YutuFZ;YutuGZ;MitchellF;MitchellG;VanGoghH;FlemingH;EnzoH;MitchellH;MendelH;
+        </support>
+    </SmartCamera>
+    <!-- 是否支持HUAWEI SOUND-->
+    <HUAWEISOUND>
+        <support>
+            EmmyF;HookeF;MorganF;Morgan;HookeD;MorganFZ;DiracR;MorganG;HookeG;VanGoghH;Hopper;DiracH;
+        </support>
+    </HUAWEISOUND>
+    <!-- 是否支持AudioDevice-->
+    <AudioDevice>
+        <support>
+            RolleF;CurieF;KelvinF;NobelF;KelvinFZ;NobelFZ;DaqianF;BohrF;MendelF;MendelG;YutuFZ;CurieG;RolleG;KelvinG;YutuGZ;MitchellF;MitchellG;FlemingH;EnzoH;MitchellGZ;MendelH;MitchellH;
+        </support>
+    </AudioDevice>
+    <!-- 是否支持华为移动应用引擎-->
+    <mobileAppEngine>
+        <support>
+            Morgan;EmmyD;HookeD;BohrD;BohrE;NobelE;MachD;WrightD;KelvinD;NobelD;MachC;BohrB;NobelB;WrightB;KelvinC;Dirac;EmmyF;HookeF;KelvinF;NobelF;CurieF;RolleF;MorganF;PanguC;CezanneF;DiracR;PanguB;BohrE;DaqianF;BohrF;Euler;EulerD;MendelF;MendelG;RolleG;CurieG;HookeG;MorganG;KelvinG;MitchellF;MitchellG;VanGoghH;FlemingH;
+        </support>
+    </mobileAppEngine>
+    <accountloginpopup>
+        <unsupport>
+        </unsupport>
+    </accountloginpopup>
+      <!-- 是否支持分布式通信-->
+    <distributedcommunication>
+        <support>
+            Gaokun;DiracR;
+        </support>
+    </distributedcommunication>
+    <!-- 是否支持远程开机-->
+    <remotePowerOn>
+        <support>
+            PanguC;
+        </support>
+    </remotePowerOn>
+    <!-- 是否支持MS转S4-->
+    <MsToHibernate>
+        <unsupport>
+        </unsupport>
+    </MsToHibernate>
+    <!-- 是否支持工信部认证-->
+    <MIITNetworkAccessAuthentication>
+        <support>
+            Gaokun-G5821T;Gaokun-G5651T;
+        </support>
+    </MIITNetworkAccessAuthentication>
+    <!-- 是否支持省电模式调节-->
+    <PowerSaveMode>
+        <support>
+            FlemingH;
+        </support>
+    </PowerSaveMode>
+</productfeature>
