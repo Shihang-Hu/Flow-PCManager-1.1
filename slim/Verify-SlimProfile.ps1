@@ -62,12 +62,33 @@ $expect = @(
     @{ Name = 'RealtekBTHuawei.dll'; Src = 'extras\ble-mode\RealtekBTHuawei.dll' },
     @{ Name = 'wtsapi32.dll'; Src = 'extras\tablet-gpu-bypass\wtsapi32.dll' }
 )
+$unifiedStateFile = 'C:\ProgramData\HwPcMod\identity-v3\machine-identity.json'
+$unifiedIdentityApplied = Test-Path -LiteralPath $unifiedStateFile
 foreach ($e in $expect) {
     $src = Join-Path $PackageDir $e.Src
     $dst = Join-Path $pcm $e.Name
     $exp = Get-Sha $src
     $act = Get-Sha $dst
-    Check ('deployed ' + $e.Name) ($exp -and $act -eq $exp) ($act.Substring(0, [Math]::Min(16, $act.Length)))
+    if ($unifiedIdentityApplied -and $e.Name -in @('version.dll', 'HwPcModHook.dll')) {
+        # Upstream unified-identity deliberately rewrites the identity binaries
+        # with a per-machine SN/UUID, so the payload hash no longer applies.
+        Check ('deployed ' + $e.Name + ' (unified identity)') ([bool]$act) ($act.Substring(0, [Math]::Min(16, $act.Length)))
+    } else {
+        Check ('deployed ' + $e.Name) ($exp -and $act -eq $exp) ($act.Substring(0, [Math]::Min(16, $act.Length)))
+    }
+}
+if ($unifiedIdentityApplied) {
+    $uid = Get-Content -LiteralPath $unifiedStateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check 'unified per-machine identity state' ([bool]$uid.sn -and [bool]$uid.uuidHex) ([string]$uid.sn)
+} else {
+    Check 'unified per-machine identity state' $true 'not enabled (payload identity)' -WarnOnly
+}
+Check 'share-compat task' ([bool](Get-ScheduledTask -TaskName 'HwPcMod-ShareCompat' -ErrorAction SilentlyContinue)) '' -WarnOnly
+$shareStatus = 'C:\ProgramData\HwPcMod\share-channel\active-status.ini'
+if (Test-Path -LiteralPath $shareStatus) {
+    $st = Get-Content -LiteralPath $shareStatus -Raw -Encoding UTF8
+    $stDetail = ((@($st -split "\r?\n") | Where-Object { $_ -match 'effective_mode|peer_count' }) -join '; ')
+    Check 'share-compat effective mode' ($st -match 'effective_mode=(auto|compat)' -or $st -match 'engine_running=1') $stDetail -WarnOnly
 }
 
 $cfg = Join-Path $pcm 'HwMdcUI.exe.config'
