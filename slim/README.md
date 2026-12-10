@@ -72,7 +72,17 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
 - `bios-guard`：阻止身份伪装触发的华为 BIOS 刷写；
 - `collaboration-unlock`：`HKLM\SOFTWARE\WUCS\installService=TRUE`（64/32 位）。
 
-extras：`ble-mode`、`p2p`、`tablet-gpu-bypass`、`hwmirror-fix`、`firewall`。
+extras：`ble-mode`、`p2p`、`tablet-gpu-bypass`、`hwmirror-fix`、`share-compat`、`unified-identity`、`firewall`。
+
+其中两个 extras 是上游完整安装器的关键多屏协同前置，精简 profile 一开始漏掉后表现为
+“手机能发现电脑，但协同失败/电脑蓝牙异常”：
+
+- `share-compat`：部署 `HwStarRiverWorker.exe` 无缝分享兼容通道。本机 BLE 代理日志会报
+  `rtk_and_fd54_failed_winrt_fallback`，此时通道自动进入 `effective_mode=compat`，由它接管
+  分享/协同蓝牙通道；
+- `unified-identity`：上游用于消除 identity 的双 SN 分裂（SMBIOS Type 1/3 vs Type 2/registry/NFC）
+  并生成每机唯一 SN/UUID；会改写 `version.dll`/`HwPcModHook.dll`，因此 Verify 对这两个文件在
+  该组件启用时改为检查统一身份状态而不是 payload hash。
 
 明确排除：RemotePC 全套、录屏/4K、专业色彩/ICC、显示管理、HUAWEI SOUND、弹窗拦截、NFC QR、
 share-compat 通道、2.0 remote identity、anim-safe、update-lock、popupguard 等。

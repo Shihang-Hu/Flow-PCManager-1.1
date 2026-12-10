@@ -236,6 +236,14 @@ try {
                 Write-SlimLog 'HardwareHal 版本指纹不匹配，跳过补丁。' 'WARN'
             }
         }
+        if ($extras -contains 'share-compat') {
+            $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\share-compat\Install-ShareCompatChannel.ps1') -Arguments @('-PCManagerDir', $pcm)
+            if ($rc -ne 0) { [void]$warnings.Add('share-compat exit=' + $rc) }
+        }
+        if ($extras -contains 'unified-identity') {
+            $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\unified-identity\Apply-UnifiedIdentity.ps1') -Arguments @('-Mode', 'Apply', '-NoPause', '-NoLaunchUI', '-PcManagerDir', $pcm)
+            if ($rc -ne 0) { [void]$warnings.Add('unified-identity exit=' + $rc) }
+        }
         if ($extras -contains 'firewall') {
             $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\p2p\Ensure-FirewallRules.ps1') -Arguments @('-PCManagerDir', $pcm)
             if ($rc -ne 0) { [void]$warnings.Add('firewall exit=' + $rc) }
