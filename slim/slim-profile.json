@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "name": "slim-multiscreen",
+  "displayName": "FLOW 1.1 upstream-minus: multi-screen collaboration only",
+  "description": "Start from the upstream FLOW 1.1 installation package and subtract every component that is not required for multi-screen collaboration. Upstream manifests, component payloads, identity, native data, Control Center keepalive and wireless proxies are used as-is; this profile only narrows the component set.",
+  "components": [
+    "native-baseline",
+    "native-datfix",
+    "core-identity",
+    "hwmdcmod",
+    "user-settings",
+    "bios-guard",
+    "collaboration-unlock"
+  ],
+  "extras": [
+    "ble-mode",
+    "p2p",
+    "tablet-gpu-bypass",
+    "hwmirror-fix",
+    "firewall"
+  ],
+  "excludedDefaults": [
+    "welook-native4k",
+    "anim-safe",
+    "display-mgmt",
+    "murocapi",
+    "cc-native-patches",
+    "update-lock",
+    "colorfield-fix",
+    "remote-server",
+    "remote-reboot-guard",
+    "remote-identity",
+    "remote-proxy",
+    "smartaudio-unlock",
+    "driver-unlock",
+    "welook-engine",
+    "stabilizer",
+    "remote-keepalive",
+    "nfcqr",
+    "popupguard"
+  ],
+  "notes": [
+    "native-baseline and native-datfix restore official 14.0.7.310 baseline files and the official encrypted product_adapter data.",
+    "core-identity installs the upstream identity-v2 proxies and Prism loader.",
+    "hwmdcmod only provides Control Center keepalive; its tile injection is disabled upstream.",
+    "user-settings writes the HwShare/AutoDiscovery switches; the installer re-applies them after PC Manager starts.",
+    "bios-guard prevents the spoofed identity from triggering a non-Huawei BIOS flash.",
+    "collaboration-unlock sets HKLM\\SOFTWARE\\WUCS installService=TRUE (both registry views).",
+    "extras are the upstream base compatibility files normally deployed by Run-Install-V2.ps1: BLE proxy, WiFiCx P2P proxy, wtsapi32 GPU/net guard, HardwareHal patch and firewall rules.",
+    "RemotePC, recording, color, display management, HUAWEI SOUND, popup guard, NFC QR, share-compat channel and the 2.0 remote identity are intentionally omitted."
+  ]
+}
