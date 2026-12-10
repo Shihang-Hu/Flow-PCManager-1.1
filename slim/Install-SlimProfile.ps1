@@ -236,13 +236,45 @@ try {
                 Write-SlimLog 'HardwareHal 版本指纹不匹配，跳过补丁。' 'WARN'
             }
         }
-        if ($extras -contains 'share-compat') {
-            $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\share-compat\Install-ShareCompatChannel.ps1') -Arguments @('-PCManagerDir', $pcm)
-            if ($rc -ne 0) { [void]$warnings.Add('share-compat exit=' + $rc) }
-        }
         if ($extras -contains 'unified-identity') {
             $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\unified-identity\Apply-UnifiedIdentity.ps1') -Arguments @('-Mode', 'Apply', '-NoPause', '-NoLaunchUI', '-PcManagerDir', $pcm)
             if ($rc -ne 0) { [void]$warnings.Add('unified-identity exit=' + $rc) }
+        }
+        if ($extras -contains 'basic-service-identity') {
+            # HOTA/cloud runs in Huawei\BasicService and does not import the
+            # PCManager version.dll.  Without an app-local identity there, the
+            # cloud device identity is empty and phone collaboration fails at
+            # the security-authentication stage.  Deploy the same unified
+            # identity DLL into BasicService while the Huawei services are
+            # stopped by a fresh prepare snapshot.
+            $bsDir = Join-Path (Split-Path -Parent $pcm) 'BasicService'
+            $srcVer = Join-Path $pcm 'version.dll'
+            $dstVer = Join-Path $bsDir 'version.dll'
+            if ((Test-Path -LiteralPath $bsDir -PathType Container) -and (Test-Path -LiteralPath $srcVer -PathType Leaf)) {
+                $srcHash = (Get-FileHash -LiteralPath $srcVer -Algorithm SHA256).Hash
+                $dstHash = if (Test-Path -LiteralPath $dstVer -PathType Leaf) { (Get-FileHash -LiteralPath $dstVer -Algorithm SHA256).Hash } else { '' }
+                if ($dstHash -ne $srcHash) {
+                    $prep2Rc = Invoke-Upstream -Script $prep -Arguments $prepArgs
+                    if ($prep2Rc -eq 0) {
+                        try {
+                            $backupVer = Join-Path $stateRoot 'BasicService.version.backup.dll'
+                            if ((Test-Path -LiteralPath $dstVer -PathType Leaf) -and -not (Test-Path -LiteralPath $backupVer)) {
+                                Copy-Item -LiteralPath $dstVer -Destination $backupVer -Force
+                            }
+                            Copy-Item -LiteralPath $srcVer -Destination $dstVer -Force
+                            Write-SlimLog ('deployed unified identity to BasicService: ' + $dstVer) 'OK'
+                        } finally {
+                            [void](Invoke-Upstream -Script $prep -Arguments (@('-Restore') + $prepArgs))
+                        }
+                    } else {
+                        [void]$warnings.Add('basic-service-identity prepare exit=' + $prep2Rc)
+                    }
+                } else {
+                    Write-SlimLog 'BasicService identity already matches PCManager; skipped.'
+                }
+            } else {
+                [void]$warnings.Add('BasicService directory or PCManager version.dll missing')
+            }
         }
         if ($extras -contains 'firewall') {
             $rc = Invoke-Upstream -Script (Join-Path $pkg 'extras\p2p\Ensure-FirewallRules.ps1') -Arguments @('-PCManagerDir', $pcm)

@@ -42,6 +42,7 @@ $state = $null
 if (Test-Path -LiteralPath $stateFile) { try { $state = Get-Content -LiteralPath $stateFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { } }
 $profilePath = Join-Path $PSScriptRoot 'slim-profile.json'
 $profile = Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8 | ConvertFrom-Json
+$extrasList = @($profile.extras | ForEach-Object { [string]$_ })
 
 if (-not $PackageDir) {
     if ($state -and $state.packageDir) { $PackageDir = [string]$state.packageDir }
@@ -83,12 +84,23 @@ if ($unifiedIdentityApplied) {
 } else {
     Check 'unified per-machine identity state' $true 'not enabled (payload identity)' -WarnOnly
 }
-Check 'share-compat task' ([bool](Get-ScheduledTask -TaskName 'HwPcMod-ShareCompat' -ErrorAction SilentlyContinue)) '' -WarnOnly
-$shareStatus = 'C:\ProgramData\HwPcMod\share-channel\active-status.ini'
-if (Test-Path -LiteralPath $shareStatus) {
-    $st = Get-Content -LiteralPath $shareStatus -Raw -Encoding UTF8
-    $stDetail = ((@($st -split "\r?\n") | Where-Object { $_ -match 'effective_mode|peer_count' }) -join '; ')
-    Check 'share-compat effective mode' ($st -match 'effective_mode=(auto|compat)' -or $st -match 'engine_running=1') $stDetail -WarnOnly
+if ($extrasList -contains 'basic-service-identity') {
+    $bsVersion = Join-Path (Split-Path -Parent $pcm) 'BasicService\version.dll'
+    $pcVersion = Join-Path $pcm 'version.dll'
+    $bsHash = Get-Sha $bsVersion
+    $pcHash = Get-Sha $pcVersion
+    Check 'BasicService unified identity' ([bool]$bsHash -and $bsHash -eq $pcHash) ($bsHash.Substring(0, [Math]::Min(16, $bsHash.Length)))
+} else {
+    Check 'BasicService unified identity' $true 'not enabled in profile' -WarnOnly
+}
+if ($extrasList -contains 'share-compat') {
+    Check 'share-compat task' ([bool](Get-ScheduledTask -TaskName 'HwPcMod-ShareCompat' -ErrorAction SilentlyContinue)) '' -WarnOnly
+    $shareStatus = 'C:\ProgramData\HwPcMod\share-channel\active-status.ini'
+    if (Test-Path -LiteralPath $shareStatus) {
+        $st = Get-Content -LiteralPath $shareStatus -Raw -Encoding UTF8
+        $stDetail = ((@($st -split "\r?\n") | Where-Object { $_ -match 'effective_mode|peer_count' }) -join '; ')
+        Check 'share-compat effective mode' ($st -match 'effective_mode=(auto|compat)' -or $st -match 'engine_running=1') $stDetail -WarnOnly
+    }
 }
 
 $cfg = Join-Path $pcm 'HwMdcUI.exe.config'
