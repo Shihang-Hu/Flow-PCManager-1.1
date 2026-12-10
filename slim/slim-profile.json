@@ -17,8 +17,8 @@
     "p2p",
     "tablet-gpu-bypass",
     "hwmirror-fix",
-    "share-compat",
     "unified-identity",
+    "basic-service-identity",
     "firewall"
   ],
   "excludedDefaults": [
@@ -48,7 +48,11 @@
     "user-settings writes the HwShare/AutoDiscovery switches; the installer re-applies them after PC Manager starts.",
     "bios-guard prevents the spoofed identity from triggering a non-Huawei BIOS flash.",
     "collaboration-unlock sets HKLM\\SOFTWARE\\WUCS installService=TRUE (both registry views).",
-    "extras are the upstream base compatibility files normally deployed by Run-Install-V2.ps1: BLE proxy, WiFiCx P2P proxy, wtsapi32 GPU/net guard, HardwareHal patch and firewall rules.",
-    "RemotePC, recording, color, display management, HUAWEI SOUND, popup guard, NFC QR, share-compat channel and the 2.0 remote identity are intentionally omitted."
+    "extras are the upstream base compatibility files normally deployed by Run-Install-V2.ps1: BLE proxy, WiFiCx P2P proxy, wtsapi32 GPU/net guard, HardwareHal patch, unified identity, BasicService identity and firewall rules.",
+    "share-compat is intentionally NOT installed: on MediaTek BLE fallback its compat worker ignores the Huawei account authentication frames on TCP 5684, which makes collaboration fail with 'security authentication failed or timeout'.",
+    "basic-service-identity copies the unified version.dll into Huawei\\BasicService so HOTA/cloud sees the same VGHH-XX/C233 identity as PCManager.",
+    "After the identity is unified (or changed), the user must sign out and sign back in with the same Huawei account on PC and phone once; otherwise the old device credentials cause security-authentication failures.",
+    "RemotePC, recording, color, display management, HUAWEI SOUND, popup guard, NFC QR and the 2.0 remote identity are intentionally omitted."
   ]
 }
+

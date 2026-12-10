@@ -53,9 +53,11 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
 4. 调用上游 `mods\prepare-mod-phase.ps1` 做服务快照/停服；
 5. 调用上游 `mods\Install.ps1 -Manifest <slim>`，保留上游备份、SHA-256 校验和失败回滚；
 6. `prepare-mod-phase -Restore` 恢复服务；
-7. 运行上游 extras：BLE 代理、WiFiCx P2P 代理、wtsapi32 GPU/网络守卫、HardwareHal 崩溃修复、防火墙；
-   BLE/P2P 遇到旧版残留代理被拒时自动按 `-Force` 重试；
-8. post-start 执行上游 `user-settings`，并注册 `HwPcModSlim-UserSettingsGuard` 登录任务，
+7. 运行上游 extras：BLE 代理、WiFiCx P2P 代理、wtsapi32 GPU/网络守卫、HardwareHal 崩溃修复、
+   `unified-identity`、BasicService 身份、防火墙；BLE/P2P 遇到旧版残留代理被拒时自动按 `-Force` 重试；
+8. BasicService 身份步骤会再次用 `prepare-mod-phase` 停服快照，把统一身份的 `version.dll` 复制到
+   `C:\Program Files\Huawei\BasicService\version.dll`，再恢复服务；
+9. post-start 执行上游 `user-settings`，并注册 `HwPcModSlim-UserSettingsGuard` 登录任务，
    持续复应用 `AutoDiscovery=1`（电脑管家启动会把它改回 0）。
 
 安装日志：`C:\ProgramData\HwPcMod\slim-profile\logs\install-*.log`。
@@ -72,17 +74,24 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
 - `bios-guard`：阻止身份伪装触发的华为 BIOS 刷写；
 - `collaboration-unlock`：`HKLM\SOFTWARE\WUCS\installService=TRUE`（64/32 位）。
 
-extras：`ble-mode`、`p2p`、`tablet-gpu-bypass`、`hwmirror-fix`、`share-compat`、`unified-identity`、`firewall`。
+extras：`ble-mode`、`p2p`、`tablet-gpu-bypass`、`hwmirror-fix`、`unified-identity`、
+`basic-service-identity`、`firewall`。
 
-其中两个 extras 是上游完整安装器的关键多屏协同前置，精简 profile 一开始漏掉后表现为
-“手机能发现电脑，但协同失败/电脑蓝牙异常”：
+联调中确认的两个关键点：
 
-- `share-compat`：部署 `HwStarRiverWorker.exe` 无缝分享兼容通道。本机 BLE 代理日志会报
-  `rtk_and_fd54_failed_winrt_fallback`，此时通道自动进入 `effective_mode=compat`，由它接管
-  分享/协同蓝牙通道；
 - `unified-identity`：上游用于消除 identity 的双 SN 分裂（SMBIOS Type 1/3 vs Type 2/registry/NFC）
   并生成每机唯一 SN/UUID；会改写 `version.dll`/`HwPcModHook.dll`，因此 Verify 对这两个文件在
   该组件启用时改为检查统一身份状态而不是 payload hash。
+- `basic-service-identity`：把统一身份 `version.dll` 复制到 `C:\Program Files\Huawei\BasicService\`。
+  缺失时 BasicService 的 HOTA/云身份是空的（`udid:""`、`deviceId:""`、`DeviceName:Standard`），
+  多屏协同会在安全认证阶段失败；补齐后 HOTA 身份变为 `VanGoghH/C233/VGHH-XX-PCB`。
+
+明确**不安装 `share-compat`**：本机 MediaTek BLE 代理必然走 `runtime_ble_hci_fallback`，
+`HwStarRiverWorker` 会以 `effective_mode=compat` 接管 5684 端口，但它会“忽略华为账号认证帧”，
+导致手机报“安全认证失败或连接超时”。因此默认 profile 使用原生协同/认证路径，不部署该 worker。
+
+**身份统一后必须重新登录一次华为账号**（PC 与手机登录同一账号）：旧设备凭据仍绑定旧 SN/UDID，
+会继续报安全认证失败；退出后重新登录即可刷新。
 
 明确排除：RemotePC 全套、录屏/4K、专业色彩/ICC、显示管理、HUAWEI SOUND、弹窗拦截、NFC QR、
 share-compat 通道、2.0 remote identity、anim-safe、update-lock、popupguard 等。
@@ -104,8 +113,12 @@ Prism 模块行、6 个服务、WUCS installService（64/32）、防火墙规则
 - 上游组件、身份和无线代理均来自 FLOW 1.1 包，本分支不再自行编译这些二进制；上游升级后需重新确认 profile 组件 ID 与 payload 路径。
 - 多屏协同仍需官方电脑管家完整安装、WUCS 服务、登录同一华为账号及手机侧条件。
 - `HwMdcMod` 只提供控制中心保活，不负责手机发现；发现行为依赖身份/native-datfix/用户设置和蓝牙/Wi-Fi 环境。
-- 本机验证记录：官方电脑管家 14.0.7.310；上游 slim manifest 安装 **17 项检查通过、0 失败、0 警告**；
+- 本机验证记录（2026-12-11）：官方电脑管家 14.0.7.310；上游 slim manifest 安装 **17 项检查通过、0 失败、0 警告**；
   `Verify-SlimProfile.ps1` 复核 **PASS（0 warnings）**（上游 identity `CECE1796`、loader `D74E13E0`、
   HwMdcMod `C5638F27`、Realtek 代理 `0473D3A5`/`A1DAF396`、wtsapi32 `5F53E01B` 均与上游 payload 一致）；
   控制中心可通过 `HwMdcUI.exe OpenSuperDevice` 打开，`AutoDiscovery=1` 由守护任务保持。
+- **最终联调结果：多屏协同连接成功。** 成功所需的三项收尾为：
+  1. `basic-service-identity` 补齐 BasicService 身份（HOTA 显示 `VanGoghH/C233/VGHH-XX-PCB`）；
+  2. 不启用 share-compat compat worker（避免 5684 账号认证帧被忽略）；
+  3. 身份统一后在电脑管家退出并重新登录同一华为账号，刷新设备凭据。
 - P2P 旧残留代理需 `-Force` 的场景已由安装器自动处理（首次失败后按 `-Force` 重试）。
