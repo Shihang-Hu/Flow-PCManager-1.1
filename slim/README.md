@@ -61,7 +61,13 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
 8. BasicService 身份步骤会再次用 `prepare-mod-phase` 停服快照，把统一身份的 `version.dll` 复制到
    `C:\Program Files\Huawei\BasicService\version.dll`，再恢复服务；
 9. post-start 执行上游 `user-settings`，并注册 `HwPcModSlim-UserSettingsGuard` 登录任务，
-   持续复应用 `AutoDiscovery=1`（电脑管家启动会把它改回 0）。
+   持续复应用 `AutoDiscovery=1`（电脑管家启动会把它改回 0）；
+10. 修复 Windows 外壳中残留的 XX 品牌名：白标（XX）安装包在身份伪装生效前写入了
+    `XXXXXX图片查看器` / `XXXXXX Share`（MuiCache）、`XXXXXX\PCManager\XX电脑管家.lnk`
+    （开始菜单快捷方式，任务管理器“应用”行的名称即取自该外壳注册项）和
+    `XX电脑管家（多屏协同和官方驱动）`（设置 → 应用列表）等占位名，身份生效后不会自动刷新；
+    脚本 `Repair-ShellBrandCache.ps1` 会就地改写为新品牌名并备份原值（`-Restore` 可回滚），
+    公共开始菜单与 HKLM 应用列表项需要管理员权限；重新打开任务管理器后应用名即变为「华为电脑管家」。
 
 安装日志：`C:\ProgramData\HwPcMod\slim-profile\logs\install-*.log`。
 

@@ -153,6 +153,7 @@ try {
         Write-SlimLog '4) prepare-mod-phase -Restore 恢复服务'
         if (-not $SkipExtras) { Write-SlimLog ('5) extras: ' + (@($profile.extras) -join ',')) }
         if (-not $SkipPostStart) { Write-SlimLog '6) 启动 PCManager 后复应用 user-settings' }
+        if (-not $SkipPostStart) { Write-SlimLog '7) 修复 Windows 外壳残留的 XX 品牌名（MuiCache / 开始菜单快捷方式 / 应用列表）' }
         Write-SlimLog 'DryRun 完成；未修改系统。' 'OK'
         return
     }
@@ -300,6 +301,31 @@ try {
             if ($rc -ne 0) { [void]$warnings.Add('user-settings exit=' + $rc) }
         } else {
             [void]$warnings.Add('user-settings script missing')
+        }
+
+        # PC Manager caches localized app display names on several shell
+        # surfaces while it still runs in white-label (XX) branding mode:
+        #   - MuiCache FriendlyAppName entries such as "XXXXXX图片查看器";
+        #   - the install-time Start Menu shortcut "...\XXXXXX\PCManager\XX电脑管家.lnk"
+        #     (Task Manager's "应用" row name comes from this shell app
+        #     registration, so Task Manager keeps showing "XX电脑管家");
+        #   - the ARP DisplayName "XX电脑管家（多屏协同和官方驱动）".
+        # After the identity layer kicks in the app renders 华为 again, but these
+        # artifacts are never refreshed.  Repair them once after the
+        # identity/PC Manager startup (this step needs the admin rights the
+        # installer already holds).
+        $brandCacheSrc = Join-Path (Split-Path -Parent $PSScriptRoot) 'src\deployment-scripts\mods-orchestration\user-settings\Repair-ShellBrandCache.ps1'
+        if (Test-Path -LiteralPath $brandCacheSrc) {
+            $brandCacheDst = Join-Path $stateRoot 'Repair-ShellBrandCache.ps1'
+            Copy-Item -LiteralPath $brandCacheSrc -Destination $brandCacheDst -Force
+            $rc = Invoke-Upstream -Script $brandCacheDst -Arguments @()
+            if ($rc -ne 0) {
+                [void]$warnings.Add('brand-cache repair exit=' + $rc)
+            } else {
+                Write-SlimLog '已修复 Windows 外壳中残留的 XX 品牌名（MuiCache、任务管理器/开始菜单快捷方式、应用列表名称）。' 'OK'
+            }
+        } else {
+            Write-SlimLog 'brand-cache repair script missing; skipped.' 'WARN'
         }
     }
 
