@@ -70,6 +70,10 @@ try {
     $t = Get-ScheduledTask -TaskName 'HwPcModSlim-UserSettingsGuard' -ErrorAction SilentlyContinue
     if ($t) { Stop-ScheduledTask -TaskName 'HwPcModSlim-UserSettingsGuard' -ErrorAction SilentlyContinue; Unregister-ScheduledTask -TaskName 'HwPcModSlim-UserSettingsGuard' -Confirm:$false -ErrorAction Stop; Log 'removed HwPcModSlim-UserSettingsGuard' }
 } catch { Log ('remove guard task failed: ' + $_.Exception.Message) }
+try {
+    $launcher = Join-Path $stateRoot 'Run-UserSettingsGuard.vbs'
+    if (Test-Path -LiteralPath $launcher) { Remove-Item -LiteralPath $launcher -Force -ErrorAction Stop; Log 'removed user-settings guard launcher' }
+} catch { Log ('remove guard launcher failed: ' + $_.Exception.Message) }
 
 # Restore extras in reverse order.
 if (Test-Path -LiteralPath (Join-Path $PackageDir 'extras\p2p\Ensure-FirewallRules.ps1')) {

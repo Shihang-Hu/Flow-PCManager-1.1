@@ -137,6 +137,7 @@ try {
 } catch { Check 'HwPcMod firewall rules' $false $_.Exception.Message -WarnOnly }
 
 Check 'user-settings logon guard task' ([bool](Get-ScheduledTask -TaskName 'HwPcModSlim-UserSettingsGuard' -ErrorAction SilentlyContinue)) '' -WarnOnly
+Check 'user-settings hidden launcher' (Test-Path -LiteralPath (Join-Path $stateRoot 'Run-UserSettingsGuard.vbs')) '' -WarnOnly
 
 $hwmdc = Join-Path $pcm 'HwMdcMod.dll'
 if (Test-Path -LiteralPath $hwmdc) { Check 'HwMdcMod.dll present' $true } else { Check 'HwMdcMod.dll present' $false }
