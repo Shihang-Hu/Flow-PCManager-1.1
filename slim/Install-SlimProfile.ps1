@@ -369,14 +369,31 @@ while ((Get-Date) -lt $end) {
 L 'guard monitor window finished'
 '@
         [IO.File]::WriteAllText($guardScript, $guardText, (New-Object Text.UTF8Encoding($false)))
+        # Windows 11 hosts console apps in Windows Terminal by default, so a
+        # scheduled task that starts pwsh.exe directly pops a terminal window on
+        # every logon (the terminal host ignores -WindowStyle Hidden).  Launch
+        # pwsh through a hidden WSH launcher instead: the task action is then a
+        # GUI-subsystem process and the child console is created with SW_HIDE.
+        $guardLauncher = Join-Path $stateRoot 'Run-UserSettingsGuard.vbs'
+        $launcherText = @(
+            "' HwPcMod slim profile: hidden user-settings guard launcher (no console window)",
+            'Set sh = CreateObject("WScript.Shell")',
+            ('exe = "' + $script:PwshExe + '"'),
+            ('scr = "' + $guardScript + '"'),
+            'cmd = Chr(34) & exe & Chr(34) & " -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File " & Chr(34) & scr & Chr(34)',
+            'sh.Run cmd, 0, False'
+        ) -join "`r`n"
+        [IO.File]::WriteAllText($guardLauncher, $launcherText + "`r`n", (New-Object Text.ASCIIEncoding))
         $currentUser = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-        $action = New-ScheduledTaskAction -Execute $script:PwshExe -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $guardScript)
+        $wscriptExe = Join-Path $env:SystemRoot 'System32\wscript.exe'
+        $action = New-ScheduledTaskAction -Execute $wscriptExe -Argument ('//nologo "{0}"' -f $guardLauncher)
         $trigger = New-ScheduledTaskTrigger -AtLogOn -User $currentUser
         $principal = New-ScheduledTaskPrincipal -UserId $currentUser -LogonType Interactive -RunLevel Limited
         $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew
         Register-ScheduledTask -TaskName $guardTaskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
         Start-ScheduledTask -TaskName $guardTaskName -ErrorAction SilentlyContinue
-        Write-SlimLog ('已注册用户设置守护任务: ' + $guardTaskName) 'OK'
+        Write-SlimLog ('已注册用户设置守护任务（隐藏启动器）: ' + $guardTaskName) 'OK'
+        Write-SlimLog ('守护任务启动器: ' + $guardLauncher)
     } catch {
         [void]$warnings.Add('user-settings guard: ' + $_.Exception.Message)
     }
@@ -391,6 +408,7 @@ L 'guard monitor window finished'
         excludedDefaults = @($excluded)
         extras = @($profile.extras)
         userSettingsTask = $guardTaskName
+        userSettingsLauncher = $guardLauncher
         logFile = $logFile
     } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $stateFile -Encoding UTF8
 

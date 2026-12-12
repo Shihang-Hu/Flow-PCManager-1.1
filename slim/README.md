@@ -60,7 +60,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File slim\Install-SlimProfile.ps1
    `unified-identity`、BasicService 身份、防火墙；BLE/P2P 遇到旧版残留代理被拒时自动按 `-Force` 重试；
 8. BasicService 身份步骤会再次用 `prepare-mod-phase` 停服快照，把统一身份的 `version.dll` 复制到
    `C:\Program Files\Huawei\BasicService\version.dll`，再恢复服务；
-9. post-start 执行上游 `user-settings`，并注册 `HwPcModSlim-UserSettingsGuard` 登录任务，
+9. post-start 执行上游 `user-settings`，并注册 `HwPcModSlim-UserSettingsGuard` 登录任务
+   （经隐藏启动器 `Run-UserSettingsGuard.vbs` 调用 pwsh，登录后不弹出命令行窗口），
    持续复应用 `AutoDiscovery=1`（电脑管家启动会把它改回 0）；
 10. 修复 Windows 外壳中残留的 XX 品牌名：白标（XX）安装包在身份伪装生效前写入了
     `XXXXXX图片查看器` / `XXXXXX Share`（MuiCache）、`XXXXXX\PCManager\XX电脑管家.lnk`
